@@ -140,6 +140,8 @@ export function HomePage() {
           <span>{dayLabel(now)}</span>
         </div>
       </header>
+      <div className="observatory-scene">
+      <div className="observatory-scene__main">
       <section
         className={`now-stage now-stage--${context.suggestion.kind}`}
         aria-labelledby="now-next-title"
@@ -196,7 +198,7 @@ export function HomePage() {
               </button>
             )}
           </div>
-          <OrbitalSignal />
+          <div className="observatory-lens"><OrbitalSignal/><div className="observatory-lens__caption"><span>AGORA</span><strong>{context.current ? "Compromisso" : "Janela de ação"}</strong></div></div>
         </div>
         <footer className="now-stage__footer">
           <span>
@@ -214,6 +216,203 @@ export function HomePage() {
           </span>
         </footer>
       </section>
+      <div className="observatory-readout" aria-label="Resumo dos dados carregados">
+        <button onClick={()=>navigate("/missoes")}><ListChecks size={18}/><strong>{openMissions.length}</strong><span>Missões abertas</span></button>
+        <button onClick={()=>navigate("/inbox")}><Inbox size={18}/><strong>{inboxCount}</strong><span>Para decidir</span></button>
+        <button onClick={()=>navigate("/foco")}><Clock3 size={18}/><strong>{todayFocus}<small> min</small></strong><span>Foco hoje</span></button>
+      </div>
+      <SurfaceCard
+        className="now-essentials"
+        title="O essencial, no seu ritmo"
+        eyebrow="Seu dia"
+      >
+        <div className="essential-loop">
+          <button
+            className={checkinDone ? "done" : ""}
+            onClick={() => navigate("/hoje")}
+          >
+            <span>
+              {checkinDone ? <Check size={16} /> : <Sparkles size={16} />}
+            </span>
+            <div>
+              <strong>Como você está?</strong>
+              <small>
+                {checkinDone
+                  ? "check-in registrado hoje"
+                  : "energia e humor, em um instante"}
+              </small>
+            </div>
+            <ArrowRight size={14} />
+          </button>
+          <button
+            className={todayFocus > 0 ? "done" : ""}
+            onClick={() => navigate(focusPath)}
+          >
+            <span>
+              {todayFocus > 0 ? <Check size={16} /> : <Orbit size={16} />}
+            </span>
+            <div>
+              <strong>Um bloco que importa</strong>
+              <small>
+                {todayFocus > 0
+                  ? `${todayFocus} min registrados hoje`
+                  : "quando houver espaço de verdade"}
+              </small>
+            </div>
+            <ArrowRight size={14} />
+          </button>
+          <button
+            className={eveningDone ? "done" : ""}
+            onClick={() => navigate("/rotinas")}
+          >
+            <span>
+              {eveningDone ? <Check size={16} /> : <Moon size={16} />}
+            </span>
+            <div>
+              <strong>Fechar o dia</strong>
+              <small>guardar o que ficou e desacelerar</small>
+            </div>
+            <ArrowRight size={14} />
+          </button>
+        </div>
+      </SurfaceCard>
+      </div>
+      <aside className="observatory-scene__trajectory">
+      <section className="now-support-grid">
+        <SurfaceCard
+          tone="blue"
+          className="now-agenda"
+          eyebrow="Trajetória do dia"
+          title="O que está no caminho"
+          action={
+            <button
+              className="text-button"
+              onClick={() => navigate("/calendario")}
+              aria-label="Abrir Calendário"
+            >
+              <CalendarDays size={17} />
+            </button>
+          }
+        >
+          <div className="day-route">
+            {timedToday.map((event) => {
+              const current = event.start <= now && event.end > now,
+                past = event.end <= now;
+              return (
+                <div
+                  className={`day-route__item ${current ? "is-current" : ""} ${past ? "is-past" : ""}`}
+                  key={event.id}
+                >
+                  <div className="day-route__time">
+                    <strong>{timeLabel(event.start)}</strong>
+                    <small>{timeLabel(event.end)}</small>
+                  </div>
+                  <span className="day-route__dot" aria-hidden="true" />
+                  <div className="day-route__copy">
+                    <span>
+                      {categoryLabel[event.category] ?? event.category}
+                      {current ? " · agora" : past ? " · encerrado" : ""}
+                    </span>
+                    <strong>{event.title}</strong>
+                  </div>
+                </div>
+              );
+            })}
+            {!timedToday.length && (
+              <div className="now-empty">
+                <Orbit size={26} aria-hidden="true" />
+                <strong>Seu dia tem espaço.</strong>
+                <p>Nenhum compromisso fixo registrado para hoje.</p>
+                <button
+                  className="secondary-button"
+                  onClick={() => navigate("/calendario")}
+                >
+                  Abrir agenda
+                </button>
+              </div>
+            )}
+          </div>
+        </SurfaceCard>
+      </section>
+      </aside>
+      </div>
+      <div className="observatory-section-title"><span>02 / OPERAÇÕES</span><h2>Em movimento</h2></div>
+      <section className="now-workbench" aria-label="Trabalho em andamento">
+        <SurfaceCard
+          tone="rose"
+          eyebrow="Execução"
+          title="Missões abertas"
+          action={
+            <button
+              className="text-button"
+              onClick={() => navigate("/missoes")}
+            >
+              Ver todas <ArrowRight size={14} />
+            </button>
+          }
+        >
+          <div className="now-work-list">
+            {openMissions.slice(0, 3).map((m) => (
+              <button
+                key={m.id}
+                onClick={() => navigate(entityPath("mission", m.id))}
+              >
+                <ListChecks size={18} />
+                <span>
+                  <strong>{m.title}</strong>
+                  <small>
+                    {m.priority} · {m.duration_minutes ?? 45} min
+                  </small>
+                </span>
+                <ArrowRight size={14} />
+              </button>
+            ))}
+          </div>
+          {!openMissions.length && (
+            <p className="panel-copy">
+              Nenhuma missão aberta nos dados carregados. Crie uma quando houver
+              algo concreto para fazer.
+            </p>
+          )}
+        </SurfaceCard>
+        <SurfaceCard
+          tone="violet"
+          eyebrow="Direção"
+          title="Projetos em movimento"
+          action={
+            <button
+              className="text-button"
+              onClick={() => navigate("/projetos")}
+            >
+              Ver todos <ArrowRight size={14} />
+            </button>
+          }
+        >
+          <div className="now-work-list">
+            {projects.map((p) => (
+              <button
+                key={p.id}
+                onClick={() => navigate(entityPath("project", p.id))}
+              >
+                <BriefcaseBusiness size={18} />
+                <span>
+                  <strong>{p.name}</strong>
+                  <small>
+                    {p.next_action || "Definir a próxima ação"} · {p.progress}%
+                  </small>
+                </span>
+                <ArrowRight size={14} />
+              </button>
+            ))}
+          </div>
+          {!projects.length && (
+            <p className="panel-copy">
+              Nenhum projeto ativo nos dados carregados.
+            </p>
+          )}
+        </SurfaceCard>
+      </section>
+      <div className="observatory-section-title"><span>03 / NAVEGAÇÃO</span><h2>Seu espaço</h2></div>
       <section className="now-launchpad" aria-label="Acessos e continuidade">
         <SurfaceCard
           tone="cyan"
@@ -316,192 +515,6 @@ export function HomePage() {
             </span>
             <ArrowRight size={15} />
           </button>
-        </SurfaceCard>
-      </section>
-      <SurfaceCard
-        className="now-essentials"
-        title="O essencial, no seu ritmo"
-        eyebrow="Seu dia"
-      >
-        <div className="essential-loop">
-          <button
-            className={checkinDone ? "done" : ""}
-            onClick={() => navigate("/hoje")}
-          >
-            <span>
-              {checkinDone ? <Check size={16} /> : <Sparkles size={16} />}
-            </span>
-            <div>
-              <strong>Como você está?</strong>
-              <small>
-                {checkinDone
-                  ? "check-in registrado hoje"
-                  : "energia e humor, em um instante"}
-              </small>
-            </div>
-            <ArrowRight size={14} />
-          </button>
-          <button
-            className={todayFocus > 0 ? "done" : ""}
-            onClick={() => navigate(focusPath)}
-          >
-            <span>
-              {todayFocus > 0 ? <Check size={16} /> : <Orbit size={16} />}
-            </span>
-            <div>
-              <strong>Um bloco que importa</strong>
-              <small>
-                {todayFocus > 0
-                  ? `${todayFocus} min registrados hoje`
-                  : "quando houver espaço de verdade"}
-              </small>
-            </div>
-            <ArrowRight size={14} />
-          </button>
-          <button
-            className={eveningDone ? "done" : ""}
-            onClick={() => navigate("/rotinas")}
-          >
-            <span>
-              {eveningDone ? <Check size={16} /> : <Moon size={16} />}
-            </span>
-            <div>
-              <strong>Fechar o dia</strong>
-              <small>guardar o que ficou e desacelerar</small>
-            </div>
-            <ArrowRight size={14} />
-          </button>
-        </div>
-      </SurfaceCard>
-      <section className="now-workbench" aria-label="Trabalho em andamento">
-        <SurfaceCard
-          tone="rose"
-          eyebrow="Execução"
-          title="Missões abertas"
-          action={
-            <button
-              className="text-button"
-              onClick={() => navigate("/missoes")}
-            >
-              Ver todas <ArrowRight size={14} />
-            </button>
-          }
-        >
-          <div className="now-work-list">
-            {openMissions.slice(0, 3).map((m) => (
-              <button
-                key={m.id}
-                onClick={() => navigate(entityPath("mission", m.id))}
-              >
-                <ListChecks size={18} />
-                <span>
-                  <strong>{m.title}</strong>
-                  <small>
-                    {m.priority} · {m.duration_minutes ?? 45} min
-                  </small>
-                </span>
-                <ArrowRight size={14} />
-              </button>
-            ))}
-          </div>
-          {!openMissions.length && (
-            <p className="panel-copy">
-              Nenhuma missão aberta nos dados carregados. Crie uma quando houver
-              algo concreto para fazer.
-            </p>
-          )}
-        </SurfaceCard>
-        <SurfaceCard
-          tone="violet"
-          eyebrow="Direção"
-          title="Projetos em movimento"
-          action={
-            <button
-              className="text-button"
-              onClick={() => navigate("/projetos")}
-            >
-              Ver todos <ArrowRight size={14} />
-            </button>
-          }
-        >
-          <div className="now-work-list">
-            {projects.map((p) => (
-              <button
-                key={p.id}
-                onClick={() => navigate(entityPath("project", p.id))}
-              >
-                <BriefcaseBusiness size={18} />
-                <span>
-                  <strong>{p.name}</strong>
-                  <small>
-                    {p.next_action || "Definir a próxima ação"} · {p.progress}%
-                  </small>
-                </span>
-                <ArrowRight size={14} />
-              </button>
-            ))}
-          </div>
-          {!projects.length && (
-            <p className="panel-copy">
-              Nenhum projeto ativo nos dados carregados.
-            </p>
-          )}
-        </SurfaceCard>
-      </section>
-      <section className="now-support-grid">
-        <SurfaceCard
-          tone="blue"
-          className="now-agenda"
-          eyebrow="Trajetória do dia"
-          title="O que está no caminho"
-          action={
-            <button
-              className="text-button"
-              onClick={() => navigate("/calendario")}
-              aria-label="Abrir Calendário"
-            >
-              <CalendarDays size={17} />
-            </button>
-          }
-        >
-          <div className="day-route">
-            {timedToday.map((event) => {
-              const current = event.start <= now && event.end > now,
-                past = event.end <= now;
-              return (
-                <div
-                  className={`day-route__item ${current ? "is-current" : ""} ${past ? "is-past" : ""}`}
-                  key={event.id}
-                >
-                  <div className="day-route__time">
-                    <strong>{timeLabel(event.start)}</strong>
-                    <small>{timeLabel(event.end)}</small>
-                  </div>
-                  <span className="day-route__dot" aria-hidden="true" />
-                  <div className="day-route__copy">
-                    <span>
-                      {categoryLabel[event.category] ?? event.category}
-                      {current ? " · agora" : past ? " · encerrado" : ""}
-                    </span>
-                    <strong>{event.title}</strong>
-                  </div>
-                </div>
-              );
-            })}
-            {!timedToday.length && (
-              <div className="now-empty">
-                <Orbit size={26} aria-hidden="true" />
-                <strong>Seu dia tem espaço.</strong>
-                <p>Nenhum compromisso fixo registrado para hoje.</p>
-                <button
-                  className="secondary-button"
-                  onClick={() => navigate("/calendario")}
-                >
-                  Abrir agenda
-                </button>
-              </div>
-            )}
-          </div>
         </SurfaceCard>
       </section>
       <section className="now-bottom-grid">

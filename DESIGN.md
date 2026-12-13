@@ -67,3 +67,7 @@ Menu móvel separa captura e recolhimento, com presença interrompível e estado
 Direção autorizada para substituir a repetição de cards: vazio grafite-azulado, metal óptico, tipografia editorial, luz seletiva. N.E.X passa a uma arquitetura palco/transmissão/linha de contexto; nove instrumentos locais em cinturão funcional, com grade em telas estreitas. Órbitas e núcleo reagem a estados reais; delta temporal suavizado, cadência ociosa reduzida. Mantidos estrela, relógio de Foco, dados, controles, navegação, permissões e fallback de transparência. Não equivale a aprovação estética nem a QA em navegador.
 
 A14 continuidade: seis famílias de setores para 21 destinos; materiais de leitura mais silenciosos, faixas de métricas e listas contínuas em execução, estudo, revisão, finanças e triagem. As coordenadas identificam destinos, não são telemetria. Foco mantém o mostrador aprovado. A cobertura dos owners não certifica individualmente as telas.
+
+## A15 · Arquitetura de trabalho
+
+A revisão A14 não basta como redesenho completo. A15 reorganiza as árvores React por tarefa: Agora como observatório assimétrico com trajetória e operações; Hoje como mesa de trajetória e contexto pessoal; Planejamento como mesa tática com parâmetros, mostrador de capacidade e sequência. Não há nova camada global de CSS nem substituição do relógio Foco. A validação estética depende de avaliação renderizada.

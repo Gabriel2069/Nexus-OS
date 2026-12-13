@@ -72,6 +72,9 @@ export function ExecutionWorkbench({
         </div>
         <span className="surface-chip">Sem IA</span>
       </header>
+      <div className="planning-table">
+      <aside className="planning-table__controls" aria-label="Parâmetros de planejamento">
+        <div className="planning-table__dial" aria-label={`${plan.plannedMinutes} minutos planejados em ${plan.available} disponíveis`}><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--hairline)" strokeWidth="2" strokeDasharray="2 5"/><circle cx="60" cy="60" r="43" fill="none" stroke="var(--hairline)" strokeWidth="8"/><circle cx="60" cy="60" r="43" fill="none" stroke="var(--cyan)" strokeWidth="8" strokeLinecap="round" pathLength="100" strokeDasharray={`${plan.available > 0 ? Math.min(100,plan.plannedMinutes / plan.available * 100) : 0} 100`} transform="rotate(-90 60 60)"/></svg><div><strong>{plan.plannedMinutes}</strong><small>MIN / {plan.available} DISP.</small></div></div>
       <div className="execution-controls">
         <label>
           Tempo disponível
@@ -129,6 +132,8 @@ export function ExecutionWorkbench({
           margem
         </span>
       </div>
+      </aside>
+      <div className="planning-table__sequence">
       <section className="execution-capacity" aria-label="Capacidade até o fim do dia">
         <div className="execution-capacity__heading"><strong>Capacidade restante do dia</strong><small>{plan.capacity.freeMinutes} min livres · {plan.capacity.busyMinutes} min ocupados</small></div>
         <div className="execution-capacity__track" role="img" aria-label={`${plan.capacity.freeMinutes} minutos livres, ${plan.capacity.busyMinutes} ocupados`}>
@@ -153,6 +158,7 @@ export function ExecutionWorkbench({
           planejar.
         </p>
       )}
+      <h3 className="planning-sequence-title">Sequência de execução <small>{plan.steps.length} ações inteiras</small></h3>
       <ol className="execution-steps">
         {plan.steps.map((s, i) => (
           <li key={s.mission.id}>
@@ -244,6 +250,8 @@ export function ExecutionWorkbench({
           </button>
         </div>
       )}
+      </div>
+      </div>
       <footer className="execution-footnote">
         <ListFilter size={13} />
         <span>
