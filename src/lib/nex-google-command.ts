@@ -83,3 +83,8 @@ export function googleCalendarSignals(items:unknown[],now=new Date()){
   const upcoming=valid.filter(e=>e.start>now.getTime());
   return {current,next:upcoming.filter(e=>e.start===upcoming[0]?.start)};
 }
+
+/** Query is a literal Drive filename fragment, not a caller-controlled query expression. */
+export function driveNameQuery(query?:string) {
+  return query ? "trashed=false and name contains '" + query.trim().replaceAll("\\","\\\\").replaceAll("'","\\'") + "'" : "trashed=false";
+}

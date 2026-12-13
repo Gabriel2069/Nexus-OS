@@ -334,3 +334,10 @@ test("Google commands use fixed destinations and reject forged URLs",async()=>{
  assert.equal(r.current[0].title,"Agora");
  assert.equal(r.next[0].title,"Depois");
 });
+
+test("Drive name filter never interprets user text as a query expression",async()=>{
+ const {driveNameQuery}=await import("../src/lib/nex-google-command.ts");
+ assert.equal(driveNameQuery(),"trashed=false");
+ assert.equal(driveNameQuery("O'Brien"),"trashed=false and name contains 'O\\'Brien'");
+ assert.equal(driveNameQuery("a\\b"),"trashed=false and name contains 'a\\\\b'");
+});

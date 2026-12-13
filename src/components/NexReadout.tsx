@@ -34,6 +34,7 @@ export function NexReadout({
     sectors?: { module: string; error?: string; records?: unknown[] }[];
     place?: string;
     summary?: string;
+    filtered?: boolean;
     attribution?: string;
     data?: {
       items?: unknown[];
@@ -59,7 +60,7 @@ export function NexReadout({
       {Array.isArray(payload.sectors) && sectors.length === 0 && (
         <p>Nenhum registro encontrado nos dados carregados.</p>
       )}
-      {payload.service === "calendar" && (
+      {payload.service === "calendar" && !payload.filtered && (
         <button
           className="secondary-button"
           disabled={nex.busy}
@@ -74,7 +75,7 @@ export function NexReadout({
         </button>
       )}
       {sectors.map((s, index) => {
-        const Icon = instruments[s.module as keyof typeof instruments] ?? Activity;
+        const Icon = Object.hasOwn(instruments,s.module) ? instruments[s.module as keyof typeof instruments] : Activity;
         return <section className="nex-readout-sector" key={s.module + ":" + index}>
           <header><Icon size={17} aria-hidden="true"/><h3>{labels[s.module] ?? s.module}</h3>{Array.isArray(s.records) && !s.error && <small>{s.records.length} registros</small>}</header>
           {s.error ? (
@@ -188,6 +189,7 @@ export function NexReadout({
                   Ler no N.E.X
                 </button>
               )}
+            {payload.service === "calendar" && row.start && typeof row.start === "object" && <p>{String((row.start as {dateTime?:string;date?:string}).dateTime ?? (row.start as {date?:string}).date ?? "")}</p>}
             {Boolean(row.note) && <p>{String(row.note)}</p>}
             {Boolean(row.next_action) && (
               <p>Próxima ação: {String(row.next_action)}</p>

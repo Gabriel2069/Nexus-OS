@@ -1,3 +1,4 @@
+import { googlePeriod, driveNameQuery } from "../../src/lib/nex-google-command.ts";
 import type { NexOperation } from "../../src/lib/nex-tools.ts";
 import {
   authenticate,
@@ -294,6 +295,8 @@ export async function readGoogle(request: Request, env: Env, who: Identity) {
         service?: unknown;
         id?: unknown;
         range?: unknown;
+        query?: unknown;
+        period?: unknown;
       },
     ),
   );
@@ -301,7 +304,7 @@ export async function readGoogle(request: Request, env: Env, who: Identity) {
 export async function readGoogleData(
   env: Env,
   who: Identity,
-  input: { service?: unknown; id?: unknown; range?: unknown },
+  input: { service?: unknown; id?: unknown; range?: unknown; query?: unknown; period?: unknown },
 ) {
   const service = text(input.service, 20) as Service;
   if (
@@ -310,6 +313,8 @@ export async function readGoogleData(
     )
   )
     throw new Fault(400, "Serviço de consulta inválido.");
+  if (input.query !== undefined && (service !== "drive" || typeof input.query !== "string" || input.query.trim().length < 2 || input.query.length > 100)) throw new Fault(400,"Busca Google inválida.");
+  if (input.period !== undefined && (service !== "calendar" || typeof input.period !== "string" || !["today","tomorrow","week"].includes(input.period))) throw new Fault(400,"Período Google inválido.");
   const tokens = await load(env, who);
   if (
     !tokens.scope.split(" ").includes(scopes[service]) &&
@@ -329,15 +334,17 @@ export async function readGoogleData(
   let url = "";
   switch (service) {
     case "calendar":
-      url = `https://www.googleapis.com/calendar/v3/calendars/primary/events?maxResults=20&singleEvents=true&orderBy=startTime&timeMin=${encodeURIComponent(new Date().toISOString())}`;
+      {const params=new URLSearchParams({maxResults:"20",singleEvents:"true",orderBy:"startTime",timeMin:new Date().toISOString()});
+      if(input.period){const period=googlePeriod(input.period as "today"|"tomorrow"|"week");params.set("timeMin",period.timeMin);params.set("timeMax",period.timeMax);}
+      url="https://www.googleapis.com/calendar/v3/calendars/primary/events?"+params;}
+
       break;
     case "tasks":
       url =
         "https://tasks.googleapis.com/tasks/v1/lists/@default/tasks?maxResults=20&showCompleted=false";
       break;
     case "drive":
-      url =
-        "https://www.googleapis.com/drive/v3/files?q=trashed%3Dfalse&pageSize=20&fields=files(id,name,mimeType,webViewLink)";
+      url="https://www.googleapis.com/drive/v3/files?"+new URLSearchParams({q:driveNameQuery(input.query as string|undefined),pageSize:"20",fields:"nextPageToken,files(id,name,mimeType,webViewLink)"});
       break;
     case "docs":
       if (!id)
