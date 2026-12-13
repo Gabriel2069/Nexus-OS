@@ -29,7 +29,7 @@ function valid(value: unknown): value is Snapshot {
   if (!value || typeof value !== "object") return false;
   const s = value as Snapshot;
   return s.version === 1 && s.platform === "darwin" &&
-    typeof s.architecture === "string" && typeof s.allowOpen === "boolean" &&
+    typeof s.architecture === "string" && typeof s.allowOpen === "boolean" && (s.allowAudio === undefined || typeof s.allowAudio === "boolean") &&
     typeof s.observedAt === "string" && Number.isFinite(Date.parse(s.observedAt)) &&
     [s.logicalCores, s.totalMemory, s.freeMemory, s.uptimeSeconds].every(
       (n) => typeof n === "number" && Number.isFinite(n) && n >= 0,
@@ -54,6 +54,7 @@ export function NexMacBridge() {
   const [level,setLevel]=useState(50);
   const [live, setLive] = useState(false);
   const refreshRef = useRef<() => void>(() => {});
+  useEffect(()=>{if(!overlay.open){setPending(null);setPendingAudio(null);}},[overlay.open]);
   useEffect(() => () => {
     request.current?.abort();
     request.current = null;
@@ -101,6 +102,8 @@ export function NexMacBridge() {
           setSnapshot(null);
           setLive(false);
           setPending(null);
+          setPendingAudio(null);
+          setAudio(null);
         }
       }
       return null;

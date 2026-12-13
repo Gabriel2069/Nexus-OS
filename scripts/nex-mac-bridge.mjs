@@ -73,7 +73,7 @@ export function parseAudio(value) {
 }
 async function macAudio(action) {
   if(platform()!=="darwin")throw Error("Disponível apenas no macOS");
-  const read=async()=>parseAudio((await exec("/usr/bin/osascript",["-e","get output volume of (get volume settings) & \", \" & output muted of (get volume settings)"],{timeout:1800,maxBuffer:4096})).stdout);
+  const read=async()=>parseAudio((await exec("/usr/bin/osascript",["-e","set v to get volume settings\nreturn ((output volume of v) as text) & \", \" & ((output muted of v) as text)"],{timeout:1800,maxBuffer:4096})).stdout);
   if(action.kind==="volume"){
     if(!Number.isInteger(action.level)||action.level<0||action.level>100)throw Error("Volume inválido");
     await exec("/usr/bin/osascript",["-e","set volume output volume "+action.level+" without output muted"],{timeout:1800,maxBuffer:4096});

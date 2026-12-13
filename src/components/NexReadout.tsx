@@ -189,7 +189,7 @@ export function NexReadout({
                   Ler no N.E.X
                 </button>
               )}
-            {payload.service === "calendar" && row.start && typeof row.start === "object" && <p>{String((row.start as {dateTime?:string;date?:string}).dateTime ?? (row.start as {date?:string}).date ?? "")}</p>}
+            {payload.service === "calendar" && Boolean(row.start) && typeof row.start === "object" && <p>{String((row.start as {dateTime?:string;date?:string}).dateTime ?? (row.start as {date?:string}).date ?? "")}</p>}
             {Boolean(row.note) && <p>{String(row.note)}</p>}
             {Boolean(row.next_action) && (
               <p>Próxima ação: {String(row.next_action)}</p>

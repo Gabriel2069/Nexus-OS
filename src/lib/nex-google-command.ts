@@ -1,4 +1,4 @@
-import { civilDate, dateKey, shiftDate } from "./dates.ts";
+import { civilDate, dateKey, shiftDate } from "./dates";
 
 export const googleDestinations = {
   gmail: { title: "Gmail", href: "https://mail.google.com/mail/u/0/" },
