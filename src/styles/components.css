@@ -8719,3 +8719,38 @@ html[data-theme="light"] .nex-cinematic {--hud-line:color-mix(in srgb,var(--blue
 html[data-theme="light"] .nex-cinematic .nex-jarvis-projection {color:var(--blue);opacity:.7;}
 html[data-atmosphere="paused"] .nex-cinematic .nex-hud-ring-outer,html[data-atmosphere="paused"] .nex-cinematic .nex-hud-ring-inner {animation-play-state:paused;}
 @media(prefers-reduced-motion:reduce){.nex-cinematic .nex-hud-ring-outer,.nex-cinematic .nex-hud-ring-inner{animation:none;}}
+
+/* A17 visual QA: keep the command entry in the first desktop viewport, not beneath a giant panel. */
+.nex-cinematic .nex-heading__title{display:grid;gap:5px;align-items:start;}
+.nex-cinematic .nex-heading h1{font-size:clamp(34px,3.2vw,46px);}
+.nex-cinematic .nex-heading{min-height:60px;}
+.nex-cinematic .nex-workspace .nex-core-card{padding:12px 8px 14px;}
+.nex-cinematic .nex-stage-assembly .nex-orbital-core{--core-light:var(--cyan);}
+.nex-cinematic .nex-stage-assembly .nex-orbital-core[data-state="thinking"]{--core-light:color-mix(in srgb,var(--cyan) 64%,var(--violet));}
+.nex-cinematic .nex-stage-assembly .nex-orbital-core[data-state="acting"]{--core-light:var(--amber);}
+.nex-cinematic .nex-starters{display:grid;grid-template-columns:1fr;}
+.nex-cinematic .nex-briefing__next strong{font-size:13px;line-height:1.35;overflow-wrap:anywhere;}
+.nex-cinematic .nex-briefing__next{gap:7px;}
+.nex-cinematic .nex-briefing__next>svg:first-child{width:15px;}
+.nex-cinematic .nex-briefing__next>svg:last-child{width:12px;}
+.nex-cinematic .nex-briefing>small{font-size:10px;}
+.nex-cinematic .nex-briefing__grid button{padding:7px 5px;}
+.nex-bay-voice{display:flex;align-items:center;gap:7px 13px;flex-wrap:wrap;margin-top:9px;padding-top:8px;border-top:1px solid var(--hud-line);}
+.nex-bay-voice .nex-voice-controls{margin:0;}
+.nex-bay-voice .nex-voice-caption{max-width:none;flex:1 1 130px;}
+.nex-bay-voice .text-button{font-size:11px;}
+.nex-command-bay .nex-mode{margin-top:8px;}
+.nex-command-bay .nex-mode-caption{font-size:10px;}
+@container (min-width:990px) {
+ .nex-console.nex-cinematic[data-view="cockpit"] .nex-workspace{grid-template-rows:auto minmax(0,auto) auto;}
+ .nex-cinematic[data-view="cockpit"] .nex-stage-assembly{max-width:450px;}
+ .nex-cinematic[data-view="cockpit"] .nex-command-rail{max-height:520px;}
+ .nex-cinematic[data-view="cockpit"] .nex-workspace .nex-dialogue{min-height:0;max-height:520px;}
+ .nex-cinematic[data-view="cockpit"] .nex-core-identity{margin-top:-2%;}
+ .nex-cinematic[data-view="stage"] .nex-stage-assembly{max-width:590px;}
+}
+@container(max-width:719px){
+ .nex-cinematic .nex-stage-assembly{max-width:340px;}
+ .nex-cinematic .nex-reactor-index{padding-inline:6px;}
+ .nex-cinematic .nex-workspace .nex-dialogue{min-height:290px;}
+}

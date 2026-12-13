@@ -61,7 +61,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
     if (nex.googleContext)
       nex.setGoogleContext({ service, id: resource, range });
   }, [service, resource, range]);
-  const end = useRef<HTMLDivElement>(null);
+  const messagesRef = useRef<HTMLDivElement>(null);
   const settingsOverlay = useOverlay("nexSettings");
   const [inlineSettings, setInlineSettings] = useState(false);
   const settings = compact
@@ -89,7 +89,8 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
   const record = voice.record;
   const speak = voice.speak;
   useEffect(() => {
-    end.current?.scrollIntoView({ block: "nearest", behavior: "instant" });
+    const log = messagesRef.current;
+    if (log && nex.messages.length) log.scrollTop = log.scrollHeight;
   }, [nex.messages.length]);
   async function submit() {
     const result = await nex.send(input);
@@ -133,7 +134,38 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
           : "Em espera");
   const locked = nex.busy || voice.active || listening;
   const phase = listening ? "listening" : speaking ? "speaking" : nex.busy ? nex.phase.includes("Executando") ? "acting" : "thinking" : "idle";
-  const transmissionControls = (
+  const voiceControls = (
+    <>
+          <div className="nex-voice-controls">
+            <button
+              className={voice.active ? "primary-button" : "secondary-button"}
+              aria-pressed={voice.active}
+              disabled={
+                !voice.active &&
+                (nex.busy || listening || !nex.status?.providers.groq)
+              }
+              onClick={() => void voice.toggle()}
+            >
+              {voice.active ? <Square size={18} /> : <Mic size={18} />}{" "}
+              {voice.active ? "Pausar conversa" : "Conversar por voz"}
+            </button>
+          </div>
+          <p className="nex-voice-caption">
+            {voice.active
+              ? "Escuta ativa · pausa ao sair desta tela"
+              : "Transcrição Groq · resposta por voz do dispositivo."}
+          </p>
+          <button
+            className="text-button"
+            onClick={() =>
+              nex.openWindow("help", "Comandos sem IA", { kind: "help" })
+            }
+          >
+            <Layers3 size={15} /> Comandos e janelas
+          </button>
+    </>
+  );
+  const modeControls = (
     <>
           <label className="nex-consent nex-mode">
             <input
@@ -149,6 +181,11 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
               ? "Comandos reconhecidos continuam locais; perguntas livres usam sua cota."
               : "Modo local · sem inferência. Consultas Google usam apenas a API autorizada."}
           </p>
+    </>
+  );
+  const transmissionControls = (
+    <>
+          {compact && modeControls}
           <form
             className="nex-compose"
             onSubmit={(e) => {
@@ -241,6 +278,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
               </button>
             </div>
           </form>
+          {!compact && modeControls}
     </>
   );
   return (
@@ -398,33 +436,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
                   .join(" · ") || "IA desconectada · verifique conexões"
               : "Conexão ainda não verificada"}
           </div>
-          <div className="nex-voice-controls">
-            <button
-              className={voice.active ? "primary-button" : "secondary-button"}
-              aria-pressed={voice.active}
-              disabled={
-                !voice.active &&
-                (nex.busy || listening || !nex.status?.providers.groq)
-              }
-              onClick={() => void voice.toggle()}
-            >
-              {voice.active ? <Square size={18} /> : <Mic size={18} />}{" "}
-              {voice.active ? "Pausar conversa" : "Conversar por voz"}
-            </button>
-          </div>
-          <p className="nex-voice-caption">
-            {voice.active
-              ? "Escuta ativa · pausa ao sair desta tela"
-              : "Transcrição Groq · resposta por voz do dispositivo."}
-          </p>
-          <button
-            className="text-button"
-            onClick={() =>
-              nex.openWindow("help", "Comandos sem IA", { kind: "help" })
-            }
-          >
-            <Layers3 size={15} /> Comandos e janelas
-          </button>
+          {compact && voiceControls}
         </section>
 
         <SurfaceCard
@@ -444,6 +456,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
           }
         >
           <div
+            ref={messagesRef}
             className="nex-messages"
             role="log"
             aria-label="Conversa com N.E.X"
@@ -538,7 +551,6 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
                 )}
               </article>
             ))}
-            <div ref={end} />
           </div>
           {nex.error && !nex.windows.length && (
             <p className="nex-error" role="alert">
@@ -547,7 +559,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
           )}
           {compact && transmissionControls}
         </SurfaceCard>
-        {!compact && <section className="nex-command-bay" aria-label="Comando e transmissão"><div className="nex-command-bay__composer"><div className="nex-bay-label"><span>03 / COMANDO</span><span>{voice.active ? "Voz ativa" : "Entrada manual"}</span></div>{transmissionControls}</div><NexFlightDeck disabled={locked} run={(command) => void nex.send(command)} /></section>}
+        {!compact && <section className="nex-command-bay" aria-label="Comando e transmissão"><div className="nex-command-bay__composer"><div className="nex-bay-label"><span>03 / COMANDO</span><span>{voice.active ? "Voz ativa" : "Entrada manual"}</span></div>{transmissionControls}<div className="nex-bay-voice">{voiceControls}</div></div><NexFlightDeck disabled={locked} run={(command) => void nex.send(command)} /></section>}
       </div>
       {!compact && nex.windows.length > 0 && (
         <section className="nex-window-shelf" aria-label="Instrumentos abertos nesta sessão">

@@ -69,6 +69,7 @@ try {
         await page.locator(selector).first().waitFor({ state: "visible", timeout: 18000 });
         await page.locator("main.page-content h1").first().waitFor({ state: "visible", timeout: 5000 });
         await page.evaluate(() => document.fonts.ready);
+        await page.evaluate(() => window.scrollTo(0,0));
         await page.screenshot({ path: out + "/" + variant.name + "-" + label + ".jpg", type: "jpeg", quality: 82, animations: "disabled" });
         const geometry = await page.locator("main.page-content").evaluate((main) => {
           const rect = main.getBoundingClientRect();
@@ -95,12 +96,12 @@ try {
         await page.locator(".nex-stage-assembly").waitFor({state:"visible"});
         assert.ok(page.url().endsWith("/nex"));
         await page.locator(".nex-command-bay").waitFor({state:"visible"});
-        await page.locator(".nex-command-bay").getByRole("button",{name:"Agenda",exact:true}).click();
-        await page.locator(".nex-messages .nex-message--assistant").first().waitFor({state:"visible"});
         await page.getByRole("button",{name:"Conversa",exact:true}).click();
         await page.locator("#nex-input").waitFor({state:"visible"});
         await page.getByRole("button",{name:"Comando",exact:true}).click();
         await page.locator(".nex-stage-assembly").waitFor({state:"visible"});
+        await page.locator(".nex-command-bay").getByRole("button",{name:"Agenda",exact:true}).click();
+        await page.locator(".nex-messages .nex-message--assistant").first().waitFor({state:"visible"});
         results.push({variant:"desktop",path:"navigation",status:"rendered",overflow:0});
       } catch(error) { failures.push({variant:"desktop",path:"navigation",error:String(error)}); }
     }
