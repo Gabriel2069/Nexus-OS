@@ -1,5 +1,6 @@
 import { useEffect, useRef, type RefObject } from "react";
 import { orbitalShell } from "../lib/ultron-orb-geometry";
+import { advanceOrbit, orbitPosition } from "../lib/jarvis-orbit";
 /** Layered projected orbital instrument. Decorative geometry, never fake telemetry. */
 export function NexHologram({
   state,
@@ -36,6 +37,7 @@ export function NexHologram({
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const ringAngles = Array.from({ length: 5 }, (_, i) => i * Math.PI / 5);
     const trail = Array.from({ length: 72 }, (_, i) => i * Math.PI * 2 / 72);
+    const satellites = Array.from({ length: 5 }, (_, i) => ({ angle: i * Math.PI * 2 / 5, speed: (i % 2 ? -1 : 1) * (1.2 + i * .34), tilt: 38 + i * 9, radius: .76 + i * .038 }));
     let size = 300,
       frame = 0,
       last = 0,
@@ -121,6 +123,20 @@ export function NexHologram({
         ctx.fill();
         ctx.restore();
       }
+      // Adapted JARVIS orbit coordinates: optical markers with real front/back depth.
+      for (const satellite of satellites) {
+        const p = orbitPosition(satellite.angle, satellite.radius, size, satellite.tilt);
+        const depth = p.z / Math.max(1, size);
+        ctx.globalAlpha = Math.max(.18, .65 + depth * .7);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(center + p.x, center + p.y, 1.6 + Math.max(0, depth) * 3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha *= .45;
+        ctx.beginPath();
+        ctx.arc(center + p.x, center + p.y, 4, 0, Math.PI * 2);
+        ctx.stroke();
+      }
       // The inner helix changes shape with actual voice energy and operation phase.
       for (const direction of [-1, 1]) {
         ctx.globalAlpha = 0.35;
@@ -167,7 +183,10 @@ export function NexHologram({
         return;
       }
       if (now - last >= 33) {
-        angle += phase.current === "thinking" || phase.current === "acting" ? 0.014 : phase.current === "listening" || phase.current === "speaking" ? 0.008 : 0.004;
+        const dt = last ? (now - last) / 1000 : .033;
+        const speed = phase.current === "thinking" || phase.current === "acting" ? 4 : phase.current === "listening" || phase.current === "speaking" ? 2.3 : 1.1;
+        angle = advanceOrbit(angle, dt, speed);
+        for (const satellite of satellites) satellite.angle = advanceOrbit(satellite.angle, dt, satellite.speed * (speed / 1.1));
         draw();
         last = now;
       }
@@ -176,6 +195,7 @@ export function NexHologram({
     const sync = () => {
       cancelAnimationFrame(frame);
       frame = 0;
+      last = 0;
       color = getComputedStyle(host).color;
       draw();
       if (moving()) frame = requestAnimationFrame(tick);

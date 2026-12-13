@@ -3,6 +3,7 @@ import { NexOrbitalCore } from "./NexOrbitalCore";
 import { NexMacBridge } from "./NexMacBridge";
 import { NexFlightDeck } from "./NexFlightDeck";
 import { NexBriefing } from "./NexBriefing";
+import { GlassOptics } from "./GlassOptics";
 import { NexOperationCard } from "./NexInstruments";
 import { nexAreas } from "../lib/nex-tools";
 import { useEffect, useRef, useState } from "react";
@@ -13,6 +14,10 @@ import {
   Radio,
   RefreshCw,
   Layers3,
+  Maximize2,
+  Minimize2,
+  PanelTop,
+  ShieldCheck,
   Mic,
   Send,
   Square,
@@ -39,7 +44,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
     return () => clearInterval(id);
   }, []);
   const [input, setInput] = useState("");
-  const [view, setView] = useState<"cockpit" | "conversation">("cockpit");
+  const [view, setView] = useState<"cockpit" | "conversation" | "stage">("cockpit");
   const [memory, setMemory] = useState("");
   const [disconnecting, setDisconnecting] = useState(false);
   const [deleting, setDeleting] = useState("");
@@ -148,7 +153,8 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
           {!compact && (
             <div className="nex-view-switch" role="group" aria-label="Modo de visualização">
               <button type="button" aria-pressed={view === "cockpit"} onClick={() => setView("cockpit")}>Cockpit</button>
-              <button type="button" aria-pressed={view === "conversation"} onClick={() => setView("conversation")}>Conversa</button>
+              <button type="button" aria-pressed={view === "conversation"} disabled={voice.active || listening || speaking} onClick={() => setView("conversation")}>Conversa</button>
+              <button type="button" aria-pressed={view === "stage"} onClick={() => setView("stage")}>Palco</button>
             </div>
           )}
           <button
@@ -246,6 +252,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
           </section>
         </aside>
         <section className="nex-core-card" aria-label="Núcleo N.E.X">
+          {!compact && <><GlassOptics /><div className="nex-stage-label"><span><Radio size={12} /> CENTRAL / N.E.X</span><span><ShieldCheck size={12} /> {nex.useAI ? "IA opcional" : "Motor local"}</span></div></>}
           <NexOrbitalCore
             state={
               listening
@@ -306,7 +313,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
 
         <SurfaceCard
           className="nex-dialogue"
-          title="Conversa"
+          title={view === "stage" ? "Transmissão" : "Conversa"}
           action={
             <button
               className="icon-button"
@@ -528,7 +535,14 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
           </form>
         </SurfaceCard>
       </div>
-      {!compact && view === "cockpit" && <NexBriefing disabled={nex.busy || voice.active || listening} run={(command) => void nex.send(command)} />}
+      {!compact && nex.windows.length > 0 && (
+        <section className="nex-window-shelf" aria-label="Instrumentos abertos nesta sessão">
+          <header><div><span className="eyebrow">Workspace orbital</span><strong>{nex.windows.length} de 6 instrumentos</strong></div><button className="text-button" onClick={() => nex.showWindows(false)}>Recolher todos</button></header>
+          <div className="nex-window-shelf__items">{nex.windows.map(w => <button key={w.id} type="button" onClick={() => nex.focusWindow(w.id)} title={w.title}><PanelTop size={18}/><span><strong>{w.title}</strong><small>{w.body.kind === "operation" || w.body.kind === "proposal" ? "Ação / revisão" : w.minimized ? "Recolhido" : "Instrumento"}</small></span>{w.minimized ? <Maximize2 size={14}/> : <ArrowUpRight size={14}/>}</button>)}</div>
+          <button className="text-button" onClick={() => nex.showWindows(true)}><Minimize2 size={14}/> Restaurar todos</button>
+        </section>
+      )}
+      {!compact && view !== "conversation" && <NexBriefing disabled={nex.busy || voice.active || listening} run={(command) => void nex.send(command)} />}
       {!compact && workspace.userId && <NexMacBridge key={workspace.userId} />}
       {settings.open && (
         <NexSettingsSurface inline={compact} onClose={settings.close}>

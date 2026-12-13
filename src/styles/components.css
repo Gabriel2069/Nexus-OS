@@ -6555,7 +6555,7 @@ html[data-atmosphere="paused"] .surface-card > .visor-texture::after {
   gap: 12px;
   align-items: stretch;
   min-height: 610px;
-  height: clamp(610px, calc(100dvh - 145px), 820px);
+  height: clamp(640px, calc(100dvh - 145px), 850px);
 }
 .nex-core-card {
   position: relative;
@@ -6567,11 +6567,11 @@ html[data-atmosphere="paused"] .surface-card > .visor-texture::after {
   justify-content: center;
   gap: 8px;
   text-align: center;
-  padding: 12px;
+  padding: 36px 16px 16px;
   isolation: isolate;
-  border: 1px solid var(--hairline);
+  border: 1px solid var(--nx-glass-border);
   border-radius: 24px;
-  background: radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--cyan) 8%, transparent), transparent 62%), var(--material);
+  background: radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--cyan) 10%, transparent), transparent 59%), radial-gradient(ellipse at 10% 100%, color-mix(in srgb, var(--violet) 8%, transparent), transparent 55%), var(--material);
   box-shadow: inset 0 1px var(--nx-glass-highlight);
 }
 .nex-flight-clock {
@@ -7747,7 +7747,7 @@ html[data-atmosphere="paused"] .nex-orbital-sphere__light {
   .nex-core-card {
     min-height: 0;
     gap: 5px;
-    padding: 0;
+    padding: 34px 10px 12px;
   }
   .nex-orbital-core {
     width: min(100%, 220px);
@@ -8295,5 +8295,195 @@ html[data-atmosphere="paused"] .nex-orbital-sphere__light {
   }
   .nex-briefing__heading {
     flex-wrap: wrap;
+  }
+}
+
+/* A12: optical cockpit and session instrument shelf. */
+.glass-optics {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  color: var(--nx-photon);
+  pointer-events: none;
+}
+.nex-stage-label {
+  position: absolute;
+  inset: 14px 16px auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: .07em;
+}
+.nex-stage-label span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.nex-stage-label svg {
+  color: var(--nx-photon);
+}
+.nex-console[data-view="stage"] .nex-workspace {
+  grid-template-columns: minmax(300px, 1.7fr) minmax(280px, 1fr);
+  height: clamp(660px, calc(100dvh - 100px), 940px);
+}
+.nex-console[data-view="stage"] .nex-command-rail {
+  display: none;
+}
+.nex-console[data-view="stage"] .nex-orbital-core {
+  width: min(100%, 530px, 43vh);
+}
+.nex-console[data-view="stage"] .nex-core-card {
+  background: radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--cyan) 13%, transparent), transparent 58%), var(--material);
+}
+.nex-window-shelf {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--nx-glass-border);
+  border-radius: 20px;
+  background: var(--nx-glass-bg);
+}
+.nex-window-shelf header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.nex-window-shelf header > div {
+  display: grid;
+  gap: 4px;
+}
+.nex-window-shelf header strong {
+  font: 500 16px var(--nx-heading);
+}
+.nex-window-shelf__items {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+  gap: 8px;
+}
+.nex-window-shelf__items > button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 52px;
+  padding: 10px;
+  text-align: left;
+  color: var(--text);
+  background: var(--material-strong);
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  font: inherit;
+}
+.nex-window-shelf__items > button > span {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+.nex-window-shelf__items strong {
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nex-window-shelf__items small {
+  color: var(--muted);
+  font-size: 10px;
+}
+.nex-window-shelf__items svg {
+  flex: none;
+  color: var(--nx-photon);
+}
+.execution-capacity {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  background: var(--material);
+}
+.execution-capacity__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 7px;
+}
+.execution-capacity__heading small {
+  font-size: 11px;
+  color: var(--muted);
+}
+.execution-capacity__track {
+  display: flex;
+  overflow: hidden;
+  height: 12px;
+  border-radius: 7px;
+  background: var(--hairline);
+}
+.execution-capacity__track span {
+  flex-basis: 0;
+  min-width: 0;
+  background: color-mix(in srgb, var(--cyan) 55%, var(--panel));
+}
+.execution-capacity__track span[data-busy="true"] {
+  background: color-mix(in srgb, var(--muted) 45%, var(--panel));
+  border-inline: 1px solid var(--material-strong);
+}
+.execution-capacity__slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.execution-capacity__slots span {
+  font-size: 11px;
+  padding: 5px 8px;
+  background: var(--nx-glass-bg);
+  border: 1px solid var(--hairline);
+  border-radius: 7px;
+}
+.execution-deferred {
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  padding: 12px;
+}
+.execution-deferred summary {
+  cursor: pointer;
+  min-height: 32px;
+  font-weight: 500;
+}
+.execution-deferred button {
+  width: 100%;
+  justify-content: space-between;
+  text-align: left;
+  min-height: 44px;
+}
+.execution-deferred button span {
+  overflow-wrap: anywhere;
+}
+.execution-deferred button small {
+  flex: none;
+  color: var(--muted);
+}
+@media (max-width: 700px) {
+  .nex-console[data-view="stage"] .nex-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+  }
+  .nex-console[data-view="stage"] .nex-orbital-core {
+    width: min(100%, 300px);
+  }
+  .nex-stage-label {
+    inset-inline: 10px;
+    font-size: 8px;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass-optics {
+    display: none;
   }
 }

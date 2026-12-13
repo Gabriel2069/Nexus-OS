@@ -2,6 +2,7 @@ import { civilDate, dateKey, shiftDate } from "./dates";
 import { getReadiness, rankMissions } from "./decision-engine";
 import { normalizeSearch } from "./navigation-state";
 import { occurrencesForDay } from "./routine-context";
+import { capacityBetween, tasksWithinBudget } from "./time-capacity";
 import type {
   NexusMission,
   NexusProject,
@@ -87,6 +88,7 @@ export function buildExecutionPlan(
   requestedMinutes = 45,
   projectId?: string,
   now = new Date(),
+  policy: "fit" | "ordered" = "fit",
 ) {
   const requested = Number.isFinite(requestedMinutes)
     ? Math.max(15, Math.min(240, Math.floor(requestedMinutes)))
@@ -134,6 +136,7 @@ export function buildExecutionPlan(
       Math.floor((midnight.getTime() - now.getTime()) / 60000),
     ),
   );
+  const capacity = capacityBetween(blockers.map(b => ({ start: b.start.getTime(), end: b.end.getTime() })), now.getTime(), midnight.getTime());
   const currentCheckin = w.checkin?.checkin_date === key ? w.checkin : null;
   const projects = new Map(w.projects.map((p) => [p.id, p]));
   const candidates = w.missions.filter(
@@ -144,8 +147,10 @@ export function buildExecutionPlan(
         ["Ativo", "Ideia"].includes(projects.get(m.project_id)?.status ?? "")),
   );
   const ranked = rankMissions(candidates, currentCheckin, now);
+  const ordered = tasksWithinBudget(ranked, available, ({ mission }) => missionMinutes(mission));
+  const queue = policy === "ordered" ? ordered.within : ranked;
   let used = 0;
-  const steps = ranked
+  const steps = queue
     .flatMap(({ mission }) => {
       const minutes = missionMinutes(mission);
       if (used + minutes > available) return [];
@@ -175,7 +180,12 @@ export function buildExecutionPlan(
     .slice(0, 5);
   // The cap is part of the plan: do not charge time for entries not displayed.
   const plannedMinutes = steps.reduce((sum, s) => sum + s.minutes, 0);
+  const selectedIds = new Set(steps.map(s => s.mission.id));
+  const deferred = ranked.filter(({ mission }) => !selectedIds.has(mission.id)).map(({ mission }) => mission);
   return {
+    capacity,
+    policy,
+    deferred,
     requested,
     available,
     plannedMinutes,
