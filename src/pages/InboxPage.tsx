@@ -1,5 +1,5 @@
 import { StellarSpark } from "../components/CosmicEnvironment";
-import { ArrowRight, Inbox, Layers3, Sparkles, Trash2, X } from "lucide-react";
+import { ArrowRight, Inbox, Layers3, Search, Sparkles, Trash2, X } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import { SurfaceCard } from "../components/SurfaceCard";
 import { PageLoading } from "../components/PageLoading";
@@ -7,6 +7,7 @@ import { WorkspaceFeedback } from "../components/WorkspaceFeedback";
 import { useNexus } from "../context/NexusContext";
 import { civilDate, dateKey, shiftDate } from "../lib/dates";
 import { emitUI } from "../lib/ui-events";
+import { normalizeSearch } from "../lib/navigation-state";
 import type { NexusMission } from "../types/nexus";
 
 export function InboxPage() {
@@ -20,10 +21,21 @@ export function InboxPage() {
   const [rank, setRank] = useState<NexusMission["rank"]>("C");
   const [dueDate, setDueDate] = useState("");
   const [projectId, setProjectId] = useState("");
+  const [query, setQuery] = useState("");
+  const [order, setOrder] = useState<"loaded" | "priority" | "title">("loaded");
+  const [confirmDiscard, setConfirmDiscard] = useState(false);
   const inbox = useMemo(
     () => workspace.missions.filter((m) => m.status === "Inbox"),
     [workspace.missions],
   );
+  const visible = useMemo(() => {
+    const terms = normalizeSearch(query).split(/\s+/).filter(Boolean);
+    const rows = inbox.filter((item) => terms.every((term) => normalizeSearch(item.title + " " + (item.notes ?? "")).includes(term)));
+    const weight = { Baixa: 0, Média: 1, Alta: 2, Crítica: 3 };
+    if (order === "priority") rows.sort((a, b) => weight[b.priority] - weight[a.priority]);
+    if (order === "title") rows.sort((a, b) => a.title.localeCompare(b.title, "pt-BR"));
+    return rows;
+  }, [inbox, query, order]);
   const selected = inbox.find((m) => m.id === selectedId) ?? null;
 
   function inspect(item: NexusMission) {
@@ -32,6 +44,7 @@ export function InboxPage() {
   }
   function chooseEntry(item: NexusMission) {
     setSelectedId(item.id);
+    setConfirmDiscard(false);
     setSaveError(null);
     setPriority(item.priority);
     setRank(item.rank);
@@ -44,7 +57,7 @@ export function InboxPage() {
     }
   }
   async function decide(discard: boolean) {
-    if (!selected || pending.current) return;
+    if (!selected || pending.current || (discard && !confirmDiscard)) return;
     pending.current = true;
     setBusy(true);
     setSaveError(null);
@@ -62,7 +75,7 @@ export function InboxPage() {
             },
       );
       const next = continueProcessing
-        ? inbox.find((m) => m.id !== selected.id)
+        ? visible.find((m) => m.id !== selected.id)
         : null;
       if (next) {
         chooseEntry(next);
@@ -108,27 +121,7 @@ export function InboxPage() {
           {inbox.length} pendência{inbox.length === 1 ? "" : "s"}
         </span>
       </header>
-      <section className="inbox-command-grid">
-        <SurfaceCard tone="amber" className="inbox-capture-card">
-          <span className="eyebrow">Captura rápida</span>
-          <h2>Libere espaço na cabeça.</h2>
-          <p>Anote agora. O destino pode esperar pelo contexto certo.</p>
-          <button
-            className="primary-button"
-            onClick={() => emitUI("quickAdd", { type: "inbox" })}
-          >
-            <Sparkles size={16} />
-            Capturar uma ideia
-          </button>
-        </SurfaceCard>
-        <SurfaceCard eyebrow="Processar bem" title="Três decisões, com calma">
-          <ol className="inbox-rule-list">
-            <li>Isso exige uma ação?</li>
-            <li>Quando precisa voltar à sua atenção?</li>
-            <li>É independente ou pertence a um projeto?</li>
-          </ol>
-        </SurfaceCard>
-      </section>
+      <div className="inbox-processing-desk">
       <section className={`inbox-workspace ${selected ? "has-inspector" : ""}`}>
         <SurfaceCard
           eyebrow="Pendências"
@@ -137,9 +130,16 @@ export function InboxPage() {
           <h2 className="inbox-list-heading" tabIndex={-1}>
             {inbox.length ? "Escolha uma entrada" : "Tudo processado"}
           </h2>
-          {inbox.length ? (
+          {inbox.length > 0 && (
+            <div className="inbox-filterbar">
+              <label><Search size={17} aria-hidden="true" /><input aria-label="Buscar entradas" placeholder="Buscar ideias e notas" value={query} disabled={busy} onChange={(e) => setQuery(e.target.value)} /></label>
+              <select aria-label="Ordenar entradas" value={order} disabled={busy} onChange={(e) => setOrder(e.target.value as typeof order)}><option value="loaded">Ordem carregada</option><option value="priority">Prioridade</option><option value="title">Título</option></select>
+              <span role="status">{visible.length} de {inbox.length}</span>
+            </div>
+          )}
+          {visible.length ? (
             <div className="inbox-list">
-              {inbox.map((item) => (
+              {visible.map((item) => (
                 <button
                   disabled={busy}
                   aria-pressed={selectedId === item.id}
@@ -166,8 +166,9 @@ export function InboxPage() {
           ) : (
             <div className="inbox-empty">
               <Inbox size={28} />
-              <strong>Nada esperando decisão.</strong>
-              <p>Suas próximas ideias têm um lugar para chegar.</p>
+              <strong>{inbox.length ? "Nenhuma entrada corresponde à busca." : "Nada esperando decisão."}</strong>
+              <p>{inbox.length ? "Altere ou limpe os termos da busca." : "Suas próximas ideias têm um lugar para chegar."}</p>
+              {inbox.length > 0 && <button className="secondary-button" onClick={() => setQuery("")}>Limpar busca</button>}
             </div>
           )}
         </SurfaceCard>
@@ -312,16 +313,39 @@ export function InboxPage() {
                 <button
                   className="text-button"
                   disabled={busy}
-                  onClick={() => void decide(true)}
+                  onClick={() => confirmDiscard ? void decide(true) : setConfirmDiscard(true)}
                 >
                   <Trash2 size={14} />
-                  Descartar entrada
+                  {confirmDiscard ? "Confirmar descarte" : "Descartar entrada"}
                 </button>
+                {confirmDiscard && <button className="secondary-button" disabled={busy} onClick={() => setConfirmDiscard(false)}>Manter entrada</button>}
               </div>
             </SurfaceCard>
           </aside>
         )}
       </section>
+      <section className="inbox-command-grid">
+        <SurfaceCard tone="amber" className="inbox-capture-card">
+          <span className="eyebrow">Captura rápida</span>
+          <h2>Libere espaço na cabeça.</h2>
+          <p>Anote agora. O destino pode esperar pelo contexto certo.</p>
+          <button
+            className="primary-button"
+            onClick={() => emitUI("quickAdd", { type: "inbox" })}
+          >
+            <Sparkles size={16} />
+            Capturar uma ideia
+          </button>
+        </SurfaceCard>
+        <SurfaceCard eyebrow="Processar bem" title="Três decisões, com calma">
+          <ol className="inbox-rule-list">
+            <li>Isso exige uma ação?</li>
+            <li>Quando precisa voltar à sua atenção?</li>
+            <li>É independente ou pertence a um projeto?</li>
+          </ol>
+        </SurfaceCard>
+      </section>
+      </div>
     </div>
   );
 }

@@ -1,8 +1,10 @@
 import { emitUI, UI_EVENTS } from "../lib/ui-events";
+import { parseMacCommand, type MacTool } from "../lib/nex-mac-command";
 import type { NexOperation, NexPanel } from "../lib/nex-tools";
 import {
   createContext,
   useContext,
+  useCallback,
   useEffect,
   useRef,
   useState,
@@ -11,6 +13,7 @@ import {
 import { useNexus } from "./NexusContext";
 import {
   parseLocalIntent,
+  briefingReadout,
   localReadout,
   dayReadout,
   nextReadout,
@@ -48,6 +51,11 @@ function useOwner() {
   const workspace = useNexus();
   const { refresh } = workspace;
   const [useAI, setUseAI] = useState(false);
+  const macTool = useRef<MacTool | null>(null);
+  const registerMacTool = useCallback((tool: MacTool) => {
+    macTool.current = tool;
+    return () => { if (macTool.current === tool) macTool.current = null; };
+  }, []);
   const surfaceVersion = useRef(0);
   useEffect(() => {
     const events = Object.entries(UI_EVENTS)
@@ -283,7 +291,23 @@ function useOwner() {
         contextShared: false,
         ...extra,
       });
+    const mac = parseMacCommand(input);
+    if (mac) {
+      const tool = macTool.current;
+      if (!tool) return local("Abra a página N.E.X e pareie a ponte Mac para usar esta ferramenta local.");
+      const answer = await run(async (signal) => {
+        const reply = await tool(mac, signal);
+        return signal.aborted ? undefined : reply;
+      }, "Consultando Mac");
+      return answer === undefined ? undefined : local(answer);
+    }
     if (intent) {
+      if (intent.kind === "briefing") {
+        if (workspace.loading || workspace.error) return local("Os dados do NexOS ainda não estão disponíveis. Atualize sua sessão antes do briefing.");
+        const result = briefingReadout(workspace.workspace);
+        openWindow("briefing", "Briefing operacional", { kind: "data", data: result.data });
+        return local(result.reply);
+      }
       if (intent.kind === "navigate") {
         navigate(nexAreas[intent.area].path);
         return local(`Abrindo ${nexAreas[intent.area].label}.`);
@@ -653,6 +677,7 @@ function useOwner() {
     memories,
     load,
     send,
+    registerMacTool,
     confirm,
     remember,
     forget,

@@ -1,4 +1,4 @@
-import { projectSummary } from "./execution-plan";
+import { projectSummary, executionCandidates } from "./execution-plan";
 import {
   localNexCommand,
   nexAreas,
@@ -7,7 +7,7 @@ import {
 } from "./nex-tools";
 import { civilDate, dateKey, shiftDate, APP_TIMEZONE } from "./dates";
 import { occurrencesForDay, formatOccurrenceTime } from "./routine-context";
-import { nextBestMission } from "./decision-engine";
+import { rankMissions } from "./decision-engine";
 import type { NexusWorkspace } from "../types/nexus.ts";
 
 export type LocalView =
@@ -39,7 +39,7 @@ export type LocalIntent =
     }
   | { kind: "overdue" }
   | { kind: "windows"; visible: boolean }
-  | { kind: "help" | "greeting" | "time" | "next" | "stop" };
+  | { kind: "help" | "greeting" | "time" | "next" | "stop" | "briefing" };
 const norm = (v: string) =>
   v
     .normalize("NFD")
@@ -48,6 +48,7 @@ const norm = (v: string) =>
     .trim()
     .replace(/[.!?]+$/, "");
 export const localExamples = [
+  "Resumo operacional",
   "O que tenho hoje?",
   "Agenda de amanhã",
   "Qual é meu próximo passo?",
@@ -80,6 +81,8 @@ export function parseLocalIntent(raw: string): LocalIntent | null {
   const value = norm(raw),
     nav = localNexCommand(raw);
   if (nav) return nav;
+  if (/^(resumo operacional|briefing|briefing do dia|situacao do dia|painel operacional)$/.test(value))
+    return { kind: "briefing" };
   if (/^(plano do dia|planejar execucao|planejar meu dia)$/.test(value))
     return { kind: "plan", minutes: 45 };
   const budget = value.match(
@@ -287,8 +290,45 @@ export function dayReadout(
     },
   };
 }
-export function nextReadout(w: NexusWorkspace) {
-  const m = nextBestMission(w.missions, w.checkin);
+/** Snapshot of loaded, owner-scoped records; not an exhaustive remote query. */
+export function operationalBriefing(w: NexusWorkspace, now = new Date()) {
+  const key = dateKey(now);
+  const day = civilDate(key);
+  const active = w.missions.filter((m) => ["A fazer", "Em andamento"].includes(m.status));
+  const overdue = active.filter((m) => m.due_at && Number.isFinite(Date.parse(m.due_at)) && dateKey(new Date(m.due_at)) < key);
+  const dueToday = active.filter((m) => m.due_at && Number.isFinite(Date.parse(m.due_at)) && dateKey(new Date(m.due_at)) === key);
+  const blocked = w.missions.filter((m) => m.status === "Bloqueada");
+  const inbox = w.missions.filter((m) => m.status === "Inbox");
+  const projects = w.projects.filter((p) => p.status === "Ativo");
+  const undirected = projects.filter((p) => !p.next_action?.trim());
+  const events = occurrencesForDay(w.calendarCommitments, day).filter((e) => e.end > now);
+  const next = rankMissions(executionCandidates(w), w.checkin?.checkin_date === key ? w.checkin : null, now)[0]?.mission ?? null;
+  const focusMinutes = w.focusSessions.filter((f) => f.status === "completed" &&
+    Number.isFinite(Date.parse(f.started_at)) && dateKey(new Date(f.started_at)) === key)
+    .reduce((sum, f) => sum + Math.max(0, f.actual_minutes ?? 0), 0);
+  const journey = w.journey?.journey_date === key ? w.journey : null;
+  return { key, active, overdue, dueToday, blocked, inbox, projects, undirected,
+    events, next, focusMinutes, journey };
+}
+export function briefingReadout(w: NexusWorkspace, now = new Date()) {
+  const b = operationalBriefing(w, now);
+  const summary = `${b.events.length} compromissos restantes · ${b.dueToday.length} prazos hoje · ${b.overdue.length} atrasados · ${b.inbox.length} entradas. Dados carregados.`;
+  return {
+    reply: summary + (b.next ? " Próxima ação sugerida: " + b.next.title + "." : " Nenhuma missão disponível para sugerir."),
+    data: {
+      local: true, limited: true, summary,
+      sectors: [
+        { module: "calendario", records: b.events.slice(0, 8).map(e => ({ title: e.title, note: formatOccurrenceTime(e) })) },
+        { module: "missoes", records: [...new Map([...(b.next ? [b.next] : []), ...b.overdue, ...b.dueToday, ...b.blocked].map(m => [m.id, m])).values()].slice(0, 12) },
+        { module: "inbox", records: b.inbox.slice(0, 8) },
+        { module: "projetos", records: b.undirected.slice(0, 8) },
+        { module: "foco", records: [{ title: "Foco concluído hoje", note: b.focusMinutes + " min registrados nos dados carregados" }] },
+      ],
+    },
+  };
+}
+export function nextReadout(w: NexusWorkspace, now = new Date()) {
+  const m = rankMissions(executionCandidates(w), w.checkin?.checkin_date === dateKey(now) ? w.checkin : null, now)[0]?.mission ?? null;
   return {
     reply: m
       ? `Próximo passo sugerido: ${m.title}. Usei as regras de prioridade, prazo e carga do NexOS, sem IA.`

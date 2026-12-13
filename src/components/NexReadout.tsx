@@ -1,4 +1,5 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, CalendarDays, ListChecks, Layers3, Inbox, Clock3, BookOpen, Activity } from "lucide-react";
+import { APP_TIMEZONE } from "../lib/dates";
 import { nexAreas } from "../lib/nex-tools";
 import { navigate } from "../lib/router";
 import { entityPath } from "../lib/navigation-state";
@@ -6,6 +7,7 @@ import { emitUI } from "../lib/ui-events";
 import { safeGoogleLink } from "../lib/nex-links";
 import { useNex } from "../context/NexContext";
 import { validFocusMinutes } from "../lib/focus-clock";
+const instruments = { calendario: CalendarDays, missoes: ListChecks, projetos: Layers3, inbox: Inbox, foco: Clock3, estudos: BookOpen } as const;
 const labels = Object.fromEntries(
   Object.entries(nexAreas).map(([k, v]) => [k, v.label]),
 );
@@ -48,11 +50,13 @@ export function NexReadout({
       };
     };
   };
-  const rows = payload.records ?? payload.data?.items ?? payload.data?.files;
+  const rawRows = payload.records ?? payload.data?.items ?? payload.data?.files;
+  const rows = Array.isArray(rawRows) ? rawRows.filter((item): item is Record<string, unknown> => !!item && typeof item === "object" && !Array.isArray(item)).slice(0,40) : undefined;
+  const sectors = Array.isArray(payload.sectors) ? payload.sectors.filter(s => !!s && typeof s.module === "string").slice(0, 12) : [];
   return (
     <div className="nex-readout">
-      {payload.summary && <p role="status">{payload.summary}</p>}
-      {payload.sectors?.length === 0 && (
+      {payload.summary && <div className="nex-readout-summary"><Activity size={18} aria-hidden="true"/><p role="status">{payload.summary}</p></div>}
+      {Array.isArray(payload.sectors) && sectors.length === 0 && (
         <p>Nenhum registro encontrado nos dados carregados.</p>
       )}
       {payload.service === "calendar" && (
@@ -69,16 +73,17 @@ export function NexReadout({
           Revisar importação da agenda · até 20 eventos
         </button>
       )}
-      {payload.sectors?.map((s) => (
-        <section key={s.module}>
-          <h3>{labels[s.module] ?? s.module}</h3>
+      {sectors.map((s, index) => {
+        const Icon = instruments[s.module as keyof typeof instruments] ?? Activity;
+        return <section className="nex-readout-sector" key={s.module + ":" + index}>
+          <header><Icon size={17} aria-hidden="true"/><h3>{labels[s.module] ?? s.module}</h3>{Array.isArray(s.records) && !s.error && <small>{s.records.length} registros</small>}</header>
           {s.error ? (
             <p role="alert">{s.error}</p>
           ) : (
             <NexReadout data={s} onFile={onFile} showDetails={false} />
           )}
-        </section>
-      ))}
+        </section>;
+      })}
       {payload.place && (
         <>
           <h3>{payload.place}</h3>
@@ -142,8 +147,10 @@ export function NexReadout({
         );
         const id = typeof row.id === "string" ? row.id : null;
         return (
-          <article key={i}>
-            <strong>{title}</strong>
+          <article key={id ?? i} className="nex-readout-record">
+            <header className="nex-readout-record__header"><strong>{title}</strong>{typeof row.status === "string" && <span className="nex-readout-status" data-status={row.status}>{row.status}</span>}</header>
+            {payload.module === "projetos" && typeof row.progress === "number" && Number.isFinite(row.progress) && <div className="nex-readout-progress"><div><span>Progresso registrado</span><strong>{Math.round(Math.min(100, Math.max(0, row.progress)))}%</strong></div><div role="progressbar" aria-label="Progresso registrado" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.min(100,Math.max(0,row.progress))}><span style={{width:Math.min(100,Math.max(0,row.progress))+"%"}}/></div></div>}
+            {payload.module === "missoes" && <div className="nex-readout-meta">{typeof row.priority === "string" && <span>{row.priority}</span>}{typeof row.rank === "string" && <span>Rank {row.rank}</span>}{validFocusMinutes(row.duration_minutes) && <span><Clock3 size={12}/>{String(row.duration_minutes)} min</span>}</div>}
             {safeGoogleLink(row.webViewLink ?? row.htmlLink) && (
               <a
                 href={safeGoogleLink(row.webViewLink ?? row.htmlLink)!}
@@ -181,12 +188,11 @@ export function NexReadout({
                   Ler no N.E.X
                 </button>
               )}
-            {Boolean(row.status) && <p>{String(row.status)}</p>}
             {Boolean(row.note) && <p>{String(row.note)}</p>}
             {Boolean(row.next_action) && (
               <p>Próxima ação: {String(row.next_action)}</p>
             )}
-            {Boolean(row.due_at) && <p>Prazo: {String(row.due_at)}</p>}
+            {typeof row.due_at === "string" && Number.isFinite(Date.parse(row.due_at)) && <p className="nex-readout-due"><CalendarDays size={14}/> Prazo: {new Intl.DateTimeFormat("pt-BR",{dateStyle:"short",timeStyle:"short",timeZone:APP_TIMEZONE}).format(new Date(row.due_at))}</p>}
             {payload.service === "tasks" && (
               <button
                 className="secondary-button"

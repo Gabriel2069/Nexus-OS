@@ -1,0 +1,91 @@
+import assert from "node:assert/strict";
+import { mkdir, writeFile } from "node:fs/promises";
+import { pathToFileURL } from "node:url";
+import { resolve } from "node:path";
+
+const { chromium } = await import(pathToFileURL(resolve(process.env.FLIGHT_PLAYWRIGHT_ENTRY)).href);
+const origin = "http://127.0.0.1:5173";
+const routes = [
+  ["/", ".observatory-scene", "agora"],
+  ["/nex", ".nex-stage-assembly", "nex"],
+  ["/hoje", ".trajectory-desk", "hoje"],
+  ["/planejamento", ".planning-table", "planejamento"],
+  ["/missoes", ".mission-command-deck", "missoes"],
+  ["/projetos", ".portfolio-command", "projetos"],
+  ["/calendario", ".calendar-chart-column", "calendario"],
+  ["/inbox", ".inbox-processing-desk", "inbox"],
+  ["/foco", ".concentration-chamber", "foco"],
+  ["/financas", ".finance-vault", "financas"],
+  ["/life-rpg", ".evolution-atlas", "life"],
+  ["/rotinas", ".rhythm-station", "rotinas"],
+  ["/estudos", ".academic-observatory", "estudos"],
+  ["/insights", ".analysis-station", "insights"],
+  ["/revisao", ".review-recalibration", "revisao"],
+  ["/metas", '[data-context-atlas="horizon"]', "metas"],
+  ["/saude", '[data-context-atlas="wellbeing"]', "saude"],
+  ["/conhecimento", '[data-context-atlas="knowledge"]', "conhecimento"],
+  ["/biblioteca", '[data-context-atlas="archive"]', "biblioteca"],
+  ["/historico", '[data-context-atlas="history"]', "historico"],
+  ["/tutorial", ".flight-manual", "tutorial"],
+];
+const variants = [
+  { name: "desktop", width: 1440, height: 1000, theme: "dark" },
+  { name: "mobile", width: 390, height: 844, theme: "dark" },
+  { name: "light", width: 1280, height: 900, theme: "light" },
+];
+const out = "flight-ui-evidence";
+await mkdir(out, { recursive: true });
+const browser = await chromium.launch({ headless: true });
+const results = [];
+const failures = [];
+try {
+  for (const variant of variants) {
+    const context = await browser.newContext({
+      viewport: { width: variant.width, height: variant.height },
+      deviceScaleFactor: 1,
+      reducedMotion: "reduce",
+      colorScheme: variant.theme,
+      serviceWorkers: "block",
+    });
+    await context.addInitScript(({ theme }) => {
+      localStorage.setItem("nexus-theme", theme);
+      localStorage.setItem("nexos-atmosphere", "paused");
+    }, variant);
+    // Demo-only: never contact Supabase, Google, fonts, or external providers.
+    await context.route("**/*", (route) => {
+      const url = route.request().url();
+      return url.startsWith(origin + "/") ? route.continue() : route.abort();
+    });
+    const page = await context.newPage();
+    let errors = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    const selected = variant.name === "light" ? routes.filter(([path]) => ["/", "/nex", "/projetos", "/financas", "/foco"].includes(path)) : routes;
+    for (const [path, selector, label] of selected) {
+      errors = [];
+      try {
+        await page.goto(origin + path, { waitUntil: "domcontentloaded" });
+        await page.locator(selector).first().waitFor({ state: "visible", timeout: 18000 });
+        await page.locator("main.page-content h1").first().waitFor({ state: "visible", timeout: 5000 });
+        await page.evaluate(() => document.fonts.ready);
+        await page.screenshot({ path: out + "/" + variant.name + "-" + label + ".jpg", type: "jpeg", quality: 82, animations: "disabled" });
+        const geometry = await page.locator("main.page-content").evaluate((main) => {
+          const rect = main.getBoundingClientRect();
+          return { width: Math.round(rect.width), scrollWidth: main.scrollWidth, clientWidth: main.clientWidth, viewport: innerWidth, title: main.querySelector("h1")?.textContent?.trim() };
+        });
+        assert.ok(geometry.width > 0, "main width");
+        assert.equal(await page.locator("html").getAttribute("data-theme"), variant.theme);
+        assert.deepEqual(errors, [], "uncaught page errors");
+        results.push({ variant: variant.name, path, ...geometry, overflow: Math.max(0, geometry.scrollWidth - geometry.clientWidth), status: "rendered" });
+      } catch (error) {
+        failures.push({ variant: variant.name, path, error: String(error), pageErrors: errors });
+        await page.screenshot({ path: out + "/failure-" + variant.name + "-" + label + ".jpg", type: "jpeg", quality: 80 }).catch(() => {});
+      }
+    }
+    await context.close();
+  }
+} finally {
+  await browser.close();
+  await writeFile(out + "/report.json", JSON.stringify({ results, failures }, null, 2));
+}
+console.log(JSON.stringify({ rendered: results.length, failures, overflow: results.filter(r => r.overflow > 2) }, null, 2));
+assert.equal(failures.length, 0, "All representative screens must render");

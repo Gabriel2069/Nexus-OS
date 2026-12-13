@@ -42,7 +42,7 @@ export function Sidebar({ pathname, collapsed, onToggle }: SidebarProps) {
         {!collapsed && (
           <div className="sidebar__brand-copy">
             <strong>NexOS</strong>
-            <span>Observatório pessoal</span>
+            <span>Observatório pessoal</span><i className="sidebar-brand-coordinate" aria-hidden="true">NEX / 01</i>
           </div>
         )}
       </div>

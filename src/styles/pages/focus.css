@@ -34,6 +34,7 @@
 }
 .focus-console {
   text-align: center;
+  background: radial-gradient(ellipse at 50% 42%, color-mix(in srgb,var(--cyan) 8%,transparent),transparent 60%),var(--material);
 }
 .focus-clock__ring {
   --progress: 0deg;
@@ -795,3 +796,14 @@
     grid-template-columns: 44px minmax(0, 1fr) 44px;
   }
 }
+
+.focus-layout.concentration-chamber{grid-template-columns:1fr;gap:14px;max-width:960px;margin-inline:auto;width:100%;}
+.concentration-chamber .focus-console{position:relative;border-radius:32px 32px 18px 18px;min-height:460px;background:radial-gradient(ellipse at 50% 44%,color-mix(in srgb,var(--cyan) 9%,transparent),transparent 60%),var(--material);}
+.concentration-chamber__caption{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:11px;color:var(--muted);margin-bottom:18px;}
+.concentration-chamber .focus-modes{justify-content:center;}
+.concentration-lens{position:relative;isolation:isolate;display:grid;place-items:center;}
+.concentration-lens__axis{position:absolute;inset:12% 0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,transparent,var(--deck-hairline),transparent) center/100% 1px no-repeat,radial-gradient(ellipse,transparent 61%,var(--hairline) 61.3%,transparent 62%);opacity:.7;}
+.concentration-chamber .focus-side{position:static;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0;border:1px solid var(--hairline);border-radius:18px;}
+.concentration-chamber .focus-side > .surface-card{border:0;border-radius:0;background:transparent;box-shadow:none;}
+.concentration-chamber .focus-side > .surface-card + .surface-card{border-left:1px solid var(--hairline);}
+@media(max-width:600px){.concentration-chamber .focus-console{min-height:0;border-radius:22px;}.concentration-chamber .focus-side{grid-template-columns:1fr;}.concentration-chamber .focus-side > .surface-card + .surface-card{border-left:0;border-top:1px solid var(--hairline);}}

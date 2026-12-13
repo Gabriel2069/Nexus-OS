@@ -23,6 +23,8 @@ export function NexOrbitalCore({
             <stop offset="1" stopColor="currentColor" stopOpacity="0" />
           </radialGradient>
         </defs>
+        <circle cx="160" cy="160" r="147" fill="none" stroke="currentColor" strokeOpacity=".18" strokeDasharray="1 5" />
+        <circle cx="160" cy="160" r="140" fill="none" stroke="currentColor" strokeOpacity=".42" strokeDasharray="82 21 6 21" strokeWidth="1.5" />
         <circle
           cx="160"
           cy="160"

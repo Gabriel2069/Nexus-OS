@@ -11,7 +11,7 @@ registerHooks({
     return next(specifier, context);
   },
 });
-const { parseLocalIntent, dayReadout, localReadout } = await import(
+const { parseLocalIntent, dayReadout, localReadout, operationalBriefing, briefingReadout } = await import(
   "../src/lib/nex-local.ts"
 );
 const { addNexWindow, clampWindow } = await import("../src/lib/nex-windows.ts");
@@ -272,4 +272,48 @@ test("re-query updates data and title without replacing window identity", () => 
   assert.equal(result[0].id, "stable");
   assert.equal(result[0].title, "Busca B");
   assert.equal(result[0].body.data.query, "B");
+});
+
+test("operational briefing separates inbox, blocked and executable missions and uses Sao Paulo date", () => {
+  const now = new Date("2026-10-14T01:00:00Z");
+  const mission = (id, status, due_at) => ({ id, title: id, status, due_at, priority: "Alta", rank: "B", duration_minutes: 45 });
+  const w = {
+    missions: [
+      mission("today", "A fazer", "2026-10-14T02:00:00Z"),
+      mission("overdue", "Em andamento", "2026-10-12T18:00:00Z"),
+      mission("inbox", "Inbox", null),
+      mission("blocked", "Bloqueada", "2026-10-12T18:00:00Z"),
+      mission("closed", "Feita", "2026-10-12T18:00:00Z"),
+    ],
+    projects: [{ id: "p", name: "P", status: "Ativo", next_action: null }],
+    calendarCommitments: [],
+    focusSessions: [
+      { status: "completed", actual_minutes: 25, started_at: "2026-10-13T22:00:00Z" },
+      { status: "active", actual_minutes: 40, started_at: "2026-10-13T22:00:00Z" },
+      { status: "completed", actual_minutes: 60, started_at: "2026-10-12T22:00:00Z" },
+    ],
+    checkin: null, journey: null,
+  };
+  const b = operationalBriefing(w, now);
+  assert.equal(b.key, "2026-10-13");
+  assert.deepEqual(b.dueToday.map(m => m.id), ["today"]);
+  assert.deepEqual(b.overdue.map(m => m.id), ["overdue"]);
+  assert.deepEqual(b.blocked.map(m => m.id), ["blocked"]);
+  assert.equal(b.inbox.length, 1);
+  assert.equal(b.undirected.length, 1);
+  assert.equal(b.focusMinutes, 25);
+  assert.equal(b.next.id, "overdue");
+  assert.equal(briefingReadout(w, now).data.limited, true);
+  assert.deepEqual(parseLocalIntent("Resumo operacional"), { kind: "briefing" });
+  assert.equal(parseLocalIntent("Resumo operacional e apagar tudo"), null);
+});
+
+test("Flight Deck controls resolve locally and recommendations share planner eligibility",async()=>{
+  const {flightInstruments}=await import("../src/lib/flight-instruments.ts");
+  const {parseMacCommand}=await import("../src/lib/nex-mac-command.ts");
+  const {nextReadout}=await import("../src/lib/nex-local.ts");
+  assert.equal(flightInstruments.length,9);
+  for(const item of flightInstruments) assert.ok(parseLocalIntent(item.command)||parseMacCommand(item.command),item.command);
+  const w={projects:[{id:"paused",status:"Em espera"},{id:"live",status:"Ativo"}],missions:[{id:"a",title:"Paused",project_id:"paused",status:"A fazer",priority:"Crítica",rank:"S",duration_minutes:45},{id:"b",title:"Active",project_id:"live",status:"A fazer",priority:"Baixa",rank:"D",duration_minutes:45}],checkin:null};
+  assert.equal(nextReadout(w,new Date("2026-10-14T12:00:00Z")).data.records[0].id,"b");
 });

@@ -150,6 +150,8 @@ export function TodayPage() {
       </section>
 
       {!workspaceError && (
+        <div className="trajectory-desk">
+        <div className="trajectory-desk__main">
         <section className="today-context-grid">
           <SurfaceCard
             tone="blue"
@@ -189,6 +191,60 @@ export function TodayPage() {
             )}
           </SurfaceCard>
 
+        </section>
+        <section className="today-flow-grid">
+          <SurfaceCard
+            eyebrow="Trajetória"
+            title="O que ainda vem hoje"
+            action={
+              <button
+                className="text-button"
+                aria-label="Abrir Calendário"
+                onClick={() => navigate("/calendario")}
+              >
+                <CalendarDays size={17} />
+              </button>
+            }
+          >
+            <div className="today-timeline">
+              {remainingToday.slice(0, 6).map((event) => (
+                <div
+                  className={
+                    context.current?.id === event.id ? "is-current" : ""
+                  }
+                  key={event.id}
+                >
+                  <span>{clock(event.start)}</span>
+                  <i />
+                  <div>
+                    <strong>{event.title}</strong>
+                    <small>
+                      {clock(event.start)}–{clock(event.end)}
+                    </small>
+                  </div>
+                </div>
+              ))}
+              {!remainingToday.length && (
+                <div className="empty-compact">
+                  Sem outros compromissos fixos hoje.
+                </div>
+              )}
+            </div>
+            {remainingToday.length > 6 && (
+              <button
+                className="text-button"
+                onClick={() => navigate("/calendario")}
+              >
+                Ver agenda completa · {remainingToday.length} compromissos{" "}
+                <ArrowRight size={14} />
+              </button>
+            )}
+          </SurfaceCard>
+
+        </section>
+        <ExecutionWorkbench compact />
+        </div>
+        <aside className="trajectory-desk__side" aria-label="Energia e estudo">
           <SurfaceCard
             tone="amber"
             className="checkin-card checkin-card--compact"
@@ -269,61 +325,6 @@ export function TodayPage() {
               )}
             </button>
           </SurfaceCard>
-        </section>
-      )}
-
-      {!workspaceError && <ExecutionWorkbench compact />}
-
-      {!workspaceError && (
-        <section className="today-flow-grid">
-          <SurfaceCard
-            eyebrow="Trajetória"
-            title="O que ainda vem hoje"
-            action={
-              <button
-                className="text-button"
-                aria-label="Abrir Calendário"
-                onClick={() => navigate("/calendario")}
-              >
-                <CalendarDays size={17} />
-              </button>
-            }
-          >
-            <div className="today-timeline">
-              {remainingToday.slice(0, 6).map((event) => (
-                <div
-                  className={
-                    context.current?.id === event.id ? "is-current" : ""
-                  }
-                  key={event.id}
-                >
-                  <span>{clock(event.start)}</span>
-                  <i />
-                  <div>
-                    <strong>{event.title}</strong>
-                    <small>
-                      {clock(event.start)}–{clock(event.end)}
-                    </small>
-                  </div>
-                </div>
-              ))}
-              {!remainingToday.length && (
-                <div className="empty-compact">
-                  Sem outros compromissos fixos hoje.
-                </div>
-              )}
-            </div>
-            {remainingToday.length > 6 && (
-              <button
-                className="text-button"
-                onClick={() => navigate("/calendario")}
-              >
-                Ver agenda completa · {remainingToday.length} compromissos{" "}
-                <ArrowRight size={14} />
-              </button>
-            )}
-          </SurfaceCard>
-
           <SurfaceCard
             tone="violet"
             eyebrow="Estudo"
@@ -357,7 +358,8 @@ export function TodayPage() {
               </p>
             )}
           </SurfaceCard>
-        </section>
+        </aside>
+        </div>
       )}
 
       {!workspaceError && (

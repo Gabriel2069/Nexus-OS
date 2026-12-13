@@ -34,6 +34,7 @@ export function ExecutionWorkbench({
   const [minutes, setMinutes] = useState(initialMinutes),
     [project, setProject] = useState(initialProject),
     [now, setNow] = useState(() => new Date());
+  const [policy, setPolicy] = useState<"fit" | "ordered">("fit");
   useEffect(() => {
     const update = () => {
       if (!document.hidden) setNow(new Date());
@@ -46,8 +47,8 @@ export function ExecutionWorkbench({
     };
   }, []);
   const plan = useMemo(
-    () => buildExecutionPlan(workspace, minutes, project || undefined, now),
-    [workspace, minutes, project, now],
+    () => buildExecutionPlan(workspace, minutes, project || undefined, now, policy),
+    [workspace, minutes, project, now, policy],
   );
   if (loading) return <p role="status">Preparando os dados do plano…</p>;
   if (error) return <WorkspaceFeedback error={error} retry={refresh} />;
@@ -71,6 +72,9 @@ export function ExecutionWorkbench({
         </div>
         <span className="surface-chip">Sem IA</span>
       </header>
+      <div className="planning-table">
+      <aside className="planning-table__controls" aria-label="Parâmetros de planejamento">
+        <div className="planning-table__dial" aria-label={`${plan.plannedMinutes} minutos planejados em ${plan.available} disponíveis`}><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--hairline)" strokeWidth="2" strokeDasharray="2 5"/><circle cx="60" cy="60" r="43" fill="none" stroke="var(--hairline)" strokeWidth="8"/><circle cx="60" cy="60" r="43" fill="none" stroke="var(--cyan)" strokeWidth="8" strokeLinecap="round" pathLength="100" strokeDasharray={`${plan.available > 0 ? Math.min(100,plan.plannedMinutes / plan.available * 100) : 0} 100`} transform="rotate(-90 60 60)"/></svg><div><strong>{plan.plannedMinutes}</strong><small>MIN / {plan.available} DISP.</small></div></div>
       <div className="execution-controls">
         <label>
           Tempo disponível
@@ -110,6 +114,12 @@ export function ExecutionWorkbench({
             )}
           </select>
         </label>
+        <label>Estratégia
+          <select value={policy} onChange={e => { setPolicy(e.target.value as typeof policy); setNow(new Date()); }}>
+            <option value="fit">Aproveitar o tempo livre</option>
+            <option value="ordered">Preservar ordem de prioridade</option>
+          </select>
+        </label>
         <button className="secondary-button" onClick={() => setNow(new Date())}>
           Recalcular
         </button>
@@ -122,6 +132,16 @@ export function ExecutionWorkbench({
           margem
         </span>
       </div>
+      </aside>
+      <div className="planning-table__sequence">
+      <section className="execution-capacity" aria-label="Capacidade até o fim do dia">
+        <div className="execution-capacity__heading"><strong>Capacidade restante do dia</strong><small>{plan.capacity.freeMinutes} min livres · {plan.capacity.busyMinutes} min ocupados</small></div>
+        <div className="execution-capacity__track" role="img" aria-label={`${plan.capacity.freeMinutes} minutos livres, ${plan.capacity.busyMinutes} ocupados`}>
+          {[...plan.capacity.free.map(b => ({ ...b, busy: false })), ...plan.capacity.busy.map(b => ({ ...b, busy: true }))].sort((a,b) => a.start - b.start).map(b => <span key={b.start + ":" + b.end} data-busy={b.busy} style={{ flexGrow: b.end - b.start }} title={`${clock(new Date(b.start))} a ${clock(new Date(b.end))} · ${b.busy ? "Ocupado" : "Livre"}`} />)}
+        </div>
+        <div className="execution-capacity__slots">{plan.capacity.free.slice(0, 4).map(b => <span key={b.start}>{clock(new Date(b.start))} a {clock(new Date(b.end))}</span>)}{!plan.capacity.free.length && <small>Sem intervalos livres nos horários carregados.</small>}{plan.capacity.free.length > 4 && <small>+{plan.capacity.free.length - 4} intervalos</small>}</div>
+        <small className="muted">Agenda local carregada; não reserva intervalos. Compromissos opcionais não bloqueiam o cálculo.</small>
+      </section>
       {plan.blocker && (
         <p className="execution-constraint">
           <CalendarClock size={15} />
@@ -138,6 +158,7 @@ export function ExecutionWorkbench({
           planejar.
         </p>
       )}
+      <h3 className="planning-sequence-title">Sequência de execução <small>{plan.steps.length} ações inteiras</small></h3>
       <ol className="execution-steps">
         {plan.steps.map((s, i) => (
           <li key={s.mission.id}>
@@ -199,6 +220,14 @@ export function ExecutionWorkbench({
           </button>
         </div>
       )}
+      {plan.deferred.length > 0 && (
+        <details className="execution-deferred">
+          <summary>{plan.deferred.length} missões fora desta sequência</summary>
+          <p className="muted">Ficaram fora por duração, prioridade ou limite de cinco ações. Não foram alteradas.</p>
+          {plan.deferred.slice(0, 8).map(m => <button className="text-button" key={m.id} onClick={() => navigate(entityPath("mission", m.id))}><span>{m.title}</span><small>{m.duration_minutes && m.duration_minutes > 0 ? m.duration_minutes : 45} min</small><ArrowUpRight size={13}/></button>)}
+          {plan.deferred.length > 8 && <button className="text-button" onClick={() => navigate("/missoes")}>Ver demais missões</button>}
+        </details>
+      )}
       {!compact && (
         <div className="execution-attention" aria-label="Pendências conectadas">
           <button onClick={() => navigate("/inbox")}>
@@ -221,10 +250,12 @@ export function ExecutionWorkbench({
           </button>
         </div>
       )}
+      </div>
+      </div>
       <footer className="execution-footnote">
         <ListFilter size={13} />
         <span>
-          Plano sugerido às {clock(plan.generatedAt)} · até 5 ações. Duração
+          Plano sugerido às {clock(plan.generatedAt)} · até 5 ações inteiras. Duração
           ausente usa estimativa de 45 min. Não reserva horários; agenda parcial
           e sem tempo de deslocamento.
         </span>

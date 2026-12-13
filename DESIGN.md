@@ -61,3 +61,15 @@ Planejamento, Hoje e o desktop N.E.X usam a mesma bancada: tempo disponível, li
 ## A09 — acabamento e descoberta
 
 Menu móvel separa captura e recolhimento, com presença interrompível e estados de acesso imediatos. A biblioteca de comandos N.E.X é pesquisável e pede o conteúdo pessoal antes de preparar ações; não executa exemplos de criação. Rotinas abre o registro exato e informa a próxima etapa. Refração de luz fica em uma camada própria do card, acionada por ponteiro de mouse e limitada a um frame pendente, sem transformar texto ou animar blur. Temas e alternativas estáticas preservados. [Revisão e limites](docs/design/A09_REVIEW.md).
+
+## A14 · Flight Deck / observatório cinematográfico
+
+Direção autorizada para substituir a repetição de cards: vazio grafite-azulado, metal óptico, tipografia editorial, luz seletiva. N.E.X passa a uma arquitetura palco/transmissão/linha de contexto; nove instrumentos locais em cinturão funcional, com grade em telas estreitas. Órbitas e núcleo reagem a estados reais; delta temporal suavizado, cadência ociosa reduzida. Mantidos estrela, relógio de Foco, dados, controles, navegação, permissões e fallback de transparência. Não equivale a aprovação estética nem a QA em navegador.
+
+A14 continuidade: seis famílias de setores para 21 destinos; materiais de leitura mais silenciosos, faixas de métricas e listas contínuas em execução, estudo, revisão, finanças e triagem. As coordenadas identificam destinos, não são telemetria. Foco mantém o mostrador aprovado. A cobertura dos owners não certifica individualmente as telas.
+
+## A15 · Arquitetura de trabalho
+
+A revisão A14 não basta como redesenho completo. A15 reorganiza as árvores React por tarefa: Agora como observatório assimétrico com trajetória e operações; Hoje como mesa de trajetória e contexto pessoal; Planejamento como mesa tática com parâmetros, mostrador de capacidade e sequência. Não há nova camada global de CSS nem substituição do relógio Foco. A validação estética depende de avaliação renderizada.
+
+A15 continuidade: catálogo de projetos em linhas com lentes de progresso; Missões com central de controle da fila; Calendário com coluna de janelas livres; Foco com mostrador preservado e contexto abaixo; Inbox centrada na triagem; Finanças com fluxo realizado comparável e registro lateral; Life RPG com atributos em constelação de leitura; Rotinas com mostrador de conclusão; Estudos com observatório de agenda; Insights e revisão em estações distintas; áreas contextuais com busca real por registros e variantes de acervo, horizonte, história, conhecimento e bem-estar; tutorial como manual de voo. Todos os componentes continuam usando contratos originais de dados e ações. Não se afirma que módulos que ainda não têm modelo próprio tenham sido implementados integralmente.

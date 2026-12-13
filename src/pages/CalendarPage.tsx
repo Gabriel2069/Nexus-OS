@@ -313,6 +313,7 @@ export function CalendarPage() {
         </p>
       )}
       <section className="calendar-layout calendar-layout--consultable">
+        <div className="calendar-chart-column">
         <SurfaceCard className="calendar-card">
           <div className="calendar-toolbar">
             <strong>{monthLabel}</strong>
@@ -449,6 +450,51 @@ export function CalendarPage() {
             })}
           </div>
         </SurfaceCard>
+        <SurfaceCard
+          tone="green"
+          eyebrow="Espaço disponível"
+          title={windows.length ? "Janelas livres" : "Sem janela longa"}
+        >
+          <div className="free-window-list">
+            {windows.slice(0, 4).map((window, index) => {
+              const preset = focusPreset(window.minutes);
+              const current =
+                selectedIsToday &&
+                index === 0 &&
+                window.start <= now &&
+                window.end > now;
+              return (
+                <div
+                  className="free-window"
+                  key={`${window.start.toISOString()}-${window.end.toISOString()}`}
+                >
+                  <div>
+                    <strong>
+                      {time(window.start)}–{time(window.end)}
+                    </strong>
+                    <span>{window.minutes} min livres</span>
+                  </div>
+                  {current && (
+                    <button
+                      className="secondary-button"
+                      onClick={() => navigate(`/foco?minutes=${preset}`)}
+                    >
+                      <Focus size={14} />
+                      Foco {preset}
+                    </button>
+                  )}
+                </div>
+              );
+            })}
+            {!windows.length && (
+              <p className="panel-copy">
+                Entre 7h e 22h não há um intervalo livre de pelo menos 25
+                minutos neste dia.
+              </p>
+            )}
+          </div>
+        </SurfaceCard>
+        </div>
         <aside className="calendar-agenda calendar-day-inspector">
           <SurfaceCard tone="blue" className="day-inspector-card">
             <div className="day-inspector__header">
@@ -473,6 +519,7 @@ export function CalendarPage() {
                 </button>
               </div>
             </div>
+            <div className="calendar-day-band" aria-label={`${Math.round(busyMinutes)} minutos ocupados no dia`}><span style={{width: Math.max(0,Math.min(100,busyMinutes/1440*100))+"%"}}/></div>
             <div className="day-inspector__metrics">
               <span>
                 <strong>
@@ -620,50 +667,6 @@ export function CalendarPage() {
         </aside>
       </section>
       <section className="calendar-horizon">
-        <SurfaceCard
-          tone="green"
-          eyebrow="Espaço disponível"
-          title={windows.length ? "Janelas livres" : "Sem janela longa"}
-        >
-          <div className="free-window-list">
-            {windows.slice(0, 4).map((window, index) => {
-              const preset = focusPreset(window.minutes);
-              const current =
-                selectedIsToday &&
-                index === 0 &&
-                window.start <= now &&
-                window.end > now;
-              return (
-                <div
-                  className="free-window"
-                  key={`${window.start.toISOString()}-${window.end.toISOString()}`}
-                >
-                  <div>
-                    <strong>
-                      {time(window.start)}–{time(window.end)}
-                    </strong>
-                    <span>{window.minutes} min livres</span>
-                  </div>
-                  {current && (
-                    <button
-                      className="secondary-button"
-                      onClick={() => navigate(`/foco?minutes=${preset}`)}
-                    >
-                      <Focus size={14} />
-                      Foco {preset}
-                    </button>
-                  )}
-                </div>
-              );
-            })}
-            {!windows.length && (
-              <p className="panel-copy">
-                Entre 7h e 22h não há um intervalo livre de pelo menos 25
-                minutos neste dia.
-              </p>
-            )}
-          </div>
-        </SurfaceCard>
         <SurfaceCard
           tone="slate"
           eyebrow="Adiante"

@@ -90,6 +90,8 @@ export function SectionPage({
 }: SectionPageProps) {
   const { workspace, loading, error, refresh } = useNexus();
   const [openPanel, setOpenPanel] = useState<string | null>(null);
+  const [search, setSearch] = useState("");
+  const atlas = title === "Biblioteca" ? "archive" : title === "Histórico" ? "history" : title === "Segundo Cérebro" ? "knowledge" : title === "Metas" ? "horizon" : title === "Bem-estar" ? "wellbeing" : "general";
   const context = useMemo(
     () => buildContext(title, workspace),
     [title, workspace],
@@ -100,7 +102,7 @@ export function SectionPage({
   if (error) return <WorkspaceFeedback error={error} retry={refresh} />;
 
   return (
-    <div className="page-stack contextual-section-page">
+    <div className="page-stack contextual-section-page" data-context-atlas={atlas}>
       <section className={`orbital-heading page-hero--${tone}`}>
         <div>
           <span className="eyebrow">{eyebrow}</span>
@@ -118,6 +120,8 @@ export function SectionPage({
         )}
       </section>
 
+      <div className="context-atlas">
+      <aside className="context-atlas__signal" aria-label="Contexto e indicadores">
       {context && (
         <SurfaceCard tone={tone} className="context-signal-card">
           <div className="context-signal">
@@ -149,17 +153,24 @@ export function SectionPage({
         </section>
       )}
 
+      </aside>
+      <div className="context-atlas__records">
+      {context && <div className="context-atlas__toolbar"><div><span className="eyebrow">Consulta / dados carregados</span><h2>{atlas === "archive" ? "Acervo de referências" : atlas === "history" ? "Registro de acontecimentos" : atlas === "knowledge" ? "Índice de conhecimento" : atlas === "horizon" ? "Direções em curso" : "Registros do cotidiano"}</h2></div><label><span>Filtrar registros</span><input type="search" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Título, detalhe ou categoria"/></label></div>}
       {context ? (
         <section className="context-live-grid">
-          {context.groups.map((group) => (
-            <SurfaceCard
+          {context.groups.map((group, index) => {
+            const normalize = (v:string) => v.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+            const terms = normalize(search.trim()).split(/\s+/).filter(Boolean);
+            const visibleItems = group.items.filter(item=>terms.every(term=>normalize([group.title,item.label,item.detail,item.meta??""].join(" ")).includes(term)));
+            return <SurfaceCard
               tone={tone}
               key={group.title}
-              eyebrow={group.eyebrow}
+              eyebrow={String(index+1).padStart(2,"0")+" / "+group.eyebrow}
               title={group.title}
+              className="context-atlas__record-group"
             >
               <div className="context-live-list">
-                {group.items.map((item) => (
+                {visibleItems.map((item) => (
                   <ContextItem key={item.id} item={item}>
                     <div>
                       <strong>{item.label}</strong>
@@ -169,12 +180,12 @@ export function SectionPage({
                     {item.action && <ArrowRight size={14} />}
                   </ContextItem>
                 ))}
-                {!group.items.length && (
-                  <div className="empty-compact">{group.empty}</div>
+                {!visibleItems.length && (
+                  <div className="empty-compact">{search.trim() ? "Nenhum registro corresponde ao filtro nesta seção." : group.empty}</div>
                 )}
               </div>
-            </SurfaceCard>
-          ))}
+            </SurfaceCard>;
+          })}
         </section>
       ) : (
         <section className="project-grid">
@@ -210,6 +221,8 @@ export function SectionPage({
           })}
         </section>
       )}
+      </div>
+      </div>
     </div>
   );
 }

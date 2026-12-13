@@ -260,6 +260,7 @@ export function MissionsPage() {
           atualize seu espaço.
         </p>
       )}
+      <section className="mission-command-deck" aria-label="Controle da fila">
       <section className="mission-context-strip">
         <button
           disabled={!focusTarget}
@@ -293,6 +294,7 @@ export function MissionsPage() {
         </button>
       </section>
 
+      <div className="mission-command-deck__controls">
       <section className="mission-toolbar">
         <div className="mission-search">
           <Search size={15} />
@@ -444,6 +446,9 @@ export function MissionsPage() {
         </span>
       </section>
 
+      </div>
+      </section>
+      <div className="mission-queue-heading"><span className="eyebrow">Operações / fila ativa</span><h2>{view === "board" ? "Quadro de execução" : view === "focus" ? "Próxima operação" : "Registro de missões"}</h2></div>
       <section
         className={`mission-workspace ${selected ? "has-inspector" : ""}`}
       >

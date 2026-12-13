@@ -167,6 +167,13 @@ export function WeeklyReviewPage() {
         </div>
       </section>
 
+      {actionError && (
+        <p className="orbital-action-error" role="alert">
+          {actionError}
+        </p>
+      )}
+      {saved && <p role="status">Revisão salva.</p>}
+      <section className="review-recalibration">
       <SurfaceCard
         tone={overdue.length || stale.length ? "amber" : "green"}
         className="review-context-signal"
@@ -184,12 +191,6 @@ export function WeeklyReviewPage() {
         </button>
       </SurfaceCard>
 
-      {actionError && (
-        <p className="orbital-action-error" role="alert">
-          {actionError}
-        </p>
-      )}
-      {saved && <p role="status">Revisão salva.</p>}
       <section className="review-pulse-grid">
         <SurfaceCard tone="violet">
           <span>XP</span>
@@ -213,8 +214,9 @@ export function WeeklyReviewPage() {
         </SurfaceCard>
       </section>
 
-      <section className="review-layout">
-        <div className="review-form-stack">
+      </section>
+      <section className="review-layout review-journal">
+        <div className="review-form-stack"><div className="review-journal-heading"><span className="eyebrow">Registro pessoal</span><h2>Recalibrar a rota</h2></div>
           <SurfaceCard
             tone="indigo"
             eyebrow="Sua avaliação"
@@ -313,7 +315,7 @@ export function WeeklyReviewPage() {
           </SurfaceCard>
         </div>
 
-        <aside className="review-diagnostics">
+        <aside className="review-diagnostics"><div className="review-journal-heading"><span className="eyebrow">Evidências / contexto</span><h2>O que pede decisão</h2></div>
           <SurfaceCard
             tone={overdue.length ? "amber" : "green"}
             eyebrow="Atrasos"

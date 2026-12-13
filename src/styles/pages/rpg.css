@@ -14,8 +14,8 @@
   gap: 28px;
   padding: 32px;
   border: 1px solid var(--nx-visor-rim);
-  border-radius: 28px;
-  background: var(--nx-visor-bg);
+  border-radius: 26px;
+  background: radial-gradient(ellipse at 12% 12%,color-mix(in srgb,var(--violet) 22%,transparent),transparent 54%),linear-gradient(130deg,var(--deck-metal),var(--material));
   box-shadow:
     inset 0 1px var(--nx-glass-highlight),
     0 16px 60px var(--nx-glass-shadow);
@@ -31,7 +31,7 @@
   display: grid;
   place-items: center;
   border: 1px solid var(--nx-visor-rim);
-  border-radius: 24px;
+  border-radius: 50%;
   background:
     radial-gradient(circle at 25% 15%, var(--nx-photon-glow), transparent 70%),
     var(--nx-glass-bg);
@@ -300,3 +300,81 @@
     justify-content: start;
   }
 }
+
+.rpg-week-summary {
+  display: grid;
+  gap: 4px;
+}
+.rpg-week-summary strong {
+  font: 500 30px var(--nx-heading);
+  font-variant-numeric: tabular-nums;
+}
+.rpg-week-summary span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.rpg-week-chart {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  margin-block: 14px;
+}
+.rpg-week-chart > div {
+  display: grid;
+  grid-template-rows: auto 68px auto;
+  gap: 5px;
+  text-align: center;
+  font-size: 11px;
+  min-width: 0;
+}
+.rpg-week-chart small {
+  color: var(--muted);
+}
+.rpg-week-track {
+  position: relative;
+  overflow: hidden;
+  display: block;
+  background: var(--material);
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+}
+.rpg-week-track > span {
+  position: absolute;
+  inset: auto 0 0;
+  border-radius: 6px;
+  background: linear-gradient(0deg, var(--violet), var(--cyan));
+}
+.rpg-filterbar {
+  margin-bottom: 12px;
+}
+.rpg-filterbar label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.rpg-filterbar select {
+  min-height: 44px;
+  padding: 8px;
+  border-radius: 12px;
+  border: 1px solid var(--control-line);
+  color: var(--text);
+  background: var(--material);
+  font: inherit;
+}
+
+.evolution-atlas{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(290px,1fr);gap:18px;align-items:start;}
+.evolution-atlas__attributes,.evolution-atlas__history{min-width:0;}
+.evolution-atlas__heading{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--deck-hairline);padding-bottom:12px;margin-bottom:12px;}
+.evolution-atlas__heading h2{font:500 24px var(--nx-heading);margin:0;}
+.evolution-atlas .attribute-grid--rpg{grid-template-columns:1fr;gap:0;border-top:1px solid var(--hairline);}
+.evolution-atlas .attribute-card--button{display:grid;grid-template-columns:54px minmax(0,1fr);gap:7px 14px;align-items:center;background:transparent;border:0;border-bottom:1px solid var(--hairline);border-radius:0;box-shadow:none;padding:14px 4px;text-align:left;}
+.evolution-node{grid-column:1;grid-row:1/5;width:54px;height:54px;position:relative;display:grid;place-items:center;}
+.evolution-node svg{position:absolute;inset:0;width:100%;height:100%;}
+.evolution-node strong{font:500 10px var(--nx-display);color:var(--muted);}
+.evolution-atlas .attribute-card--button > :not(.evolution-node){grid-column:2;min-width:0;}
+.evolution-atlas .attribute-card--button.selected{background:linear-gradient(90deg,color-mix(in srgb,var(--violet) 12%,var(--panel)),transparent);box-shadow:inset 2px 0 var(--violet);}
+.evolution-atlas .rpg-week-card{border-radius:10px 24px 24px 10px;min-height:300px;}
+@media(max-width:900px){.evolution-atlas{grid-template-columns:1fr;}.evolution-atlas .rpg-week-card{border-radius:20px;}}

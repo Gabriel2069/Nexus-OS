@@ -321,3 +321,17 @@ test("custom focus durations stay exact within the existing database limits", as
   for (const n of [0, -1, 241, NaN, Infinity, 20.5, "20"])
     assert.equal(validFocusMinutes(n), false);
 });
+
+test("ordered planning preserves the first over-budget priority and exposes deferred missions", () => {
+  const w = workspace({ missions: [
+    mission("large", { priority: "Crítica", duration_minutes: 90 }),
+    mission("short", { duration_minutes: 15 }),
+  ] });
+  const fit = buildExecutionPlan(w, 30, undefined, now);
+  const ordered = buildExecutionPlan(w, 30, undefined, now, "ordered");
+  assert.deepEqual(fit.steps.map(s => s.mission.id), ["short"]);
+  assert.deepEqual(ordered.steps, []);
+  assert.deepEqual(ordered.deferred.map(m => m.id), ["large", "short"]);
+  assert.equal(ordered.capacity.busyMinutes, 0);
+  assert.equal(ordered.policy, "ordered");
+});

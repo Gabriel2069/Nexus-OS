@@ -102,15 +102,16 @@ export function TutorialPage() {
         </button>
       </section>
 
+      <section className="flight-manual">
       <SurfaceCard
         tone="green"
         eyebrow="O essencial"
         title="O fluxo diário cabe nestes quatro passos"
       >
         <div className="tutorial-flow">
-          {coreFlow.map(({ icon: Icon, title, body, action, path }) => (
+          {coreFlow.map(({ icon: Icon, title, body, action, path }, index) => (
             <article className="tutorial-step" key={title}>
-              <span className="tutorial-step__icon">
+              <span className="tutorial-step__icon"><small>{String(index+1).padStart(2,"0")}</small>
                 <Icon size={18} />
               </span>
               <div>
@@ -193,6 +194,7 @@ export function TutorialPage() {
         </SurfaceCard>
       </section>
 
+      </section>
       <SurfaceCard
         eyebrow="Referência"
         title="Quando vale abrir as outras abas"

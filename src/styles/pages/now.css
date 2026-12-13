@@ -12,7 +12,7 @@
   padding: 4px 0 8px;
 }
 .now-heading h1 {
-  font: 500 32px/1.1 var(--nx-heading);
+  font: 500 clamp(30px,4.5vw,50px)/1.05 var(--nx-heading);
   letter-spacing: -0.055em;
   margin-top: 10px;
 }
@@ -43,19 +43,15 @@
   position: relative;
   overflow: hidden;
   border: 1px solid var(--nx-visor-rim);
-  border-radius: 18px;
-  background: linear-gradient(
-    115deg,
-    color-mix(in srgb, var(--panel) 82%, transparent),
-    color-mix(in srgb, var(--violet) 6%, var(--nx-glass-bg))
-  );
+  border-radius: 26px;
+  background: radial-gradient(ellipse at 87% 40%,color-mix(in srgb,var(--blue) 18%,transparent),transparent 50%),linear-gradient(120deg,var(--material-strong),var(--deck-metal));
   box-shadow:
     inset 0 1px var(--nx-glass-highlight),
     0 24px 60px var(--nx-glass-shadow);
 }
 .now-stage__main {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 170px;
+  grid-template-columns: minmax(0,1fr) minmax(170px, .45fr);
   gap: 24px;
   align-items: center;
   padding: 24px;
@@ -641,3 +637,32 @@
     gap: 8px;
   }
 }
+
+/* A15: Observatory, a trajectory column beside the action rather than a feed of cards. */
+.observatory-scene {display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);gap:18px;align-items:stretch;}
+.observatory-scene__main {display:grid;gap:14px;min-width:0;align-content:start;}
+.observatory-scene__trajectory {min-width:0;display:flex;flex-direction:column;}
+.observatory-scene__trajectory .now-support-grid {flex:1;min-height:0;}
+.observatory-scene__trajectory .now-agenda {height:100%;border-radius:10px 24px 24px 10px;background:linear-gradient(180deg,var(--deck-metal),var(--material) 35%);}
+.observatory-scene .now-stage {border-radius:28px 10px 10px 28px;min-height:280px;}
+.observatory-scene .now-stage__main {grid-template-columns:minmax(0,1fr) minmax(120px,.55fr);min-height:235px;align-items:center;}
+.observatory-lens {position:relative;display:grid;justify-items:center;align-content:center;min-width:0;gap:12px;}
+.observatory-lens .orbital-signal {width:min(100%,210px);height:auto;aspect-ratio:1;}
+.observatory-lens__caption {display:grid;gap:5px;text-align:center;color:var(--muted);font-size:10px;}
+.observatory-lens__caption span {font:500 10px var(--nx-display);letter-spacing:.22em;}
+.observatory-lens__caption strong {font:500 12px var(--nx-heading);color:var(--text);}
+.observatory-readout {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--deck-hairline);padding-block:9px;}
+.observatory-readout button {display:grid;grid-template-columns:auto 1fr;gap:5px 9px;align-items:center;text-align:left;background:transparent;border:0;padding:12px;color:var(--text);min-width:0;}
+.observatory-readout button + button {border-left:1px solid var(--hairline);}
+.observatory-readout button svg {color:var(--deck-accent);}
+.observatory-readout button strong {font:500 clamp(20px,2.5vw,32px)/1 var(--nx-heading);font-variant-numeric:tabular-nums;}
+.observatory-readout button strong small {font-size:12px;}
+.observatory-readout button > span {grid-column:1/-1;font-size:11px;color:var(--muted);}
+.observatory-scene .now-essentials {border:0;background:transparent;box-shadow:none;padding:8px 0;}
+.observatory-scene .essential-loop {grid-template-columns:1fr;}
+.observatory-scene .essential-loop button {min-height:52px;border-radius:8px;background:var(--material);}
+.observatory-section-title {display:flex;align-items:baseline;gap:16px;margin-top:15px;padding-bottom:7px;border-bottom:1px solid var(--hairline);}
+.observatory-section-title span {font:500 10px var(--nx-display);letter-spacing:.14em;color:var(--muted);}
+.observatory-section-title h2 {font:500 23px var(--nx-heading);margin:0;}
+@media(max-width:1050px){.observatory-scene{grid-template-columns:1fr;}.observatory-scene .now-stage,.observatory-scene__trajectory .now-agenda{border-radius:20px;}}
+@media(max-width:520px){.observatory-scene .now-stage__main{grid-template-columns:1fr;}.observatory-lens{display:none;}.observatory-readout button{padding:9px 5px;}.observatory-readout button svg{width:14px;}.observatory-section-title{flex-wrap:wrap;gap:5px 12px;}}
