@@ -1,4 +1,4 @@
-import { projectSummary } from "./execution-plan";
+import { projectSummary, executionCandidates } from "./execution-plan";
 import {
   localNexCommand,
   nexAreas,
@@ -7,7 +7,7 @@ import {
 } from "./nex-tools";
 import { civilDate, dateKey, shiftDate, APP_TIMEZONE } from "./dates";
 import { occurrencesForDay, formatOccurrenceTime } from "./routine-context";
-import { nextBestMission, rankMissions } from "./decision-engine";
+import { rankMissions } from "./decision-engine";
 import type { NexusWorkspace } from "../types/nexus.ts";
 
 export type LocalView =
@@ -302,7 +302,7 @@ export function operationalBriefing(w: NexusWorkspace, now = new Date()) {
   const projects = w.projects.filter((p) => p.status === "Ativo");
   const undirected = projects.filter((p) => !p.next_action?.trim());
   const events = occurrencesForDay(w.calendarCommitments, day).filter((e) => e.end > now);
-  const next = rankMissions(active, w.checkin?.checkin_date === key ? w.checkin : null, now)[0]?.mission ?? null;
+  const next = rankMissions(executionCandidates(w), w.checkin?.checkin_date === key ? w.checkin : null, now)[0]?.mission ?? null;
   const focusMinutes = w.focusSessions.filter((f) => f.status === "completed" &&
     Number.isFinite(Date.parse(f.started_at)) && dateKey(new Date(f.started_at)) === key)
     .reduce((sum, f) => sum + Math.max(0, f.actual_minutes ?? 0), 0);
@@ -327,8 +327,8 @@ export function briefingReadout(w: NexusWorkspace, now = new Date()) {
     },
   };
 }
-export function nextReadout(w: NexusWorkspace) {
-  const m = nextBestMission(w.missions, w.checkin);
+export function nextReadout(w: NexusWorkspace, now = new Date()) {
+  const m = rankMissions(executionCandidates(w), w.checkin?.checkin_date === dateKey(now) ? w.checkin : null, now)[0]?.mission ?? null;
   return {
     reply: m
       ? `Próximo passo sugerido: ${m.title}. Usei as regras de prioridade, prazo e carga do NexOS, sem IA.`

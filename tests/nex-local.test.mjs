@@ -307,3 +307,13 @@ test("operational briefing separates inbox, blocked and executable missions and 
   assert.deepEqual(parseLocalIntent("Resumo operacional"), { kind: "briefing" });
   assert.equal(parseLocalIntent("Resumo operacional e apagar tudo"), null);
 });
+
+test("Flight Deck controls resolve locally and recommendations share planner eligibility",async()=>{
+  const {flightInstruments}=await import("../src/lib/flight-instruments.ts");
+  const {parseMacCommand}=await import("../src/lib/nex-mac-command.ts");
+  const {nextReadout}=await import("../src/lib/nex-local.ts");
+  assert.equal(flightInstruments.length,9);
+  for(const item of flightInstruments) assert.ok(parseLocalIntent(item.command)||parseMacCommand(item.command),item.command);
+  const w={projects:[{id:"paused",status:"Em espera"},{id:"live",status:"Ativo"}],missions:[{id:"a",title:"Paused",project_id:"paused",status:"A fazer",priority:"Crítica",rank:"S",duration_minutes:45},{id:"b",title:"Active",project_id:"live",status:"A fazer",priority:"Baixa",rank:"D",duration_minutes:45}],checkin:null};
+  assert.equal(nextReadout(w,new Date("2026-10-14T12:00:00Z")).data.records[0].id,"b");
+});

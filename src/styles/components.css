@@ -8581,3 +8581,9 @@ html[data-atmosphere="paused"] .nex-orbital-sphere__light {
   .nex-instrument-index { display:none; }
 }
 @media(max-width:420px) { .nex-flight-deck__grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+@media (min-width: 701px) and (max-width: 1000px) {
+  .nex-console:not(.nex-console--compact) .nex-workspace { grid-template-columns:minmax(0,1fr);grid-template-areas:"core" "dialogue" "rail";grid-template-rows:auto; }
+  .nex-console:not(.nex-console--compact)[data-view="conversation"] .nex-workspace { grid-template-areas:"dialogue" "rail"; }
+  .nex-console:not(.nex-console--compact) .nex-dialogue { min-height:480px;max-height:650px; }
+}

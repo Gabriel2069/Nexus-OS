@@ -12,6 +12,11 @@ import type {
 export function executable(m: NexusMission) {
   return ["A fazer", "Em andamento"].includes(m.status);
 }
+/** Shared eligibility for planning and N.E.X recommendations. Unknown/paused projects are not executable. */
+export function executionCandidates(w: NexusWorkspace, projectId?: string) {
+  const projects = new Map(w.projects.map(p => [p.id, p]));
+  return w.missions.filter(m => executable(m) && (!projectId || m.project_id === projectId) && (!m.project_id || ["Ativo", "Ideia"].includes(projects.get(m.project_id)?.status ?? "")));
+}
 export function missionMinutes(m: NexusMission) {
   return m.duration_minutes && m.duration_minutes > 0 ? m.duration_minutes : 45;
 }
@@ -139,13 +144,7 @@ export function buildExecutionPlan(
   const capacity = capacityBetween(blockers.map(b => ({ start: b.start.getTime(), end: b.end.getTime() })), now.getTime(), midnight.getTime());
   const currentCheckin = w.checkin?.checkin_date === key ? w.checkin : null;
   const projects = new Map(w.projects.map((p) => [p.id, p]));
-  const candidates = w.missions.filter(
-    (m) =>
-      executable(m) &&
-      (!projectId || m.project_id === projectId) &&
-      (!m.project_id ||
-        ["Ativo", "Ideia"].includes(projects.get(m.project_id)?.status ?? "")),
-  );
+  const candidates = executionCandidates(w, projectId);
   const ranked = rankMissions(candidates, currentCheckin, now);
   const ordered = tasksWithinBudget(ranked, available, ({ mission }) => missionMinutes(mission));
   const queue = policy === "ordered" ? ordered.within : ranked;
