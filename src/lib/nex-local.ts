@@ -24,6 +24,7 @@ export type LocalIntent = GoogleIntent
   | { kind: "navigate"; area: NexArea }
   | { kind: "read"; area: NexArea }
   | { kind: "plan"; minutes: number }
+  | { kind: "weeklyPlan"; minutes: number }
   | { kind: "project"; title: string }
   | { kind: "projectPlan"; title: string }
   | { kind: "prepareFocus"; minutes: number }
@@ -89,6 +90,8 @@ export const localExamples = [
   "Restaurar janelas",
   "Tenho 25 minutos",
   "Plano do dia",
+  "Planejar minha semana",
+  "Planejar semana com 90 minutos por dia",
   "Preparar foco de 25 minutos",
   "Planejar projeto: NexOS",
   "Estado do sistema",
@@ -164,6 +167,13 @@ export function parseLocalIntent(raw: string): LocalIntent | null {
 
   if (/^(resumo operacional|briefing|briefing do dia|situacao do dia|painel operacional)$/.test(value))
     return { kind: "briefing" };
+  if (/^(plano da semana|planejar minha semana|planejar semana|organizar minha semana)$/.test(value))
+    return { kind: "weeklyPlan", minutes: 120 };
+  const weekly = /^planejar semana com (\d{1,3}) (?:min|minutos) por dia$/.exec(value);
+  if (weekly) {
+    const minutes = Number(weekly[1]);
+    return minutes >= 15 && minutes <= 240 ? {kind:"weeklyPlan",minutes} : null;
+  }
   if (/^(plano do dia|planejar execucao|planejar meu dia)$/.test(value))
     return { kind: "plan", minutes: 45 };
   const budget = value.match(
