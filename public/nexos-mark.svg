@@ -1,23 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
   <title id="title">NexOS</title>
-  <desc id="desc">Marca do NexOS: estrela fina de quatro pontas com núcleo central.</desc>
+  <desc id="desc">Estrela de quatro pontas lapidada, com abertura óptica e núcleo de luz.</desc>
   <defs>
-    <radialGradient id="core" cx="50%" cy="45%" r="58%">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="0.72" stop-color="#eef3ff"/>
-      <stop offset="1" stop-color="#cbd8ff"/>
-    </radialGradient>
-    <linearGradient id="mark" x1="18%" y1="10%" x2="82%" y2="90%">
-      <stop stop-color="#8eeaff"/>
-      <stop offset="0.5" stop-color="#78b8ff"/>
-      <stop offset="1" stop-color="#a783ff"/>
-    </linearGradient>
-    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="8" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
+    <linearGradient id="plate" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#202a35"/><stop offset=".52" stop-color="#0c121b"/><stop offset="1" stop-color="#070a10"/></linearGradient>
+    <linearGradient id="metal" x1=".12" y1="0" x2=".86" y2="1"><stop stop-color="#e9f6f9"/><stop offset=".44" stop-color="#a3d7e2"/><stop offset="1" stop-color="#6296b1"/></linearGradient>
   </defs>
-  <rect width="512" height="512" rx="116" fill="#070b18"/>
-  <path d="M256 78c15 83 48 132 132 150-84 18-117 67-132 150-15-83-48-132-132-150 84-18 117-67 132-150Z" fill="url(#mark)" filter="url(#glow)"/>
-  <circle cx="256" cy="256" r="48" fill="url(#core)"/>
+  <rect width="512" height="512" fill="#090d14"/>
+  <rect x="12" y="12" width="488" height="488" rx="112" fill="url(#plate)" stroke="#344653" stroke-width="2"/>
+  <circle cx="256" cy="256" r="148" fill="none" stroke="#7b9eae" stroke-opacity=".36" stroke-width="2"/>
+  <path d="M256 82C271 178 334 241 430 256C334 271 271 334 256 430C241 334 178 271 82 256C178 241 241 178 256 82Z M256 210a46 46 0 1 0 0 92a46 46 0 1 0 0-92Z" fill="url(#metal)" fill-rule="evenodd"/>
+  <path d="M256 82C264 140 290 191 323 220L290 231A46 46 0 0 0 256 210Z M430 256C372 264 321 290 292 323L281 290A46 46 0 0 0 302 256Z" fill="#f2fbff" opacity=".26"/>
+  <circle cx="256" cy="256" r="25" fill="#e8f8fc"/>
 </svg>

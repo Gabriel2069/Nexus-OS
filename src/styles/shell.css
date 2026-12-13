@@ -1040,3 +1040,11 @@ html.nexus-standalone .topbar {
 .atlas-shell[data-atlas-sector="time"]{--deck-accent:var(--cyan);}
 @media(max-width:920px){.atlas-shell .topbar{border-radius:12px;}.atlas-shell .mobile-dock{border-radius:15px;}}
 @media(prefers-reduced-transparency:reduce){.atlas-sidebar,.atlas-shell .topbar,.atlas-shell .mobile-dock{background:var(--panel);}}
+
+.atlas-group-switch button,.atlas-sidebar .atlas-destinations .nav-item{transition:background-color 170ms var(--nx-ease-standard),color 170ms ease,box-shadow 170ms ease,border-color 170ms ease;}
+.atlas-nex-entry{transition:border-color 180ms ease,background-color 180ms ease,box-shadow 180ms ease;}
+.atlas-nex-emblem{transition:transform 220ms var(--nx-ease-standard);}
+@media(hover:hover){.atlas-nex-entry:hover .atlas-nex-emblem{transform:scale(1.045);}}
+.atlas-route-copy .route-label-enter{animation:signature-caption 190ms var(--nx-ease-standard) both;}
+.atlas-destinations[data-station]{animation:signature-caption 180ms var(--nx-ease-standard) both;}
+@media(prefers-reduced-motion:reduce){.atlas-route-copy .route-label-enter,.atlas-destinations[data-station]{animation:none;}.atlas-nex-entry:hover .atlas-nex-emblem{transform:none;}}

@@ -41,7 +41,7 @@ export function AuthGate({ children }: AuthGateProps) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
   const [bootStage, setBootStage] = useState<BootStage>("connecting");
-  const [bootExiting, setBootExiting] = useState(false);
+  const [bootVisible, setBootVisible] = useState(true);
   const [pin, setPin] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -130,12 +130,12 @@ export function AuthGate({ children }: AuthGateProps) {
   useEffect(() => {
     if (!loading) {
       setBootStage("ready");
-      const frame = window.requestAnimationFrame(() => setBootExiting(true));
-      const timeout = window.setTimeout(() => setBootExiting(false), 520);
-      return () => {
-        window.cancelAnimationFrame(frame);
-        window.clearTimeout(timeout);
-      };
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches || isDemoMode) {
+        setBootVisible(false);
+        return;
+      }
+      const timeout = window.setTimeout(() => setBootVisible(false), 280);
+      return () => window.clearTimeout(timeout);
     }
   }, [loading]);
 
@@ -194,11 +194,10 @@ export function AuthGate({ children }: AuthGateProps) {
     }
   }
 
-  if (loading || bootExiting) {
-    const copy = bootCopy[bootStage];
-    return (
+  const copy = bootCopy[loading ? bootStage : "ready"];
+  const boot = bootVisible ? (
       <div
-        className={`nexos-boot-screen${bootExiting ? " is-exiting" : ""}`}
+        className={`nexos-boot-screen${!loading ? " is-exiting" : ""}`}
         role="status"
         aria-live="polite"
         aria-label="Abrindo NexOS"
@@ -207,7 +206,20 @@ export function AuthGate({ children }: AuthGateProps) {
         <div className="nexos-boot-glow" aria-hidden="true" />
         <div className="nexos-boot-core">
           <div className="nexos-boot-mark" aria-hidden="true">
-            <img src="/nexos-mark.svg" alt="" />
+            <svg className="nexos-boot-instrument" viewBox="0 0 240 240" fill="none">
+              <circle cx="120" cy="120" r="108" stroke="currentColor" strokeOpacity=".3" strokeDasharray="1 7"/>
+              <g className="nexos-boot-calibration" stroke="currentColor">
+                <circle cx="120" cy="120" r="96" strokeOpacity=".46" strokeDasharray="116 12 2 20"/>
+                <circle cx="120" cy="120" r="87" strokeOpacity=".2"/>
+                {Array.from({length:48},(_,i)=><path key={i} d={i%6===0?"M120 9V22":"M120 12V18"} transform={`rotate(${i*7.5} 120 120)`} opacity={i%6===0?.85:.28}/>)}
+              </g>
+              <path d="M120 0V7M120 233V240M0 120H7M233 120H240" stroke="currentColor" opacity=".7"/>
+              <g className="nexos-boot-aperture" stroke="currentColor" strokeWidth="1.5">
+                <path d="M120 45C127 86 154 113 195 120C154 127 127 154 120 195C113 154 86 127 45 120C86 113 113 86 120 45Z" fill="currentColor" fillOpacity=".09"/>
+                <circle cx="120" cy="120" r="20"/>
+                <circle className="nexos-boot-photon" cx="120" cy="120" r="10" fill="currentColor" stroke="none"/>
+              </g>
+            </svg>
           </div>
           <div className="nexos-boot-wordmark">NexOS</div>
           <div className="nexos-boot-status">
@@ -215,20 +227,21 @@ export function AuthGate({ children }: AuthGateProps) {
             <span>{copy.status}</span>
           </div>
           <div className="nexos-boot-progress" aria-hidden="true">
-            <span style={{ width: `${copy.progress}%` }} />
+            <span data-stage={loading ? bootStage : "ready"} />
           </div>
           <div className="nexos-boot-caption">
-            <strong>{copy.progress === 100 ? "Sistema" : "Sessão"}</strong> ·{" "}
+            <strong>{!loading ? "Sistema" : "Sessão"}</strong> ·{" "}
             {copy.caption}
           </div>
         </div>
       </div>
-    );
-  }
+    ) : null;
 
-  if (user || isDemoMode) return children;
+  if (loading) return boot;
+  if (user || isDemoMode) return <>{children}{boot}</>;
 
   return (
+    <>
     <main className="auth-screen nexus-lock-screen">
       <CosmicEnvironment />
       <header className="auth-topbar">
@@ -323,5 +336,7 @@ export function AuthGate({ children }: AuthGateProps) {
         Um passo de cada vez. Um universo de possibilidades.
       </footer>
     </main>
+    {boot}
+    </>
   );
 }

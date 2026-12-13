@@ -10,12 +10,8 @@ export function navigate(path: string) {
     return;
   window.history.pushState({}, "", url.pathname + url.search + url.hash);
   window.dispatchEvent(new PopStateEvent("popstate"));
-  window.scrollTo({
-    top: 0,
-    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      ? "instant"
-      : "smooth",
-  });
+  // Navigation is a new station, not a long animated scroll through the old one.
+  window.scrollTo({ top: 0, behavior: "instant" });
 }
 export function useLocation() {
   const read = () => ({
