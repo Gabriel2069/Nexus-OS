@@ -187,3 +187,6 @@
 .analysis-station__metrics .metric-card{border:0;border-bottom:1px solid var(--hairline);border-radius:0;background:transparent;box-shadow:none;min-height:110px;}
 .analysis-station .insight-day-inspector{grid-template-columns:1fr;}
 @media(max-width:1000px){.analysis-station{grid-template-columns:1fr;}.analysis-station__metrics .metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr));border-left:0;}}
+
+.analysis-station__charts .split-grid--wide{border-radius:12px;}
+.analysis-station__heading h2{letter-spacing:-.035em;}

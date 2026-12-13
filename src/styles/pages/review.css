@@ -221,3 +221,5 @@
 .review-journal .review-form-stack>.surface-card:last-child{border:0;}
 .review-journal .review-diagnostics>.surface-card{border:0;border-bottom:1px solid var(--hairline);background:transparent;box-shadow:none;border-radius:0;}
 @media(max-width:850px){.review-recalibration{grid-template-columns:1fr;}.review-recalibration .review-context-signal,.review-recalibration .review-pulse-grid{border-radius:18px;}}
+
+.review-recalibration .review-context-signal,.review-recalibration .review-pulse-grid,.review-journal .review-form-stack{border-radius:12px;}
