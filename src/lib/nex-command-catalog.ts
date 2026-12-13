@@ -36,7 +36,7 @@ export const commandCatalog: CatalogCommand[] = examples.map((example) => {
     );
   const google =
     !!intent &&
-    (intent.kind === "google" || intent.kind === "googleLaunch" || intent.kind === "googleRead" ||
+    (intent.kind === "google" || intent.kind === "googlePlan" || intent.kind === "googleLaunch" || intent.kind === "googleRead" ||
       (intent.kind === "operation" &&
         intent.operation.kind.startsWith("google.")));
   const colon = example.indexOf(":");

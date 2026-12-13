@@ -360,3 +360,20 @@ test("local multi-operation plans are bounded, independent and fail closed",()=>
  assert.equal(parseLocalIntent("Preparar sequência: Criar projeto: P | apague tudo"),null);
  assert.equal(parseLocalIntent("Preparar sequência: Criar projeto: P | Criar projeto: Q | Criar projeto: R | Criar projeto: S"),null);
 });
+
+test("combined planning refuses incomplete Google pages and merges busy overlaps",async()=>{
+ const {googlePlanningBlockers}=await import("../src/lib/nex-google-command.ts");
+ const {buildExecutionPlan}=await import("../src/lib/execution-plan.ts");
+ assert.deepEqual(parseLocalIntent("Planejar com Google por 60 minutos"),{kind:"googlePlan",minutes:60});
+ assert.equal(googlePlanningBlockers({items:[],nextPageToken:"more"}),null);
+ assert.equal(googlePlanningBlockers({items:[{summary:"Invalid"}]}),null);
+ assert.equal(googlePlanningBlockers({items:[{status:"cancelled"},{transparency:"transparent"}]}).length,0);
+ const now=new Date("2026-12-13T15:00:00Z");
+ const event=(start,end)=>({start:{dateTime:start},end:{dateTime:end},summary:"Google"});
+ const blockers=googlePlanningBlockers({items:[event("2026-12-13T15:30:00Z","2026-12-13T16:30:00Z"),event("2026-12-13T16:00:00Z","2026-12-13T17:00:00Z")]});
+ const workspace={missions:[],projects:[],calendarCommitments:[],academicSchedule:[],checkin:null};
+ const plan=buildExecutionPlan(workspace,60,undefined,now,"fit",blockers);
+ assert.equal(plan.available,30);assert.equal(plan.capacity.busyMinutes,90);
+ const day=googlePlanningBlockers({items:[{start:{date:"2026-12-13"},end:{date:"2026-12-14"}}]});
+ assert.equal(buildExecutionPlan(workspace,60,undefined,now,"fit",day).available,0);
+});

@@ -76,3 +76,29 @@ export function googleCalendarSignals(items:unknown[],now=new Date()){
   return {current,next:upcoming.filter(e=>e.start===upcoming[0]?.start)};
 }
 
+
+/** Only a complete returned page may be used for conservative cross-calendar planning.
+ * A transparent event does not consume time. Opaque all-day events do.
+ */
+export function googlePlanningBlockers(raw: unknown) {
+  if(!raw||typeof raw!=="object")return null;
+  const data=raw as {items?:unknown;nextPageToken?:unknown};
+  if(data.nextPageToken||!Array.isArray(data.items))return null;
+  const result:{title:string;start:Date;end:Date;source:string}[]=[];
+  for(const event of data.items){
+    if(!event||typeof event!=="object")return null;
+    if(event.status==="cancelled"||event.transparency==="transparent")continue;
+    if(Array.isArray(event.attendees)&&event.attendees.some((a:unknown)=>!!a&&typeof a==="object"&&"self" in a&&a.self===true&&"responseStatus" in a&&a.responseStatus==="declined"))continue;
+    const instant=(v:unknown)=>{
+      if(!v||typeof v!=="object")return NaN;
+      const p=v as {dateTime?:unknown;date?:unknown};
+      if(typeof p.dateTime==="string"&&/(?:Z|[+-]\d{2}:\d{2})$/.test(p.dateTime))return Date.parse(p.dateTime);
+      if(typeof p.date==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(p.date))return Date.parse(p.date+"T00:00:00-03:00");
+      return NaN;
+    };
+    const start=instant(event.start),end=instant(event.end);
+    if(!Number.isFinite(start)||!(end>start))return null;
+    result.push({title:typeof event.summary==="string"?event.summary.slice(0,200):"Compromisso Google",start:new Date(start),end:new Date(end),source:"Google Calendar"});
+  }
+  return result;
+}

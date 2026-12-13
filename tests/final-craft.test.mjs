@@ -42,7 +42,7 @@ test("command library exposes only recognized local grammar and requires persona
   assert.equal(filterCommandCatalog("BLOQUEAR MISSAO").length, 1);
   assert.equal(filterCommandCatalog("inventadoausente").length, 0);
   assert.ok(
-    filterCommandCatalog("", "google").every((c) => { const intent=parseLocalIntent(c.example); return intent?.kind==="google"||intent?.kind==="googleRead"||intent?.kind==="googleLaunch"||(intent?.kind==="operation"&&intent.operation.kind.startsWith("google.")); }),
+    filterCommandCatalog("", "google").every((c) => { const intent=parseLocalIntent(c.example); return intent?.kind==="google"||intent?.kind==="googlePlan"||intent?.kind==="googleRead"||intent?.kind==="googleLaunch"||(intent?.kind==="operation"&&intent.operation.kind.startsWith("google.")); }),
   );
 });
 test("routine deep links treat identifiers as data; next step follows sorted incomplete items on the Sao Paulo day", () => {

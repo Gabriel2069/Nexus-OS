@@ -94,6 +94,7 @@ export function buildExecutionPlan(
   projectId?: string,
   now = new Date(),
   policy: "fit" | "ordered" = "fit",
+  externalBlockers: {title:string;start:Date;end:Date;source:string}[] = [],
 ) {
   const requested = Number.isFinite(requestedMinutes)
     ? Math.max(15, Math.min(240, Math.floor(requestedMinutes)))
@@ -127,6 +128,7 @@ export function buildExecutionPlan(
     if (Number.isFinite(start.getTime()) && end > start && end > now)
       blockers.push({ title: s.subject, start, end, source: "Estudos" });
   }
+  blockers.push(...externalBlockers.filter(b=>Number.isFinite(b.start.getTime())&&Number.isFinite(b.end.getTime())&&b.end>b.start&&b.end>now));
   blockers.sort((a, b) => a.start.getTime() - b.start.getTime());
   const blocker = blockers.find((e) => e.end > now) ?? null;
   const midnight = new Date(`${dateKey(shiftDate(day, 1))}T00:00:00-03:00`);

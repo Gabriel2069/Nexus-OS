@@ -1,5 +1,7 @@
 import { emitUI, UI_EVENTS } from "../lib/ui-events";
-import { googleLaunchRows, driveSearchLink, googleCalendarSignals } from "../lib/nex-google-command";
+import { googleLaunchRows, driveSearchLink, googleCalendarSignals, googlePlanningBlockers } from "../lib/nex-google-command";
+import { buildExecutionPlan } from "../lib/execution-plan";
+import { dateKey, APP_TIMEZONE } from "../lib/dates";
 import { parseMacCommand, type MacTool } from "../lib/nex-mac-command";
 import type { NexOperation, NexPanel } from "../lib/nex-tools";
 import {
@@ -382,6 +384,25 @@ function useOwner() {
       if (intent.kind === "googleLaunch") {
         openWindow("google-launch", "Central Google", {kind:"data",data:{service:"launcher",summary:"Acesso pela sessão do navegador. Nenhum dado foi lido ou enviado à IA.",records:googleLaunchRows(intent.target,intent.query)}});
         return local("Preparei os acessos Google. Abra o serviço na janela usando sua conta já conectada.");
+      }
+      if (intent.kind === "googlePlan") {
+        if(workspace.loading||workspace.error)return local("O workspace local não está disponível. Nenhum planejamento combinado foi calculado.");
+        const day=dateKey();
+        const result=await run(async signal=>{
+          const response=await nexRequest<{data:unknown}>("google/read",{service:"calendar",period:"today"},"POST",signal);
+          return signal.aborted?undefined:response;
+        },"Cruzando agenda e missões");
+        if(!result||dateKey()!==day)return local("Não confirmei a agenda Google desta data. Não calculei uma janela livre sem essa informação.");
+        const blockers=googlePlanningBlockers(result.data);
+        if(!blockers)return local("A agenda Google retornou uma página incompleta ou horários inválidos. Não vou apresentar disponibilidade como confirmada.");
+        const now=new Date(),plan=buildExecutionPlan(workspace.workspace,intent.minutes,undefined,now,"fit",blockers);
+        const clock=(d:Date)=>new Intl.DateTimeFormat("pt-BR",{hour:"2-digit",minute:"2-digit",timeZone:APP_TIMEZONE}).format(d);
+        const summary=plan.available+" min na janela imediata · "+plan.plannedMinutes+" min planejados. Consulta pontual do calendário primário Google e horários locais carregados; não reserva horários.";
+        openWindow("google-plan","Plano combinado · Google + NexOS",{kind:"data",data:{summary,sectors:[
+          {module:"calendario",records:[{title:"Capacidade restante até meia-noite",note:plan.capacity.freeMinutes+" min livres · "+plan.capacity.busyMinutes+" min ocupados"},...(plan.blocker?[{title:plan.blocker.title,note:clock(plan.blocker.start)+" a "+clock(plan.blocker.end)+" · "+plan.blocker.source}]:[]),...plan.capacity.free.slice(0,6).map(slot=>({title:clock(new Date(slot.start))+" a "+clock(new Date(slot.end)),note:"Intervalo livre nos dados consultados"}))]},
+          {module:"missoes",records:plan.steps.map(step=>({...step.mission,note:clock(step.start)+" a "+clock(step.end)+" · "+step.minutes+" min"+(step.estimated?" estimados":"")}))},
+        ]}});
+        return local(summary);
       }
       if (intent.kind === "googleRead") {
         const request = intent.request;

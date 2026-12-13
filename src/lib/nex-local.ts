@@ -28,6 +28,7 @@ export type LocalIntent = GoogleIntent
   | { kind: "prepareFocus"; minutes: number }
   | { kind: "capabilities" }
   | { kind: "operationHistory" }
+  | { kind:"googlePlan"; minutes:number }
   | { kind: "workflow"; operations: NexOperation[] }
   | { kind: "view"; view: LocalView }
   | {
@@ -63,6 +64,8 @@ export const localExamples = [
   "Mostre projetos",
   "Agenda Google",
   "Agenda Google hoje",
+  "Planejar com agenda Google",
+  "Planejar com Google por 60 minutos",
   "Agenda Google amanhã",
   "Agenda Google esta semana",
   "Central Google",
@@ -117,6 +120,9 @@ export function parseLocalIntent(raw: string): LocalIntent | null {
   if (nav) return nav;
   const external = parseGoogleIntent(raw);
   if (external) return external;
+  if(value==="planejar com agenda google")return {kind:"googlePlan",minutes:45};
+  const googlePlan=/^planejar com google por (\d{1,3}) (?:min|minutos)$/.exec(value);
+  if(googlePlan){const minutes=Number(googlePlan[1]);return minutes>=15&&minutes<=240?{kind:"googlePlan",minutes}:null;}
   if (/^(historico de operacoes|recibos do nex|acoes executadas)$/.test(value)) return {kind:"operationHistory"};
   if (/^(estado do sistema|diagnostico do nex|conexoes do nex)$/.test(value)) return {kind:"capabilities"};
   const focus=/^(?:preparar foco de|foco por|foco de)\s+(\d{1,3}) (?:min|minutos)$/.exec(value);
