@@ -275,3 +275,10 @@ html[data-theme="light"] .atlas-environment{background:linear-gradient(120deg,#f
 html[data-theme="light"] .atlas-sky{opacity:.17;}
 html[data-theme="light"] .atlas-sky-vignette{background:linear-gradient(90deg,#f4f6fcaa,transparent 92%);}
 @media(max-width:760px){.atlas-sky{width:140%;left:-40%;opacity:.73;}.atlas-sky-vignette{background:linear-gradient(90deg,#070a13bb,transparent),linear-gradient(0deg,#070a13d9,transparent 65%);}}
+
+.atlas-environment{background:linear-gradient(125deg,#080b10,#101923 62%,#080b10);}
+.atlas-sky{opacity:.88;}
+.atlas-sky-vignette{background:linear-gradient(90deg,#080b1099,transparent 95%),linear-gradient(0deg,#080b10e8,transparent 60%);}
+html[data-theme="light"] .atlas-environment{background:linear-gradient(120deg,#f3f5f8,#e4eaf0);}
+html[data-theme="light"] .atlas-sky{opacity:.12;}
+html[data-theme="light"] .atlas-sky-vignette{background:linear-gradient(90deg,#f3f5f8bb,transparent 95%);}

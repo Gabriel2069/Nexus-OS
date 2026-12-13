@@ -27,7 +27,7 @@ export function JarvisProjection() {
         <path d="M234 376L135 526H485L386 376Z" fill={"url(#"+id+"beam)"} stroke="none"/>
         <ellipse cx="310" cy="526" rx="181" ry="43" opacity=".25"/>
         <ellipse cx="310" cy="526" rx="158" ry="31" strokeDasharray="3 6" opacity=".7"/>
-        <ellipse cx="310" cy="526" rx="132" ry="24" opacity=".85" strokeWidth="1.7"/>
+        <ellipse cx="310" cy="526" rx="132" ry="24" opacity=".85" strokeWidth=".9"/><ellipse cx="310" cy="532" rx="132" ry="24" opacity=".32" strokeWidth=".6"/><path d="M178 526v6M442 526v6" opacity=".45"/><ellipse cx="310" cy="526" rx="118" ry="20" strokeDasharray="1 3" opacity=".65"/>
         <ellipse cx="310" cy="526" rx="98" ry="16" opacity=".55"/>
         <path d="M150 526H470M310 503V549" opacity=".4"/>
       </g>

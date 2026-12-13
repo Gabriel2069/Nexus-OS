@@ -24,8 +24,8 @@ export function NexOrbitalCore({
           </radialGradient>
         </defs>
         <circle cx="160" cy="160" r="153" fill="none" stroke="currentColor" strokeOpacity=".25" strokeDasharray=".7 3.2" />
-        <g className="nex-hud-ring-outer" fill="none" stroke="currentColor"><circle cx="160" cy="160" r="145" strokeOpacity=".65" strokeWidth="3" strokeDasharray="96 18 4 14 30 24"/><circle cx="160" cy="160" r="137" strokeOpacity=".8" strokeWidth="1" strokeDasharray="140 35 4 21"/><circle cx="160" cy="160" r="127" strokeOpacity=".35" strokeDasharray="2 4"/></g>
-        <g className="nex-hud-ring-inner" fill="none" stroke="currentColor"><circle cx="160" cy="160" r="116" strokeOpacity=".72" strokeWidth="5" strokeDasharray="56 12 4 12 24 22"/><circle cx="160" cy="160" r="105" strokeOpacity=".55" strokeDasharray="95 22 3 6"/><path d="M160 62A98 98 0 0 1 258 160M160 258A98 98 0 0 1 62 160" strokeWidth="2" opacity=".7"/></g>
+        <g className="nex-hud-ring-outer" fill="none" stroke="currentColor"><circle cx="160" cy="160" r="145" strokeOpacity=".64" strokeWidth="1.65" strokeDasharray="96 18 4 14 30 24"/><circle cx="160" cy="160" r="137" strokeOpacity=".8" strokeWidth="1" strokeDasharray="140 35 4 21"/><circle cx="160" cy="160" r="127" strokeOpacity=".35" strokeDasharray="2 4"/></g>
+        <g className="nex-hud-ring-inner" fill="none" stroke="currentColor"><circle cx="160" cy="160" r="116" strokeOpacity=".76" strokeWidth="2.8" strokeDasharray="56 12 4 12 24 22"/><circle cx="160" cy="160" r="105" strokeOpacity=".55" strokeDasharray="95 22 3 6"/><path d="M160 62A98 98 0 0 1 258 160M160 258A98 98 0 0 1 62 160" strokeWidth="2" opacity=".7"/></g>
         <circle cx="160" cy="160" r="140" fill="none" stroke="currentColor" strokeOpacity=".42" strokeDasharray="82 21 6 21" strokeWidth="1.5" />
         <circle
           cx="160"
@@ -35,15 +35,17 @@ export function NexOrbitalCore({
           stroke="currentColor"
           strokeOpacity=".2"
         />
-        {Array.from({ length: 60 }, (_, i) => (
+        {Array.from({ length: 120 }, (_, i) => (
           <path
             key={i}
-            d="M160 25v5"
-            transform={"rotate(" + i * 6 + " 160 160)"}
+            d={i % 10 === 0 ? "M160 22v8" : "M160 25v3"}
+            transform={"rotate(" + i * 3 + " 160 160)"}
             stroke="currentColor"
-            strokeOpacity={i % 5 === 0 ? ".7" : ".18"}
+            strokeOpacity={i % 10 === 0 ? ".75" : i % 5 === 0 ? ".4" : ".16"}
           />
         ))}
+        <g stroke="currentColor" fill="none" opacity=".55"><circle cx="160" cy="160" r="119" strokeWidth=".5"/><circle cx="160" cy="160" r="89" strokeDasharray="1 3" strokeWidth=".65"/><path d="M160 30V43M160 277V290M30 160H43M277 160H290" strokeWidth=".6"/></g>
+        <g fill="currentColor" fontFamily="var(--nx-display)" fontSize="5" textAnchor="middle" opacity=".64">{[0,45,90,135,180,225,270,315].map(deg=>{const rad=deg*Math.PI/180;return <text key={deg} x={160+Math.sin(rad)*122} y={162-Math.cos(rad)*122}>{String(deg).padStart(3,"0")}</text>;})}</g>
         <g className="nex-orbital-map__rotation">
           <ellipse
             cx="160"

@@ -90,7 +90,7 @@ export function NexHologram({
       const ca = Math.cos(angle), sa = Math.sin(angle), ct = Math.cos(shellTilt), st = Math.sin(shellTilt);
       for (const ring of shell) {
         ctx.globalAlpha = ring.opacity;
-        ctx.lineWidth = 0.7;
+        ctx.lineWidth = 0.55;
         ctx.beginPath();
         for (let i = 0; i < ring.points.length; i++) {
           const p = ring.points[i];
@@ -156,7 +156,7 @@ export function NexHologram({
       ctx.lineWidth = 0.55;
       // Batch paths by depth instead of issuing one paint call per line or dot.
       for (let band = 0; band < 4; band++) {
-        ctx.globalAlpha = 0.09 + band * 0.065;
+        ctx.globalAlpha = 0.065 + band * 0.065;
         ctx.beginPath();
         for (const [a, b] of edges) {
           const depth = Math.min(3, Math.max(0, Math.floor((points[a].z + points[b].z + 2) * 1)));
@@ -170,7 +170,7 @@ export function NexHologram({
         for (const p of points) {
           const depth = Math.min(3, Math.max(0, Math.floor((p.z + 1) * 2)));
           if (depth !== band) continue;
-          const r = 0.7 + band * 0.3;
+          const r = 0.52 + band * 0.25;
           ctx.moveTo(p.x + r, p.y);
           ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
         }
