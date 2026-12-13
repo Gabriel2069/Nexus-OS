@@ -313,3 +313,25 @@ export function localNexCommand(
     )?.[0];
   return area ? { kind: "navigate", area: area as NexArea } : null;
 }
+
+/** Bounded independent proposals, adapted from the identical-call guard in
+ * OpenJarvis agents/loop_guard.py (Apache-2.0, Copyright 2025 The OpenJarvis Authors).
+ * Validate every item before presenting any; no autonomous tool loop or execution.
+ */
+export function operationBatch(raw: unknown): NexOperation[] | null {
+  if (!Array.isArray(raw) || raw.length < 2 || raw.length > 3) return null;
+  const seen = new Set<string>(), targets = new Set<string>();
+  const result: NexOperation[] = [];
+  for (const item of raw) {
+    const op = operation(item);
+    if (!op) return null;
+    const key = JSON.stringify([op.kind, Object.entries(op.payload).filter(([k])=>k!=="expected_updated_at").sort(([a],[b])=>a.localeCompare(b))]);
+    const target = op.payload.id ? op.kind.split(".")[0] + ":" + op.payload.id
+      : ["checkin.save","review.save","google.calendar.import"].includes(op.kind) ? op.kind : "";
+    if (seen.has(key) || (target && targets.has(target))) return null;
+    seen.add(key);
+    if(target) targets.add(target);
+    result.push(op);
+  }
+  return result;
+}

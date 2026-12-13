@@ -352,3 +352,11 @@ test("expanded local actions prepare work without starting timers or saving reco
  assert.equal(parseLocalIntent("Check-in: energia 99, foco 8"),null);
  assert.equal(parseLocalIntent("Guardar memória: estudo").operation.kind,"memory.save");
 });
+
+test("local multi-operation plans are bounded, independent and fail closed",()=>{
+ const q=parseLocalIntent("Preparar sequência: Criar projeto: P | Criar documento Google: D");
+ assert.equal(q.kind,"workflow");assert.equal(q.operations.length,2);
+ assert.equal(parseLocalIntent("Preparar sequência: Criar projeto: P | Criar projeto: P"),null);
+ assert.equal(parseLocalIntent("Preparar sequência: Criar projeto: P | apague tudo"),null);
+ assert.equal(parseLocalIntent("Preparar sequência: Criar projeto: P | Criar projeto: Q | Criar projeto: R | Criar projeto: S"),null);
+});

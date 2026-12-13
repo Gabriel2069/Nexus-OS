@@ -106,6 +106,12 @@ try {
         await page.locator("#nex-input").press("Control+Enter");
         await page.locator('a[href="https://mail.google.com/mail/u/0/"]').first().waitFor({state:"visible"});
         await page.locator('a[href="https://drive.google.com/drive/my-drive"]').first().waitFor({state:"visible"});
+        await page.locator("#nex-input").fill("Preparar sequência: Criar projeto: Projeto de teste | Criar documento Google: Notas");
+        await page.locator("#nex-input").press("Control+Enter");
+        const workflow=page.getByRole("region",{name:"Sequência de operações"});
+        await workflow.waitFor({state:"visible"});
+        assert.equal(await workflow.getByRole("button",{name:"Revisar proposta",exact:true}).count(),2);
+        assert.equal(await workflow.getByRole("button",{name:"Confirmar operação",exact:true}).count(),0);
         results.push({variant:"desktop",path:"navigation",status:"rendered",overflow:0});
       } catch(error) { failures.push({variant:"desktop",path:"navigation",error:String(error)}); }
     }

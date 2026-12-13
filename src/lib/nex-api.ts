@@ -21,6 +21,7 @@ export type Reply = {
   proposal: Omit<Proposal, "id"> | null;
   contextShared: boolean;
   operation?: NexOperation | null;
+  operations?: NexOperation[];
   panels?: NexPanel[];
 };
 export type Memory = {

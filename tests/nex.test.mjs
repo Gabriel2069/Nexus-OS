@@ -627,3 +627,13 @@ test("bounded PCM audio reserves actual seconds before Whisper, secret never ent
     },
   );
 });
+
+test("model batches reject duplicates, unknown operations and mixed proposal formats",()=>{
+ const a={kind:"project.create",payload:{name:"A"}},b={kind:"google.docs.create",payload:{title:"B"}};
+ const answer=x=>parseAnswer(JSON.stringify({reply:"Teste",...x}));
+ assert.equal(answer({operations:[a,b]}).operations.length,2);
+ assert.equal(answer({operations:[a,a]}).operations,undefined);
+ assert.equal(answer({operations:[a,{kind:"shell",payload:{}}]}).operations,undefined);
+ assert.equal(answer({operations:[a,b],operation:a}).operation,null);
+ assert.equal(answer({operations:[a,b],proposal:{kind:"mission",title:"X"}}).proposal,null);
+});

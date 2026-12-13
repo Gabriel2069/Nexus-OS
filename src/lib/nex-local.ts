@@ -3,6 +3,7 @@ import { projectSummary, executionCandidates } from "./execution-plan";
 import {
   localNexCommand,
   operation as validatedOperation,
+  operationBatch,
   nexAreas,
   type NexArea,
   type NexOperation,
@@ -26,6 +27,7 @@ export type LocalIntent = GoogleIntent
   | { kind: "projectPlan"; title: string }
   | { kind: "prepareFocus"; minutes: number }
   | { kind: "capabilities" }
+  | { kind: "workflow"; operations: NexOperation[] }
   | { kind: "view"; view: LocalView }
   | {
       kind: "missionStatus";
@@ -101,6 +103,13 @@ export const localExamples = [
 export function parseLocalIntent(raw: string): LocalIntent | null {
   if (!raw.trim() || raw.length > 1200) return null;
   raw=raw.trim().replace(/^n\.?e\.?x\.?[, ]+/i,"");
+  const workflow=/^preparar sequ[eê]ncia\s*:\s*(.+)$/i.exec(raw);
+  if(workflow){
+    const parts=workflow[1].split("|").map(p=>p.trim());
+    if(parts.length<2||parts.length>3||parts.some(p=>!p||/^preparar sequ[eê]ncia/i.test(p)))return null;
+    const operations=operationBatch(parts.map(p=>{const intent=parseLocalIntent(p);return intent?.kind==="operation"?intent.operation:null;}));
+    return operations?{kind:"workflow",operations}:null;
+  }
   const value = norm(raw),
     nav = localNexCommand(raw);
   if (nav) return nav;

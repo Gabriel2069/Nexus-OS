@@ -299,6 +299,7 @@ function WindowBody({ item }: { item: NexWindow }) {
     );
   if (body.kind === "google")
     return <GoogleFile service={body.service} resource={body.resource} />;
+  if (body.kind === "workflow") return <WorkflowInstrument steps={body.steps}/>;
   if (body.kind === "operation")
     return (
       <NexOperationCard operation={body.operation} id={body.operationId} />
@@ -341,6 +342,11 @@ function WindowBody({ item }: { item: NexWindow }) {
     );
   }
   return <NexActionForm area={body.area as NexArea} />;
+}
+function WorkflowInstrument({steps}:{steps:{id:string;operation:NexOperation}[]}){
+  const nex=useNex();
+  const done=steps.filter(step=>nex.operationStates[step.id]?.receipt?.applied).length;
+  return <section className="nex-readout" aria-label="Sequência de operações"><header><span className="eyebrow">Operações independentes</span><h3>{done} de {steps.length} confirmadas</h3><progress value={done} max={steps.length} aria-label="Operações confirmadas"/><p>Não há execução em cadeia. Cada operação tem revisão, confirmação e recibo próprios.</p></header>{steps.map((step,i)=><section className="nex-readout-sector" key={step.id}><header><h3>{String(i+1).padStart(2,"0")} · {operationKinds[step.operation.kind]}</h3><small>{nex.operationStates[step.id]?.receipt?.applied?"Confirmada":"Aguardando revisão"}</small></header><NexOperationCard id={step.id} operation={step.operation}/></section>)}</section>;
 }
 function GoogleFile({
   service,

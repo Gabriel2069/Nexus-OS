@@ -29,7 +29,7 @@ import {
   type NexWindow,
   type NexWindowBody,
 } from "../lib/nex-windows";
-import { nexAreas, operationKinds } from "../lib/nex-tools";
+import { nexAreas, operationKinds, operationBatch } from "../lib/nex-tools";
 import { navigate } from "../lib/router";
 import {
   nexRequest,
@@ -47,6 +47,7 @@ type Message = {
   operation?: NexOperation;
   operationId?: string;
   panels?: NexPanel[];
+  workflow?: {id:string;steps:{id:string;operation:NexOperation}[]};
 };
 function useOwner() {
   const workspace = useNexus();
@@ -144,6 +145,13 @@ function useOwner() {
     updateWindows(
       windowsRef.current.map((w) => ({ ...w, minimized: !visible })),
     );
+  }
+  function openWorkflow(workflow: NonNullable<Message["workflow"]>, reveal=true){
+    openWindow("workflow:"+workflow.id,"Sequência de operações",{kind:"workflow",steps:workflow.steps},reveal);
+  }
+  function makeWorkflow(raw: unknown){
+    const operations=operationBatch(raw);
+    return operations?{id:crypto.randomUUID(),steps:operations.map(operation=>({id:crypto.randomUUID(),operation}))}:undefined;
   }
   function openReply(
     answer: Reply,
@@ -264,6 +272,7 @@ function useOwner() {
         ? { ...answer.proposal, id: crypto.randomUUID() }
         : undefined;
       const operationId = answer.operation ? crypto.randomUUID() : undefined;
+      const workflow=makeWorkflow(answer.operations);
       if (proposal)
         setProposals((old) => ({ ...old, [proposal.id]: proposal }));
       setMessages((old) =>
@@ -277,9 +286,11 @@ function useOwner() {
             proposal,
             operation: answer.operation ?? undefined,
             operationId,
+            workflow,
           },
         ].slice(-40),
       );
+      if(workflow)openWorkflow(workflow);
       openReply(answer, proposal?.id, operationId);
       return answer;
     }
@@ -303,6 +314,7 @@ function useOwner() {
       return answer === undefined ? undefined : local(answer);
     }
     if (intent) {
+      if (intent.kind === "workflow") return local("Preparei "+intent.operations.length+" operações independentes. Revise e confirme cada uma; nenhuma foi executada.",{operations:intent.operations});
       if (intent.kind === "capabilities") {
         const current = await run(signal=>nexRequest<NexStatus>("status",undefined,"GET",signal),"Verificando conexões");
         if(!current) return local("Não consegui verificar as conexões remotas nesta sessão. Comandos locais e acesso direto Google continuam disponíveis.");
@@ -525,6 +537,7 @@ function useOwner() {
         return local(result.reply);
       }
     }
+    if (/^(?:n\.?e\.?x\.?[, ]+)?preparar sequ[eê]ncia\s*:/i.test(input.trim())) return local("Sequência inválida. Use de duas a três operações independentes reconhecidas, separadas por |. Nenhuma foi preparada.");
     if (!useAI) {
       openWindow("help", "Comandos sem IA", { kind: "help" });
       return local(
@@ -556,6 +569,8 @@ function useOwner() {
         ? { ...answer.proposal, id: crypto.randomUUID() }
         : undefined;
       const operationId = answer.operation ? crypto.randomUUID() : undefined;
+      const workflow=makeWorkflow(answer.operations);
+      if(workflow)openWorkflow(workflow,surfaceVersion.current===requestSurface);
       if (proposal)
         setProposals((old) => ({ ...old, [proposal.id]: proposal }));
       openReply(
@@ -576,6 +591,7 @@ function useOwner() {
             operationId,
             panels: answer.panels,
             proposal,
+            workflow,
           },
         ].slice(-40),
       );
@@ -683,6 +699,7 @@ function useOwner() {
     minimizeWindow,
     showWindows,
     openReply,
+    openWorkflow,
     openArea,
     prepareProposal: (kind: "mission" | "inbox", title: string) => {
       if (!title.trim() || title.length > 200) {

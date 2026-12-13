@@ -497,6 +497,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
                     Ouvir
                   </button>
                 )}
+                {m.workflow && <button className="secondary-button" onClick={()=>nex.openWorkflow(m.workflow!)}>Abrir sequência · {m.workflow.steps.length} operações</button>}
                 {m.operation && m.operationId && (
                   <button
                     className="secondary-button"

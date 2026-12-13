@@ -3,6 +3,7 @@ export type NexWindowBody =
   | { kind: "data"; data: unknown }
   | { kind: "panel"; panel: NexPanel }
   | { kind: "operation"; operation: NexOperation; operationId: string }
+  | { kind: "workflow"; steps: {id:string; operation:NexOperation}[] }
   | { kind: "proposal"; proposalId: string }
   | { kind: "help" }
   | { kind: "plan"; minutes: number; projectId?: string }
