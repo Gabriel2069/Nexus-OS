@@ -379,3 +379,52 @@ test("A24 memory lookup is local, scoped, accent-insensitive and ranked without 
   assert.equal(next[0].body.query,"b");
   assert.equal(next[0].minimized,false);
 });
+
+test("A25 weekly planning respects time bounds, deadlines, academic blocks and daily cap", async () => {
+  const { buildWeeklyPlan } = await import("../src/lib/execution-plan.ts");
+  const time = new Date("2026-12-14T12:00:00Z");
+  const w = workspace({
+    missions: [
+      mission("urgent", { duration_minutes:20, due_at:"2026-12-14T12:20:00Z" }),
+      mission("second", { duration_minutes:25, due_at:"2026-12-14T13:40:00Z" }),
+      mission("later", { duration_minutes:45 }),
+      mission("too-long", { duration_minutes:120 }),
+      mission("overdue", { due_at:"2026-12-14T11:00:00Z" }),
+      mission("blocked", { status:"Bloqueada" }),
+      mission("misses-deadline", {duration_minutes:30,due_at:"2026-12-14T12:15:00Z"}),
+    ],
+    calendarCommitments:[
+      { id:"c",title:"Compromisso",starts_at:"2026-12-14T12:30:00Z",ends_at:"2026-12-14T13:00:00Z",is_optional:false },
+      { id:"o",title:"Opcional",starts_at:"2026-12-14T12:00:00Z",ends_at:"2026-12-14T14:00:00Z",is_optional:true },
+    ],
+    academicSchedule:[{weekday:1,start_time:"11:00",end_time:"12:00",subject:"Aula"}],
+  });
+  const before = structuredClone(w);
+  const plan = buildWeeklyPlan(w,60,undefined,time);
+  assert.equal(plan.days.length,7);
+  assert.deepEqual(plan.days[0].steps.map(s=>s.mission.id),["urgent","second"]);
+  assert.equal(plan.days[0].steps[1].start.toISOString(),"2026-12-14T13:10:00.000Z");
+  assert.equal(plan.days[0].plannedMinutes,45);
+  assert.equal(plan.days[1].steps[0].mission.id,"later");
+  assert.equal(plan.plannedCount,3);
+  assert.deepEqual(plan.overdue.map(m=>m.id),["overdue"]);
+  assert.deepEqual(new Set(plan.deferred.map(m=>m.id)),new Set(["too-long","misses-deadline"]));
+  assert.deepEqual(w,before);
+  assert.deepEqual(parseLocalIntent("Planejar minha semana"),{kind:"weeklyPlan",minutes:120});
+  assert.deepEqual(parseLocalIntent("Planejar semana com 90 minutos por dia"),{kind:"weeklyPlan",minutes:90});
+  assert.equal(parseLocalIntent("Planejar semana com 300 minutos por dia"),null);
+});
+test("A25 weekly scheduling reserves academic time and transition buffers, including full-day blockers", async () => {
+  const { buildWeeklyPlan } = await import("../src/lib/execution-plan.ts");
+  const time = new Date("2026-12-14T12:00:00Z");
+  const w = workspace({
+    missions:[mission("one",{duration_minutes:30}),mission("two",{duration_minutes:30})],
+    academicSchedule:[{weekday:1,start_time:"09:00",end_time:"10:00",subject:"Aula"}],
+    calendarCommitments:[{id:"all",title:"Dia protegido",starts_at:"2026-12-15T03:00:00Z",ends_at:"2026-12-16T03:00:00Z",is_optional:false}],
+  });
+  const p = buildWeeklyPlan(w,60,undefined,time);
+  assert.equal(p.days[0].steps[0].start.toISOString(),"2026-12-14T13:10:00.000Z");
+  assert.equal(p.days[0].steps[1].start.toISOString(),"2026-12-14T13:50:00.000Z");
+  assert.equal(p.days[1].capacity.freeMinutes,0);
+  assert.equal(p.days[1].steps.length,0);
+});
