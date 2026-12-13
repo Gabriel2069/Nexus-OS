@@ -2,7 +2,6 @@ import { StellarSpark } from "../components/CosmicEnvironment";
 import { PageLoading } from "../components/PageLoading";
 import { WorkspaceFeedback } from "../components/WorkspaceFeedback";
 import {
-  CalendarRange,
   ChevronLeft,
   ChevronRight,
   Search,
@@ -20,7 +19,7 @@ import { SurfaceCard } from "../components/SurfaceCard";
 import { useNexus } from "../context/NexusContext";
 import { dateKey, civilDate, shiftDate, APP_TIMEZONE } from "../lib/dates";
 import { isDemoMode } from "../lib/supabase";
-import { financeReport, amountCents } from "../lib/finance-report";
+import { financeReport, amountCents, plannedCashFlow } from "../lib/finance-report";
 import { normalizeSearch } from "../lib/navigation-state";
 import { supabase } from "../lib/supabase";
 
@@ -80,6 +79,8 @@ export function FinancePage() {
   const [entryDate, setEntryDate] = useState(today());
   const [reportMonth, setReportMonth] = useState(() => today().slice(0,7));
   const [query, setQuery] = useState("");
+  const [horizonDays, setHorizonDays] = useState(30);
+  const [showAllPlanned, setShowAllPlanned] = useState(false);
   const [ledgerKind, setLedgerKind] = useState<"all" | "income" | "expense">("all");
   const [ledgerStatus, setLedgerStatus] = useState<"all" | "planned" | "realized">("all");
   const [visibleLimit, setVisibleLimit] = useState(15);
@@ -167,23 +168,18 @@ export function FinancePage() {
     setConfirmRemove(null);
   }
   const remainingPlan = spending - realizedExpense;
-  const futurePlanned = (days: number) => {
-    const start = dateKey();
-    const limit = dateKey(shiftDate(civilDate(start), days));
-    return entries
-      .filter(
-        (item) =>
-          item.status === "planned" &&
-          item.entry_date >= start &&
-          item.entry_date <= limit,
-      )
-      .reduce(
-        (sum, item) =>
-          sum +
-          (item.kind === "income" ? number(item.amount) : -number(item.amount)),
-        0,
-      );
-  };
+  const projectionStart = today();
+  const projectionEnd = dateKey(shiftDate(civilDate(projectionStart), horizonDays));
+  const projection = useMemo(
+    () => plannedCashFlow(entries, projectionStart, projectionEnd),
+    [entries, projectionStart, projectionEnd],
+  );
+  const formatDay = (key: string) =>
+    civilDate(key).toLocaleDateString("pt-BR", {
+      day: "2-digit",
+      month: "short",
+      timeZone: APP_TIMEZONE,
+    });
 
   async function addEntry() {
     if (
@@ -561,29 +557,57 @@ export function FinancePage() {
         </SurfaceCard>
       </section>
 
-      <section className="finance-horizon-grid">
-        {[30, 60, 90].map((days) => (
-          <SurfaceCard key={days} eyebrow={`${days} dias`} title="Horizonte">
-            <div className="finance-horizon">
-              <CalendarRange size={18} />
-              <div>
-                <strong>
-                  {snapshot
-                    ? brl.format(
-                        protectedAmount * Math.ceil(days / 30) +
-                          futurePlanned(days),
-                      )
-                    : "—"}
-                </strong>
-                <span>
-                  potencial não comprometido se a mesada e o plano atual se
-                  repetirem
-                </span>
-              </div>
+      <SurfaceCard
+        tone="slate"
+        eyebrow="Projeção de lançamentos"
+        title="Horizonte financeiro"
+        className="finance-report"
+      >
+        <div className="view-switcher" aria-label="Horizonte de planejamento">
+          {[30, 60, 90].map((days) => (
+            <button
+              key={days}
+              className={days === horizonDays ? "active" : ""}
+              aria-pressed={days === horizonDays}
+              onClick={() => {
+                setHorizonDays(days);
+                setShowAllPlanned(false);
+              }}
+            >
+              {days} dias
+            </button>
+          ))}
+        </div>
+        <div className="finance-report__totals">
+          <div><span>Entradas previstas</span><strong className="income">{brl.format(projection.totals.income / 100)}</strong></div>
+          <div><span>Saídas previstas</span><strong className="expense">{brl.format(projection.totals.expense / 100)}</strong></div>
+          <div><span>Fluxo líquido previsto</span><strong>{brl.format(projection.totals.net / 100)}</strong></div>
+        </div>
+        <p className="muted">De {formatDay(projectionStart)} até {formatDay(dateKey(shiftDate(civilDate(projectionEnd), -1)))}. Considera somente lançamentos planejados carregados; não é saldo bancário nem inclui mesada ou recorrências presumidas.</p>
+        {projection.overdue.length > 0 && (
+          <div className="finance-report__categories">
+            <div>
+              <header><strong>Planejamentos anteriores ainda pendentes</strong><span>{projection.overdueTotals.count}</span></header>
+              <small>Entradas {brl.format(projection.overdueTotals.income / 100)} · Saídas {brl.format(projection.overdueTotals.expense / 100)}. Não somadas ao horizonte.</small>
             </div>
-          </SurfaceCard>
-        ))}
-      </section>
+          </div>
+        )}
+        <div className="finance-report__categories">
+          {projection.days.slice(0, showAllPlanned ? undefined : 8).map((day) => (
+            <div key={day.date}>
+              <header><strong>{formatDay(day.date)}</strong><span>{brl.format(day.net / 100)}</span></header>
+              <small>Entradas {brl.format(day.income / 100)} · Saídas {brl.format(day.expense / 100)} · Acumulado previsto {brl.format(day.cumulativeNet / 100)}</small>
+            </div>
+          ))}
+          {!projection.days.length && <p className="muted">Nenhum lançamento planejado neste horizonte nos registros carregados.</p>}
+        </div>
+        {projection.days.length > 8 && (
+          <button className="secondary-button" onClick={() => setShowAllPlanned((value) => !value)}>
+            {showAllPlanned ? "Mostrar menos datas" : "Mostrar todas as datas"}
+          </button>
+        )}
+        {projection.invalid > 0 && <p className="muted">{projection.invalid} planejamentos inválidos não somados.</p>}
+      </SurfaceCard>
 
       </aside>
       </div>
