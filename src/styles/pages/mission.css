@@ -394,3 +394,16 @@
 .missions-page .mission-column-modern--primary{border-top-color:var(--deck-accent);}
 @media(max-width:1000px){.mission-command-deck{grid-template-columns:1fr;}.mission-command-deck .mission-context-strip{border-right:0;border-bottom:1px solid var(--hairline);grid-template-columns:1.5fr 1fr 1fr;}.mission-command-deck .mission-context-strip button:first-child{grid-column:auto;min-height:0;border-bottom:0;}.mission-command-deck .mission-context-strip button:nth-child(2){border-left:1px solid var(--hairline);}}
 @media(max-width:600px){.mission-command-deck .mission-context-strip{grid-template-columns:1fr 1fr;}.mission-command-deck .mission-context-strip button:first-child{grid-column:1/-1;border-bottom:1px solid var(--hairline);}.mission-command-deck .mission-context-strip button:nth-child(2){border-left:0;}.mission-command-deck__controls{padding:12px;}.mission-queue-heading{flex-direction:column;}}
+
+.mission-rank-spectrum{display:grid;gap:8px;flex:1 1 100%;padding:12px 0;border-block:1px solid var(--deck-hairline);}
+.mission-rank-spectrum>div:first-child{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;}
+.mission-rank-spectrum>div:first-child button{min-height:32px;padding:5px 9px;border:1px solid var(--hairline);border-radius:99px;background:transparent;color:var(--muted);font-size:11px;}
+.mission-rank-spectrum>div:first-child button[aria-pressed="true"]{border-color:var(--blue);color:var(--text);}
+.mission-rank-spectrum__bars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;}
+.mission-rank-spectrum__bars button{display:grid;justify-items:center;gap:6px;min-height:80px;background:transparent;border:1px solid transparent;border-radius:8px;color:var(--muted);padding:5px;}
+.mission-rank-spectrum__bars button[aria-pressed="true"]{background:color-mix(in srgb,var(--blue) 12%,var(--panel));border-color:var(--blue);color:var(--text);}
+.mission-rank-spectrum__bars i{height:42px;width:min(100%,34px);position:relative;background:var(--hairline);border-radius:3px;overflow:hidden;}
+.mission-rank-spectrum__bars b{position:absolute;bottom:0;left:0;right:0;background:var(--blue);border-radius:3px;}
+.mission-rank-spectrum__bars strong{font:500 13px var(--nx-display);}
+.mission-rank-spectrum__bars span{font:500 11px var(--nx-display);}
+.atlas-shell .mission-command-deck .mission-context-strip button:first-child{background:radial-gradient(ellipse at 10% 0%,color-mix(in srgb,var(--blue) 20%,transparent),transparent 75%);}

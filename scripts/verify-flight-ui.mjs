@@ -94,6 +94,13 @@ try {
         await page.getByRole("button",{name:"N.E.X, central de inteligência"}).click();
         await page.locator(".nex-stage-assembly").waitFor({state:"visible"});
         assert.ok(page.url().endsWith("/nex"));
+        await page.locator(".nex-command-bay").waitFor({state:"visible"});
+        await page.locator(".nex-command-bay").getByRole("button",{name:"Agenda",exact:true}).click();
+        await page.locator(".nex-messages .nex-message--assistant").first().waitFor({state:"visible"});
+        await page.getByRole("button",{name:"Conversa",exact:true}).click();
+        await page.locator("#nex-input").waitFor({state:"visible"});
+        await page.getByRole("button",{name:"Comando",exact:true}).click();
+        await page.locator(".nex-stage-assembly").waitFor({state:"visible"});
         results.push({variant:"desktop",path:"navigation",status:"rendered",overflow:0});
       } catch(error) { failures.push({variant:"desktop",path:"navigation",error:String(error)}); }
     }

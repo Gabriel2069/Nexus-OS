@@ -355,3 +355,21 @@
 .atlas-shell .project-command-card--button{border-bottom:1px solid var(--deck-hairline);padding-block:21px;}
 .atlas-shell .portfolio-project-copy h3{font-size:24px;letter-spacing:-.04em;}
 .atlas-shell .portfolio-progress-lens{color:var(--blue);}
+
+/* A17: status distribution is an interactive catalog, not another metric card grid. */
+.portfolio-constellation{display:grid;grid-template-columns:minmax(155px,.8fr) minmax(150px,.75fr) minmax(220px,1.2fr);align-items:center;gap:20px;padding:24px;border-block:1px solid var(--deck-hairline);background:linear-gradient(110deg,color-mix(in srgb,var(--blue) 10%,var(--panel)),transparent);min-width:0;}
+.portfolio-constellation__summary{display:grid;justify-items:start;gap:8px;}
+.portfolio-constellation__summary>strong{font:450 clamp(42px,5vw,70px)/1 var(--nx-heading);letter-spacing:-.06em;}
+.portfolio-constellation__summary>span:not(.eyebrow){color:var(--muted);font-size:12px;}
+.portfolio-constellation__orbit{display:grid;place-items:center;position:relative;width:min(100%,210px);aspect-ratio:1;justify-self:center;}
+.portfolio-constellation__orbit svg{position:absolute;inset:0;width:100%;height:100%;}
+.portfolio-constellation__orbit>div{display:grid;text-align:center;gap:5px;}
+.portfolio-constellation__orbit strong{font:500 32px/1 var(--nx-heading);}
+.portfolio-constellation__orbit small{font:500 9px var(--nx-display);letter-spacing:.12em;color:var(--muted);}
+.portfolio-constellation__states{display:grid;gap:2px;min-width:0;}
+.portfolio-constellation__states button{display:grid;grid-template-columns:8px minmax(0,1fr) auto 15px;align-items:center;gap:10px;min-height:44px;padding:6px 9px;border:0;border-bottom:1px solid var(--hairline);border-radius:0;background:transparent;text-align:left;color:var(--text);}
+.portfolio-constellation__states button[aria-pressed="true"]{background:color-mix(in srgb,var(--blue) 11%,var(--panel));box-shadow:inset 2px 0 var(--blue);}
+.portfolio-constellation__states i{width:7px;height:7px;border-radius:50%;}
+.portfolio-constellation__states strong{font:500 17px var(--nx-heading);}
+@media(max-width:1050px){.portfolio-constellation{grid-template-columns:1fr 1fr;}.portfolio-constellation__states{grid-column:1/-1;}}
+@media(max-width:520px){.portfolio-constellation{padding:15px;gap:12px;}.portfolio-constellation__orbit{max-width:140px;}.portfolio-constellation__orbit strong{font-size:25px;}}
