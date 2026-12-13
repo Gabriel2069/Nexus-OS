@@ -9,9 +9,10 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="NexOS" />
-    <link rel="icon" href="/nexos-mark.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" href="/nexos-favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-light.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
+    <script>(function(){var m=matchMedia("(prefers-color-scheme: dark)");var icon=document.querySelector('link[rel="apple-touch-icon"]');function update(){icon.href=m.matches?"/apple-touch-dark.png":"/apple-touch-light.png";}update();m.addEventListener("change",update);})();</script>
     <title>NexOS</title>
     <script>(function(){var mode="system";try{mode=localStorage.getItem("nexos-theme-mode")||"system";}catch{}var dark=mode==="dark"||(mode!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=dark?"dark":"light";document.documentElement.dataset.themeMode=mode;document.querySelector('meta[name="theme-color"]').content=dark?"#080b10":"#eef3fb";document.querySelector('meta[name="color-scheme"]').content=dark?"dark":"light";})();</script>
     <style>

@@ -8,6 +8,11 @@
   "theme_color": "#080b10",
   "orientation": "portrait-primary",
   "icons": [
-    { "src": "/nexos-mark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    {
+      "src": "/nexos-app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
   ]
 }

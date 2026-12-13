@@ -121,10 +121,16 @@ try {
     assert.ok(page.url().endsWith("/nex"));
     assert.ok(await page.evaluate(()=>scrollY)<5,"station navigation returns directly to top");
     await page.screenshot({path:out+"/motion-nex.jpg",type:"jpeg",quality:85,animations:"disabled"});
+    assert.ok((await page.locator('link[rel="icon"]').getAttribute("href")).endsWith("/nexos-favicon.svg"));
+    const manifest=await (await page.request.get(origin+"/manifest.webmanifest")).json();
+    assert.equal(manifest.icons[0].src,"/nexos-app-icon.svg");
+    for(const asset of ["/nexos-favicon.svg","/nexos-app-icon.svg","/apple-touch-light.png","/apple-touch-dark.png"])assert.ok((await page.request.get(origin+asset)).ok(),asset);
     await page.emulateMedia({colorScheme:"light"});
+    await page.waitForFunction(()=>document.querySelector('link[rel="apple-touch-icon"]').href.endsWith("/apple-touch-light.png"));
     await page.waitForFunction(()=>document.documentElement.dataset.theme==="light");
     assert.equal(await page.locator("html").getAttribute("data-theme-mode"),"system");
     await page.emulateMedia({colorScheme:"dark"});
+    await page.waitForFunction(()=>document.querySelector('link[rel="apple-touch-icon"]').href.endsWith("/apple-touch-dark.png"));
     await page.waitForFunction(()=>document.documentElement.dataset.theme==="dark");
     await page.getByRole("button",{name:"Preferências de aparência",exact:true}).click();
     await page.getByRole("button",{name:/Aparência automática.*Alternar aparência/}).click();
