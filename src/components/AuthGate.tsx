@@ -18,22 +18,19 @@ type BootStage = "connecting" | "session" | "ready";
 
 const bootCopy: Record<
   BootStage,
-  { status: string; caption: string; progress: number }
+  { status: string; caption: string }
 > = {
   connecting: {
     status: "Conectando ao seu espaço",
     caption: "estabelecendo sessão segura",
-    progress: 18,
   },
   session: {
     status: "Sincronizando seu espaço",
     caption: "restaurando seu perfil",
-    progress: 62,
   },
   ready: {
     status: "Tudo pronto",
     caption: "ambiente preparado",
-    progress: 100,
   },
 };
 

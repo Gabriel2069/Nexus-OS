@@ -97,3 +97,5 @@ A18 revisão: especialização de materiais em Agora, Hoje, Projetos, Missões, 
 ## A19 · Assinatura cinética
 
 Evolução da estrela de quatro pontas para uma abertura óptica lapidada, com ícone vetorial de placa e glifo independente. A abertura calibra os anéis e revela a marca enquanto a sessão real é consultada, sem porcentagens fictícias. O conteúdo é montado assim que a sessão termina, com dissolução sobreposta de 260ms; movimento reduzido dispensa a saída. Uma entrada curta por estação, transições de mensagem e seleção sem saltos, desfoque animado ou rolagem longa ao navegar. Sem dependências ou novos loops JS. A preferência de tema é aplicada antes da montagem. Verificar abertura e navegação em navegador.
+
+A19: símbolo também no núcleo N.E.X. Evidência adicional para movimento normal, navegação direta ao topo, e inicialização da build sem demo, sessão vazia, tema claro e movimento reduzido. Nenhuma API externa é chamada no teste. A validação de login autenticado continua separada.

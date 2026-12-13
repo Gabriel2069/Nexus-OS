@@ -4,7 +4,10 @@ on:
   pull_request:
     paths:
       - 'src/**'
+      - 'public/**'
+      - 'index.html'
       - 'scripts/verify-flight-ui.mjs'
+      - 'scripts/verify-launch.mjs'
       - 'scripts/serve-flight-demo.py'
       - '.github/workflows/flight-ui.yml'
   workflow_dispatch:
@@ -40,6 +43,15 @@ jobs:
           done
           curl --silent --fail http://127.0.0.1:5173/ > /dev/null
           FLIGHT_PLAYWRIGHT_ENTRY="$RUNNER_TEMP/nexos-visual/node_modules/playwright/index.mjs" node scripts/verify-flight-ui.mjs
+      - name: Verify isolated sign-in and startup
+        run: |
+          VITE_NEXOS_DEMO=false npx vite build
+          python3 scripts/serve-flight-demo.py > "$RUNNER_TEMP/nexos-launch.log" 2>&1 &
+          for i in $(seq 1 30); do
+            if curl --silent --fail http://127.0.0.1:5173/ > /dev/null; then break; fi
+            sleep 1
+          done
+          FLIGHT_PLAYWRIGHT_ENTRY="$RUNNER_TEMP/nexos-visual/node_modules/playwright/index.mjs" node scripts/verify-launch.mjs
       - name: Evidence
         if: always()
         uses: actions/upload-artifact@v4

@@ -107,6 +107,23 @@ try {
     }
     await context.close();
   }
+  // Normal motion: verify the actual route animation contract, no scroll-through or stale shell.
+  const animated = await browser.newContext({viewport:{width:1440,height:1000},reducedMotion:"no-preference",serviceWorkers:"block"});
+  try {
+    await animated.route("**/*",r=>r.request().url().startsWith(origin+"/")?r.continue():r.abort());
+    const page=await animated.newPage();
+    await page.goto(origin+"/",{waitUntil:"domcontentloaded"});
+    await page.locator(".observatory-scene").waitFor({state:"visible"});
+    assert.equal(await page.locator(".page-content > .page-stack").evaluate(el=>getComputedStyle(el).animationName),"nexus-route-enter");
+    await page.evaluate(()=>window.scrollTo({top:document.body.scrollHeight,behavior:"instant"}));
+    await page.getByRole("button",{name:"N.E.X, central de inteligência"}).click();
+    await page.locator(".nex-stage-assembly").waitFor({state:"visible"});
+    assert.ok(page.url().endsWith("/nex"));
+    assert.ok(await page.evaluate(()=>scrollY)<5,"station navigation returns directly to top");
+    await page.screenshot({path:out+"/motion-nex.jpg",type:"jpeg",quality:85,animations:"disabled"});
+    results.push({variant:"normal-motion",path:"navigation",status:"rendered",overflow:0});
+  } catch(error) { failures.push({variant:"normal-motion",path:"navigation",error:String(error)}); }
+  finally { await animated.close(); }
 } finally {
   await browser.close();
   await writeFile(out + "/report.json", JSON.stringify({ results, failures }, null, 2));
