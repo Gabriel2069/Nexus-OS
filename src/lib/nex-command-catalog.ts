@@ -35,7 +35,7 @@ export const commandCatalog: CatalogCommand[] = examples.map((example) => {
     );
   const google =
     !!intent &&
-    (intent.kind === "google" ||
+    (intent.kind === "google" || intent.kind === "googleLaunch" || intent.kind === "googleRead" ||
       (intent.kind === "operation" &&
         intent.operation.kind.startsWith("google.")));
   const colon = example.indexOf(":");
@@ -45,7 +45,7 @@ export const commandCatalog: CatalogCommand[] = examples.map((example) => {
     description: action
       ? "Prepara uma revisão. A execução exige confirmação."
       : google
-        ? "Consulta o serviço autorizado. Não usa modelos."
+        ? "Abre o serviço no navegador ou consulta a API autorizada. Não usa modelos."
         : "Usa os dados carregados e as regras locais.",
     ...(colon > -1
       ? {

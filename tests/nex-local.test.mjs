@@ -317,3 +317,20 @@ test("Flight Deck controls resolve locally and recommendations share planner eli
   const w={projects:[{id:"paused",status:"Em espera"},{id:"live",status:"Ativo"}],missions:[{id:"a",title:"Paused",project_id:"paused",status:"A fazer",priority:"Crítica",rank:"S",duration_minutes:45},{id:"b",title:"Active",project_id:"live",status:"A fazer",priority:"Baixa",rank:"D",duration_minutes:45}],checkin:null};
   assert.equal(nextReadout(w,new Date("2026-10-14T12:00:00Z")).data.records[0].id,"b");
 });
+
+test("Google commands use fixed destinations and reject forged URLs",async()=>{
+ const {parseGoogleIntent,googleLaunchRows,googleFile,googlePeriod,googleCalendarSignals}=await import("../src/lib/nex-google-command.ts");
+ assert.deepEqual(parseGoogleIntent("Agenda Google amanhã"),{kind:"googleRead",request:{service:"calendar",period:"tomorrow"}});
+ assert.deepEqual(parseLocalIntent("Abra Gmail"),{kind:"googleLaunch",target:"gmail"});
+ assert.equal(googleFile("https://docs.google.com.evil.example/document/d/abc/edit"),null);
+ assert.equal(googleFile("https://docs.google.com@evil.example/document/d/abc/edit"),null);
+ assert.deepEqual(googleFile("https://docs.google.com/document/d/abc/edit"),{service:"docs",id:"abc"});
+ assert.ok(googleLaunchRows("gmail","x / y")[0].webViewLink.endsWith("#search/x%20%2F%20y"));
+ assert.equal(parseGoogleIntent("Buscar Drive: "+"x".repeat(101)),null);
+ assert.deepEqual(googlePeriod("tomorrow",new Date("2026-12-13T01:00:00Z")),{timeMin:"2026-12-13T00:00:00-03:00",timeMax:"2026-12-14T00:00:00-03:00"});
+ const now=new Date("2026-12-13T15:00:00Z");
+ const event=(summary,start,end)=>({summary,start:{dateTime:start},end:{dateTime:end}});
+ const r=googleCalendarSignals([event("Agora","2026-12-13T14:00:00Z","2026-12-13T16:00:00Z"),event("Depois","2026-12-13T17:00:00Z","2026-12-13T18:00:00Z"),{summary:"Dia inteiro",start:{date:"2026-12-13"}}],now);
+ assert.equal(r.current[0].title,"Agora");
+ assert.equal(r.next[0].title,"Depois");
+});

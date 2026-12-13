@@ -1,4 +1,5 @@
 import { emitUI, UI_EVENTS } from "../lib/ui-events";
+import { googleLaunchRows, driveSearchLink, googleCalendarSignals } from "../lib/nex-google-command";
 import { parseMacCommand, type MacTool } from "../lib/nex-mac-command";
 import type { NexOperation, NexPanel } from "../lib/nex-tools";
 import {
@@ -331,6 +332,28 @@ function useOwner() {
         return local(
           "Abri os comandos locais. Consultas não usam inferência; escritas continuam exigindo confirmação.",
         );
+      }
+      if (intent.kind === "googleLaunch") {
+        openWindow("google-launch", "Central Google", {kind:"data",data:{service:"launcher",summary:"Acesso pela sessão do navegador. Nenhum dado foi lido ou enviado à IA.",records:googleLaunchRows(intent.target,intent.query)}});
+        return local("Preparei os acessos Google. Abra o serviço na janela usando sua conta já conectada.");
+      }
+      if (intent.kind === "googleRead") {
+        const request = intent.request;
+        if (request.id) {
+          openWindow("file:"+request.service+":"+request.id, "Google · "+request.service, {kind:"google",service:request.service,resource:request.id});
+          return local("Preparei a consulta do arquivo indicado. A janela verificará a autorização existente; não li o arquivo ainda.");
+        }
+        const result = await run(signal => nexRequest<{service:string;data:{items?:unknown[];files?:unknown[]};limited:boolean}>("google/read",request,"POST",signal),"Consultando Google");
+        if (!result) {
+          const rows=request.query?[{title:"Buscar no Google Drive",webViewLink:driveSearchLink(request.query),note:"Pesquisa na conta do navegador; não é leitura pelo N.E.X."}]:googleLaunchRows(request.service==="calendar"?"calendar":"drive");
+          openWindow("google-fallback","Google · acesso direto",{kind:"data",data:{service:"launcher",summary:"Consulta da API não confirmada. Abra o serviço no navegador conectado.",records:rows}});
+          return local("Não consegui confirmar a consulta da API Google. Deixei o acesso direto disponível.");
+        }
+        const rows=result.data.items??result.data.files??[];
+        const signals=request.service==="calendar"?googleCalendarSignals(rows):null;
+        const summary=signals ? rows.length+" eventos retornados · "+signals.current.length+" em andamento · "+(signals.next.length?"Próximo: "+signals.next.map(e=>e.title).join(", "):"Nenhum próximo evento neste recorte") : rows.length+" arquivos retornados dentro das permissões existentes.";
+        openWindow("google-targeted","Google · consulta",{kind:"data",data:{...result,summary,filtered:true}});
+        return local(summary+". Consulta parcial, sem IA.");
       }
       if (intent.kind === "google") {
         openWindow(`panel:${intent.service}`, `Google · ${intent.service}`, {

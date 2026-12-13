@@ -1,3 +1,4 @@
+import { parseGoogleIntent, type GoogleIntent } from "./nex-google-command";
 import { projectSummary, executionCandidates } from "./execution-plan";
 import {
   localNexCommand,
@@ -16,7 +17,7 @@ export type LocalView =
   | "routinesToday"
   | "studiesToday"
   | "focusToday";
-export type LocalIntent =
+export type LocalIntent = GoogleIntent
   | { kind: "navigate"; area: NexArea }
   | { kind: "read"; area: NexArea }
   | { kind: "plan"; minutes: number }
@@ -54,6 +55,15 @@ export const localExamples = [
   "Qual é meu próximo passo?",
   "Mostre projetos",
   "Agenda Google",
+  "Agenda Google hoje",
+  "Agenda Google amanhã",
+  "Agenda Google esta semana",
+  "Central Google",
+  "Abra Gmail",
+  "Abra Google Drive",
+  "Buscar Drive: NexOS",
+  "Buscar Gmail: confirmação",
+  "Ler documento: https://docs.google.com/document/d/ID/edit",
   "Tarefas Google",
   "Arquivos Google",
   "Criar missão: Revisar física",
@@ -81,6 +91,8 @@ export function parseLocalIntent(raw: string): LocalIntent | null {
   const value = norm(raw),
     nav = localNexCommand(raw);
   if (nav) return nav;
+  const external = parseGoogleIntent(raw);
+  if (external) return external;
   if (/^(resumo operacional|briefing|briefing do dia|situacao do dia|painel operacional)$/.test(value))
     return { kind: "briefing" };
   if (/^(plano do dia|planejar execucao|planejar meu dia)$/.test(value))
