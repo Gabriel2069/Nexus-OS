@@ -26,7 +26,7 @@ import { useEffect, useMemo, useState } from "react";
 import { SurfaceCard } from "../components/SurfaceCard";
 import { PageLoading } from "../components/PageLoading";
 import { WorkspaceFeedback } from "../components/WorkspaceFeedback";
-import { OrbitalSignal } from "../components/CosmicEnvironment";
+import { DayCompass } from "../components/DayCompass";
 import { useNexus } from "../context/NexusContext";
 import { dateKey } from "../lib/dates";
 import { navigate } from "../lib/router";
@@ -198,7 +198,7 @@ export function HomePage() {
               </button>
             )}
           </div>
-          <div className="observatory-lens"><OrbitalSignal/><div className="observatory-lens__caption"><span>AGORA</span><strong>{context.current ? "Compromisso" : "Janela de ação"}</strong></div></div>
+          <div className="observatory-lens"><DayCompass now={now} events={timedToday} /><div className="observatory-lens__caption"><span>TRAJETÓRIA / 24H</span><strong>{context.current ? "Compromisso" : "Janela de ação"}</strong></div></div>
         </div>
         <footer className="now-stage__footer">
           <span>

@@ -50,6 +50,8 @@ try {
     await context.addInitScript(({ theme }) => {
       localStorage.setItem("nexus-theme", theme);
       localStorage.setItem("nexos-atmosphere", "paused");
+      localStorage.setItem("nexos-atlas-sidebar", "open");
+      localStorage.setItem("nexos-atlas-mobile-dock", "open");
     }, variant);
     // Demo-only: never contact Supabase, Google, fonts, or external providers.
     await context.route("**/*", (route) => {
@@ -80,6 +82,20 @@ try {
         failures.push({ variant: variant.name, path, error: String(error), pageErrors: errors });
         await page.screenshot({ path: out + "/failure-" + variant.name + "-" + label + ".jpg", type: "jpeg", quality: 80 }).catch(() => {});
       }
+    }
+    if(variant.name === "desktop") {
+      try {
+        await page.goto(origin + "/", { waitUntil:"domcontentloaded" });
+        await page.locator(".atlas-sidebar").waitFor({state:"visible"});
+        await page.getByRole("button",{name:"Estações",exact:true}).click();
+        await page.locator(".atlas-destinations").getByRole("button",{name:/Finanças/}).click();
+        await page.locator(".finance-vault").waitFor({state:"visible"});
+        assert.ok(page.url().endsWith("/financas"));
+        await page.getByRole("button",{name:"N.E.X, central de inteligência"}).click();
+        await page.locator(".nex-stage-assembly").waitFor({state:"visible"});
+        assert.ok(page.url().endsWith("/nex"));
+        results.push({variant:"desktop",path:"navigation",status:"rendered",overflow:0});
+      } catch(error) { failures.push({variant:"desktop",path:"navigation",error:String(error)}); }
     }
     await context.close();
   }

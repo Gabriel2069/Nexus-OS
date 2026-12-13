@@ -77,3 +77,5 @@ A15 continuidade: catálogo de projetos em linhas com lentes de progresso; Miss�
 ## A16 · Atlas orbital
 
 Crivo das 47 capturas A15: navegação pouco expressiva, fundo quase homogêneo e excessiva repetição de material. A16 substitui a navegação lateral por um atlas com cinco famílias, N.E.X destacado e destino identificado; fundo vetorial autoral com horizonte planetário e órbitas diferentes por setor. O fundo é estático, decorativo e não simula dados. As preferências de navegação têm uma nova chave, com menu aberto por padrão, preservando a opção de recolher. O shell mantém ações e rotas e o Foco mantém o relógio. Sem alteração de banco ou cobrança. A aprovação estética exige capturas novas e revisão humana.
+
+A16 complemento: Agora usa panorama e bússola de 24 horas, com hora de São Paulo e intervalos reais da agenda, sem telemetria ornamental. A trajetória e os rituais ficam abaixo do palco, sem coluna vazia. Materiais especializados de Foco, Projetos, Finanças, Hoje e Life RPG permanecem distintos. A verificação de navegador testa também a navegação por estação e o acesso ao N.E.X.

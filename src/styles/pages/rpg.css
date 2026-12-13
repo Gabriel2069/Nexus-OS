@@ -378,3 +378,8 @@
 .evolution-atlas .attribute-card--button.selected{background:linear-gradient(90deg,color-mix(in srgb,var(--violet) 12%,var(--panel)),transparent);box-shadow:inset 2px 0 var(--violet);}
 .evolution-atlas .rpg-week-card{border-radius:10px 24px 24px 10px;min-height:300px;}
 @media(max-width:900px){.evolution-atlas{grid-template-columns:1fr;}.evolution-atlas .rpg-week-card{border-radius:20px;}}
+
+.atlas-shell .rpg-hero{min-height:210px;border-radius:32px;background:radial-gradient(ellipse at 12% 40%,color-mix(in srgb,var(--violet) 32%,var(--bg)),transparent 50%),linear-gradient(115deg,var(--material),color-mix(in srgb,var(--panel) 66%,transparent));border-color:var(--deck-hairline);}
+.atlas-shell .rpg-hero__sigil{width:86px;height:86px;box-shadow:0 0 0 8px color-mix(in srgb,var(--violet) 10%,transparent),0 0 0 9px color-mix(in srgb,var(--violet) 32%,transparent);}
+.atlas-shell .rpg-hero__level strong{font-size:clamp(40px,6vw,72px);}
+@media(max-width:600px){.atlas-shell .rpg-hero__sigil{width:54px;height:54px;}.atlas-shell .rpg-hero{min-height:0;}}

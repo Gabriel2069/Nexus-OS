@@ -8618,7 +8618,7 @@ html[data-atmosphere="paused"] .nex-orbital-sphere__light {
 .atlas-shell .orbital-heading .eyebrow{color:var(--deck-accent);font-size:10px;letter-spacing:.18em;}
 .atlas-shell .orbital-heading p{font-size:13px;max-width:53ch;}
 .atlas-shell .orbital-heading__status{background:var(--material);border-radius:99px;}
-.atlas-shell .surface-card{background:var(--material-strong);box-shadow:none;border-color:var(--hairline);}
+.atlas-shell .surface-card{box-shadow:none;}
 .atlas-shell .surface-card:focus-within{border-color:var(--deck-accent);box-shadow:none;}
 .atlas-shell .surface-card__header h3{font-size:18px;letter-spacing:-.045em;}
 .atlas-shell .nex-core-card{background:radial-gradient(ellipse at 52% 38%,color-mix(in srgb,var(--blue) 20%,var(--bg)),transparent 68%),linear-gradient(150deg,var(--panel2),var(--bg) 70%);border-radius:36px 12px 12px 36px;border-color:var(--deck-hairline);}
