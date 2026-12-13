@@ -1,14 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Monitor, RefreshCw, Lock, ArrowUpRight } from "lucide-react";
+import { useNex } from "../context/NexContext";
+import { macApps, type MacApp, type MacTool } from "../lib/nex-mac-command";
 
 const endpoint = "http://127.0.0.1:41789";
-const apps = [
-  ["calculator", "Calculadora"],
-  ["calendar", "Calendário"],
-  ["notes", "Notas"],
-  ["finder", "Finder"],
-] as const;
-type AppId = (typeof apps)[number][0];
+const apps = Object.entries(macApps) as [MacApp, string][];
+type AppId = MacApp;
 
 type Snapshot = {
   version: number;
@@ -35,6 +32,9 @@ function valid(value: unknown): value is Snapshot {
 }
 
 export function NexMacBridge() {
+  const { registerMacTool } = useNex();
+  const details = useRef<HTMLDetailsElement>(null);
+  const tool = useRef<MacTool>(async () => "Ferramenta Mac indisponível.");
   const [draft, setDraft] = useState("");
   const secret = useRef("");
   const request = useRef<AbortController | null>(null);
@@ -44,11 +44,16 @@ export function NexMacBridge() {
   const [pending, setPending] = useState<AppId | null>(null);
   useEffect(() => () => {
     request.current?.abort();
+    request.current = null;
     secret.current = "";
   }, []);
+  useEffect(() => registerMacTool((intent, signal) => tool.current(intent, signal)), [registerMacTool]);
 
-  async function call(path: string, method: "GET" | "POST", key: string) {
+  async function call(path: string, method: "GET" | "POST", key: string, signal?: AbortSignal) {
+    if (signal?.aborted) return null;
     const controller = new AbortController();
+    const abort = () => controller.abort();
+    signal?.addEventListener("abort", abort, { once: true });
     request.current?.abort();
     request.current = controller;
     const timer = window.setTimeout(() => controller.abort(), 6000);
@@ -65,9 +70,10 @@ export function NexMacBridge() {
         referrerPolicy: "no-referrer",
       });
       if (!response.ok) throw Error("Ponte recusou a operação (" + response.status + ").");
-      return await response.json() as unknown;
+      const data: unknown = await response.json();
+      return request.current === controller && !controller.signal.aborted ? data : null;
     } catch (error) {
-      if (request.current === controller) {
+      if (request.current === controller && !signal?.aborted) {
         setMessage(error instanceof Error && error.message.startsWith("Ponte recusou")
           ? error.message
           : "Ponte indisponível. Confira o Terminal, a origem e a permissão de rede local do navegador.");
@@ -79,6 +85,7 @@ export function NexMacBridge() {
       return null;
     } finally {
       clearTimeout(timer);
+      signal?.removeEventListener("abort", abort);
       if (request.current === controller) {
         request.current = null;
         setBusy(false);
@@ -86,17 +93,19 @@ export function NexMacBridge() {
     }
   }
 
-  async function connect(key: string) {
+  async function connect(key: string, signal?: AbortSignal) {
     if (!/^[a-f0-9]{64}$/.test(key)) {
       setMessage("Cole a chave temporária de 64 caracteres exibida no Terminal.");
       return;
     }
-    const data = await call("/v1/status", "GET", key);
+    const data = await call("/v1/status", "GET", key, signal);
+    if (signal?.aborted) return;
     if (valid(data)) {
       secret.current = key;
       setSnapshot(data);
       setDraft("");
       setMessage("Leitura local recebida.");
+      return data;
     } else if (data !== null) {
       secret.current = "";
       setSnapshot(null);
@@ -123,15 +132,32 @@ export function NexMacBridge() {
     }
   }
 
+  tool.current = async (intent, signal) => {
+    if (details.current) {
+      details.current.open = true;
+      details.current.scrollIntoView({ block: "nearest" });
+    }
+    if (!secret.current) return "Pareie o Mac no instrumento local. Não consultei o computador.";
+    if (busy) return "A ponte já está realizando uma consulta. Tente novamente ao terminar.";
+    if (intent.kind === "open") {
+      if (!snapshot?.allowOpen) return "A abertura de apps está desativada na ponte. A conexão continua somente leitura.";
+      setPending(intent.app);
+      return "Preparei a abertura de " + macApps[intent.app] + ". Confirme no instrumento Mac; ainda não executei a ação.";
+    }
+    const data = await connect(secret.current, signal);
+    if (!data) return "Não consegui atualizar o Mac. Confira a ponte local.";
+    return "Mac conectado. " + data.logicalCores + " núcleos lógicos disponíveis, " + gb(data.totalMemory) + " GiB de memória total e " + gb(data.freeMemory) + " GiB livres conforme o sistema. Os detalhes estão no instrumento Mac.";
+  };
+
   return (
-    <details className="nex-mac-bridge">
+    <details ref={details} className="nex-mac-bridge">
       <summary>
         <Monitor size={19} aria-hidden="true" />
         <span>Mac · Ponte local</span>
         <small>{snapshot ? "Pareado" : "Desconectado"}</small>
       </summary>
       <div className="nex-mac-bridge__content">
-        <p className="muted">Pareamento desta sessão. A chave não é armazenada nem enviada à IA ou ao servidor NexOS. Somente o computador que executa a ponte pode ser consultado.</p>
+        <p className="muted">Pareamento desta sessão. A chave não é armazenada nem enviada à IA ou ao servidor NexOS. Somente o computador que executa a ponte pode ser consultado. Diga ou escreva “estado do Mac”, “abra a Calculadora” ou “abra o Finder”. Aberturas precisam de confirmação.</p>
         {snapshot ? (
           <>
             <div className="nex-mac-bridge__metrics">
