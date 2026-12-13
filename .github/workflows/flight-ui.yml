@@ -1,0 +1,47 @@
+name: Flight Deck visual evidence
+
+on:
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'scripts/verify-flight-ui.mjs'
+      - '.github/workflows/flight-ui.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  demo-browser:
+    # Standard hosted runner, public repository. No external service or production deployment.
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Install temporary browser tooling
+        run: |
+          npm install --prefix "$RUNNER_TEMP/nexos-visual" --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1
+          node "$RUNNER_TEMP/nexos-visual/node_modules/playwright/cli.js" install chromium --with-deps
+      - name: Render local demonstration
+        run: |
+          VITE_NEXOS_DEMO=true npm run dev -- --host 127.0.0.1 > "$RUNNER_TEMP/nexos-dev.log" 2>&1 &
+          for i in $(seq 1 30); do
+            if curl --silent --fail http://127.0.0.1:5173/ > /dev/null; then break; fi
+            sleep 1
+          done
+          curl --silent --fail http://127.0.0.1:5173/ > /dev/null
+          FLIGHT_PLAYWRIGHT_ENTRY="$RUNNER_TEMP/nexos-visual/node_modules/playwright/index.mjs" node scripts/verify-flight-ui.mjs
+      - name: Evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: flight-ui-evidence
+          path: flight-ui-evidence/
+          retention-days: 1
+          if-no-files-found: warn

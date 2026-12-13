@@ -48,7 +48,7 @@ export function AppearanceProvider({ children }: PropsWithChildren) {
     document.documentElement.dataset.theme = dark ? "dark" : "light";
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", dark ? "#050816" : "#eef3fb");
+      ?.setAttribute("content", dark ? "#080c14" : "#eef3fb");
     save("nexus-theme", dark ? "dark" : "light");
   }, [dark]);
   useEffect(() => {

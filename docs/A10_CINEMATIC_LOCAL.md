@@ -58,3 +58,5 @@ Observatório com cinturão de nove comandos, palco e transmissão, controles de
 ## A15 · Reconstrução compositiva
 
 Modificações de estrutura React nas páginas de Agora, Hoje, Projetos, Missões, Calendário, Inbox, Foco, Finanças, Life RPG, Rotinas, Estudos, Insights, Revisão, Section e Tutorial e no ExecutionWorkbench compartilhado. N.E.X mantém palco A14. Sem mudança de esquema ou integração. Filtros das áreas contextuais operam só sobre os registros carregados; os módulos auxiliares não ganham falsa persistência. A inspeção de navegador continua requisito antes de produção.
+
+A15 prova em navegador: workflow Flight Deck visual evidence em runner padrão público, ferramenta temporária fora do lockfile, modo demo isolado de rede externa, 21 destinos em desktop/mobile e cinco telas em tema claro. Artefato de capturas e relatório de geometria/erros com retenção de um dia. Não usa dados reais nem valida integrações. Capturas não substituem crivo humano.
