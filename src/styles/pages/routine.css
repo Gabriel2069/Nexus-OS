@@ -262,3 +262,17 @@
   font-size: 12px;
   line-height: 1.6;
 }
+
+.rhythm-station{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(230px,1fr);gap:14px;align-items:stretch;}
+.rhythm-station .routine-now-signal{border-radius:26px 8px 8px 26px;background:radial-gradient(ellipse at 0% 0%,color-mix(in srgb,var(--green) 13%,transparent),transparent 65%),var(--material);}
+.rhythm-station .routine-summary>.surface-card{height:100%;display:grid;grid-template-columns:100px minmax(0,1fr);gap:12px;align-items:center;border-radius:8px 26px 26px 8px;}
+.rhythm-dial{position:relative;width:100%;aspect-ratio:1;display:grid;place-items:center;}
+.rhythm-dial svg{position:absolute;inset:0;width:100%;height:100%;}
+.rhythm-dial strong{font:500 22px var(--nx-heading);}
+.rhythm-station .routine-progress{grid-template-columns:1fr;gap:10px;}
+.rhythm-register-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:1px solid var(--deck-hairline);padding-bottom:12px;}
+.rhythm-register-heading h2{font:500 23px var(--nx-heading);margin:0;}
+.routines-page .routine-grid--interactive,.routines-page .routine-workspace.has-inspector .routine-grid--interactive{grid-template-columns:1fr;gap:0;border-top:1px solid var(--hairline);}
+.routines-page .routine-select-card{border:0;border-bottom:1px solid var(--hairline);border-radius:0;background:transparent;box-shadow:none;}
+.routines-page .routine-select-card.selected{background:color-mix(in srgb,var(--green) 7%,var(--panel));box-shadow:inset 2px 0 var(--green);}
+@media(max-width:900px){.rhythm-station{grid-template-columns:1fr;}.rhythm-station .routine-now-signal,.rhythm-station .routine-summary>.surface-card{border-radius:18px;}}

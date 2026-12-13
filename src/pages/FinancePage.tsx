@@ -301,93 +301,77 @@ export function FinancePage() {
             : "Seu perfil precisa estar disponível para registrar movimentações."}
         </p>
       )}
-      <section className="finance-metrics">
-        <SurfaceCard tone="blue" className="finance-metric">
-          <span className="finance-metric__icon">
-            <WalletCards size={18} />
-          </span>
-          <div>
-            <span>Mesada</span>
-            <strong>{snapshot ? brl.format(allowance) : "—"}</strong>
-            <small>valor mensal cadastrado</small>
-          </div>
-        </SurfaceCard>
-        <SurfaceCard
-          tone="green"
-          className="finance-metric finance-metric--primary"
-        >
-          <span className="finance-metric__icon">
-            <PiggyBank size={18} />
-          </span>
-          <div>
-            <span>Dinheiro guardado</span>
-            <strong>{snapshot ? brl.format(saved) : "—"}</strong>
-            <small>reserva registrada</small>
-          </div>
-        </SurfaceCard>
-        <SurfaceCard tone="amber" className="finance-metric">
-          <span className="finance-metric__icon">
-            <CircleDollarSign size={18} />
-          </span>
-          <div>
-            <span>Plano de gastos</span>
-            <strong>{snapshot ? brl.format(spending) : "—"}</strong>
-            <small>{planPct}% da mesada</small>
-          </div>
-        </SurfaceCard>
-      </section>
-
-      <section className="finance-layout">
-        <SurfaceCard tone="amber" eyebrow="Mesada" title="Plano mensal">
-          <div className="finance-plan">
-            <div className="finance-plan__header">
+      <div className="finance-vault">
+      <div className="finance-vault__main">
+      <SurfaceCard tone="slate" eyebrow="Análise de movimentações" title="Fluxo por categoria" className="finance-report">
+        <div className="finance-report__period"><button className="icon-button" aria-label="Mês anterior" onClick={() => shiftReportMonth(-1)}><ChevronLeft size={18}/></button><strong>{reportLabel}</strong><button className="icon-button" aria-label="Próximo mês" onClick={() => shiftReportMonth(1)}><ChevronRight size={18}/></button><button className="secondary-button" onClick={() => {setReportMonth(monthKey);setVisibleLimit(15);setConfirmRemove(null);}}>Mês atual</button></div>
+        <div className="finance-cashflow-visual"><div className="finance-cashflow-net"><span>Saldo do mês selecionado</span><strong>{brl.format(selectedReport.net/100)}</strong><small>Somente lançamentos realizados</small></div><div className="finance-cashflow-bars" role="img" aria-label={`Entradas ${brl.format(selectedReport.totals.income/100)}; saídas ${brl.format(selectedReport.totals.expense/100)}`}>
+          {([{label:"Entradas",value:selectedReport.totals.income,kind:"income"},{label:"Saídas",value:selectedReport.totals.expense,kind:"expense"}] as const).map(b=><div key={b.kind}><span>{b.label}</span><div><i data-kind={b.kind} style={{width:(Math.max(selectedReport.totals.income,selectedReport.totals.expense)>0?100*b.value/Math.max(selectedReport.totals.income,selectedReport.totals.expense):0)+"%"}}/></div><strong>{brl.format(b.value/100)}</strong></div>)}
+        </div></div>
+        <div className="finance-report__totals">
+          <div><span>Entradas realizadas</span><strong className="income">{brl.format(selectedReport.totals.income / 100)}</strong></div>
+          <div><span>Saídas realizadas</span><strong className="expense">{brl.format(selectedReport.totals.expense / 100)}</strong></div>
+          <div><span>Saldo dos registros</span><strong>{brl.format(selectedReport.net / 100)}</strong></div>
+        </div>
+        <div className="finance-report__categories">
+          {selectedReport.categories.filter(c => c.expense > 0 || c.plannedExpense > 0).map(c => <div key={c.name}><header><strong>{c.name}</strong><span>{brl.format(c.expense / 100)}</span></header><div className="finance-report__bar"><span style={{ width: (selectedReport.totals.expense ? c.expense / selectedReport.totals.expense * 100 : 0) + "%" }}/></div><small>{c.plannedExpense ? brl.format(c.plannedExpense / 100) + " em saídas planejadas" : "Sem saída planejada"}</small></div>)}
+          {!selectedReport.categories.some(c => c.expense > 0 || c.plannedExpense > 0) && <p className="muted">Nenhuma saída deste mês nos registros carregados.</p>}
+        </div>
+        <p className="muted">Saídas planejadas não são despesas realizadas. Saldo dos registros não é saldo bancário. Consulta parcial de até 120 lançamentos; {selectedReport.count} registros válidos no mês selecionado.{selectedReport.invalid ? " " + selectedReport.invalid + " registros inválidos não somados." : ""}</p>
+      </SurfaceCard>
+      <SurfaceCard
+        tone="slate"
+        eyebrow="Movimentações"
+        title={"Registros · " + reportLabel}
+      >
+        <p className="panel-copy">
+          Consulta limitada aos 120 últimos lançamentos. Use os filtros para consultar o mês selecionado. Totais e projeções consideram apenas dados carregados.
+        </p>
+        <div className="finance-ledger-filters"><label><Search size={16}/><input aria-label="Buscar movimentações" placeholder="Descrição ou categoria" value={query} onChange={e => {setQuery(e.target.value);setVisibleLimit(15);setConfirmRemove(null);}} /></label><select aria-label="Tipo de movimentação" value={ledgerKind} onChange={e=>{setLedgerKind(e.target.value as typeof ledgerKind);setVisibleLimit(15);setConfirmRemove(null);}}><option value="all">Todos os tipos</option><option value="income">Entradas</option><option value="expense">Saídas</option></select><select aria-label="Estado da movimentação" value={ledgerStatus} onChange={e=>{setLedgerStatus(e.target.value as typeof ledgerStatus);setVisibleLimit(15);setConfirmRemove(null);}}><option value="all">Todos os estados</option><option value="realized">Realizado</option><option value="planned">Planejado</option></select><small role="status">{Math.min(visibleLimit, visibleEntries.length)} de {visibleEntries.length}</small></div>
+        <div className="finance-entry-list">
+          {visibleEntries.slice(0, visibleLimit).map((item) => (
+            <article key={item.id}>
+              <span className={`finance-entry-kind ${item.kind}`}>
+                {item.kind === "expense" ? "−" : "+"}
+              </span>
               <div>
-                <span>Planejado para gastos</span>
-                <strong>{snapshot ? brl.format(spending) : "—"}</strong>
+                <strong>{item.title}</strong>
+                <small>
+                  {item.category} ·{" "}
+                  {civilDate(item.entry_date).toLocaleDateString("pt-BR", {
+                    day: "2-digit",
+                    month: "short",
+                    timeZone: APP_TIMEZONE,
+                  })}{" "}
+                  · {item.status === "planned" ? "planejado" : "realizado"}
+                </small>
               </div>
-              <div>
-                <span>Não destinado ao plano</span>
-                <strong>{snapshot ? brl.format(protectedAmount) : "—"}</strong>
-              </div>
+              <strong className={item.kind}>
+                {item.kind === "expense" ? "-" : "+"}
+                {brl.format(number(item.amount))}
+              </strong>
+              <button
+                className="icon-button"
+                disabled={adding || removing !== null}
+                onClick={() => setConfirmRemove(item.id)}
+                aria-label={`Excluir ${item.title}`}
+              >
+                <Trash2 size={14} />
+              </button>
+              {confirmRemove === item.id && <div className="finance-remove-confirm"><span>Excluir este lançamento permanentemente?</span><button className="secondary-button" disabled={!!removing} onClick={() => void removeEntry(item.id)}>Confirmar exclusão</button><button className="secondary-button" onClick={() => setConfirmRemove(null)}>Cancelar</button></div>}
+            </article>
+          ))}
+          {!visibleEntries.length && (
+            <div className="empty-compact">
+              <ReceiptText size={17} />
+              Nenhuma movimentação corresponde ao mês e aos filtros selecionados.
             </div>
-            <div className="finance-plan__bar">
-              <span style={{ width: `${Math.min(100, planPct)}%` }} />
-            </div>
-            <p>
-              Esse restante não é tratado automaticamente como dinheiro livre
-              para gastar.
-            </p>
-          </div>
-        </SurfaceCard>
-        <SurfaceCard tone="green" eyebrow="Reserva" title="Dinheiro guardado">
-          <div className="finance-reserve">
-            <Landmark size={25} />
-            <strong>{snapshot ? brl.format(saved) : "—"}</strong>
-            <span>registrados como reserva</span>
-          </div>
-        </SurfaceCard>
-      </section>
-
-      <section className="finance-ledger-summary">
-        <SurfaceCard tone="rose">
-          <span>Saídas realizadas</span>
-          <strong>{brl.format(realizedExpense)}</strong>
-          <small>neste mês</small>
-        </SurfaceCard>
-        <SurfaceCard tone="green">
-          <span>Entradas registradas</span>
-          <strong>{brl.format(realizedIncome)}</strong>
-          <small>além do resumo fixo</small>
-        </SurfaceCard>
-        <SurfaceCard tone={remainingPlan < 0 ? "rose" : "blue"}>
-          <span>Plano ainda disponível</span>
-          <strong>{snapshot ? brl.format(remainingPlan) : "—"}</strong>
-          <small>
-            {remainingPlan < 0 ? "acima do planejado" : "do plano de gastos"}
-          </small>
-        </SurfaceCard>
-      </section>
-
+          )}
+          {visibleEntries.length > visibleLimit && <button className="secondary-button" onClick={() => setVisibleLimit(n => n + 15)}>Mostrar mais registros</button>}
+        </div>
+      </SurfaceCard>
+      </div>
+      <aside className="finance-vault__side" aria-label="Registrar e planejar recursos">
       <SurfaceCard
         tone="blue"
         eyebrow="Registro rápido"
@@ -490,6 +474,93 @@ export function FinancePage() {
         </fieldset>
       </SurfaceCard>
 
+      <section className="finance-metrics">
+        <SurfaceCard tone="blue" className="finance-metric">
+          <span className="finance-metric__icon">
+            <WalletCards size={18} />
+          </span>
+          <div>
+            <span>Mesada</span>
+            <strong>{snapshot ? brl.format(allowance) : "—"}</strong>
+            <small>valor mensal cadastrado</small>
+          </div>
+        </SurfaceCard>
+        <SurfaceCard
+          tone="green"
+          className="finance-metric finance-metric--primary"
+        >
+          <span className="finance-metric__icon">
+            <PiggyBank size={18} />
+          </span>
+          <div>
+            <span>Dinheiro guardado</span>
+            <strong>{snapshot ? brl.format(saved) : "—"}</strong>
+            <small>reserva registrada</small>
+          </div>
+        </SurfaceCard>
+        <SurfaceCard tone="amber" className="finance-metric">
+          <span className="finance-metric__icon">
+            <CircleDollarSign size={18} />
+          </span>
+          <div>
+            <span>Plano de gastos</span>
+            <strong>{snapshot ? brl.format(spending) : "—"}</strong>
+            <small>{planPct}% da mesada</small>
+          </div>
+        </SurfaceCard>
+      </section>
+
+      <section className="finance-layout">
+        <SurfaceCard tone="amber" eyebrow="Mesada" title="Plano mensal">
+          <div className="finance-plan">
+            <div className="finance-plan__header">
+              <div>
+                <span>Planejado para gastos</span>
+                <strong>{snapshot ? brl.format(spending) : "—"}</strong>
+              </div>
+              <div>
+                <span>Não destinado ao plano</span>
+                <strong>{snapshot ? brl.format(protectedAmount) : "—"}</strong>
+              </div>
+            </div>
+            <div className="finance-plan__bar">
+              <span style={{ width: `${Math.min(100, planPct)}%` }} />
+            </div>
+            <p>
+              Esse restante não é tratado automaticamente como dinheiro livre
+              para gastar.
+            </p>
+          </div>
+        </SurfaceCard>
+        <SurfaceCard tone="green" eyebrow="Reserva" title="Dinheiro guardado">
+          <div className="finance-reserve">
+            <Landmark size={25} />
+            <strong>{snapshot ? brl.format(saved) : "—"}</strong>
+            <span>registrados como reserva</span>
+          </div>
+        </SurfaceCard>
+      </section>
+
+      <section className="finance-ledger-summary">
+        <SurfaceCard tone="rose">
+          <span>Saídas realizadas</span>
+          <strong>{brl.format(realizedExpense)}</strong>
+          <small>neste mês</small>
+        </SurfaceCard>
+        <SurfaceCard tone="green">
+          <span>Entradas registradas</span>
+          <strong>{brl.format(realizedIncome)}</strong>
+          <small>além do resumo fixo</small>
+        </SurfaceCard>
+        <SurfaceCard tone={remainingPlan < 0 ? "rose" : "blue"}>
+          <span>Plano ainda disponível</span>
+          <strong>{snapshot ? brl.format(remainingPlan) : "—"}</strong>
+          <small>
+            {remainingPlan < 0 ? "acima do planejado" : "do plano de gastos"}
+          </small>
+        </SurfaceCard>
+      </section>
+
       <section className="finance-horizon-grid">
         {[30, 60, 90].map((days) => (
           <SurfaceCard key={days} eyebrow={`${days} dias`} title="Horizonte">
@@ -514,70 +585,8 @@ export function FinancePage() {
         ))}
       </section>
 
-      <SurfaceCard tone="slate" eyebrow="Análise de movimentações" title="Fluxo por categoria" className="finance-report">
-        <div className="finance-report__period"><button className="icon-button" aria-label="Mês anterior" onClick={() => shiftReportMonth(-1)}><ChevronLeft size={18}/></button><strong>{reportLabel}</strong><button className="icon-button" aria-label="Próximo mês" onClick={() => shiftReportMonth(1)}><ChevronRight size={18}/></button><button className="secondary-button" onClick={() => {setReportMonth(monthKey);setVisibleLimit(15);setConfirmRemove(null);}}>Mês atual</button></div>
-        <div className="finance-report__totals">
-          <div><span>Entradas realizadas</span><strong className="income">{brl.format(selectedReport.totals.income / 100)}</strong></div>
-          <div><span>Saídas realizadas</span><strong className="expense">{brl.format(selectedReport.totals.expense / 100)}</strong></div>
-          <div><span>Saldo dos registros</span><strong>{brl.format(selectedReport.net / 100)}</strong></div>
-        </div>
-        <div className="finance-report__categories">
-          {selectedReport.categories.filter(c => c.expense > 0 || c.plannedExpense > 0).map(c => <div key={c.name}><header><strong>{c.name}</strong><span>{brl.format(c.expense / 100)}</span></header><div className="finance-report__bar"><span style={{ width: (selectedReport.totals.expense ? c.expense / selectedReport.totals.expense * 100 : 0) + "%" }}/></div><small>{c.plannedExpense ? brl.format(c.plannedExpense / 100) + " em saídas planejadas" : "Sem saída planejada"}</small></div>)}
-          {!selectedReport.categories.some(c => c.expense > 0 || c.plannedExpense > 0) && <p className="muted">Nenhuma saída deste mês nos registros carregados.</p>}
-        </div>
-        <p className="muted">Saídas planejadas não são despesas realizadas. Saldo dos registros não é saldo bancário. Consulta parcial de até 120 lançamentos; {selectedReport.count} registros válidos no mês selecionado.{selectedReport.invalid ? " " + selectedReport.invalid + " registros inválidos não somados." : ""}</p>
-      </SurfaceCard>
-      <SurfaceCard
-        tone="slate"
-        eyebrow="Movimentações"
-        title={"Registros · " + reportLabel}
-      >
-        <p className="panel-copy">
-          Consulta limitada aos 120 últimos lançamentos. Use os filtros para consultar o mês selecionado. Totais e projeções consideram apenas dados carregados.
-        </p>
-        <div className="finance-ledger-filters"><label><Search size={16}/><input aria-label="Buscar movimentações" placeholder="Descrição ou categoria" value={query} onChange={e => {setQuery(e.target.value);setVisibleLimit(15);setConfirmRemove(null);}} /></label><select aria-label="Tipo de movimentação" value={ledgerKind} onChange={e=>{setLedgerKind(e.target.value as typeof ledgerKind);setVisibleLimit(15);setConfirmRemove(null);}}><option value="all">Todos os tipos</option><option value="income">Entradas</option><option value="expense">Saídas</option></select><select aria-label="Estado da movimentação" value={ledgerStatus} onChange={e=>{setLedgerStatus(e.target.value as typeof ledgerStatus);setVisibleLimit(15);setConfirmRemove(null);}}><option value="all">Todos os estados</option><option value="realized">Realizado</option><option value="planned">Planejado</option></select><small role="status">{Math.min(visibleLimit, visibleEntries.length)} de {visibleEntries.length}</small></div>
-        <div className="finance-entry-list">
-          {visibleEntries.slice(0, visibleLimit).map((item) => (
-            <article key={item.id}>
-              <span className={`finance-entry-kind ${item.kind}`}>
-                {item.kind === "expense" ? "−" : "+"}
-              </span>
-              <div>
-                <strong>{item.title}</strong>
-                <small>
-                  {item.category} ·{" "}
-                  {civilDate(item.entry_date).toLocaleDateString("pt-BR", {
-                    day: "2-digit",
-                    month: "short",
-                    timeZone: APP_TIMEZONE,
-                  })}{" "}
-                  · {item.status === "planned" ? "planejado" : "realizado"}
-                </small>
-              </div>
-              <strong className={item.kind}>
-                {item.kind === "expense" ? "-" : "+"}
-                {brl.format(number(item.amount))}
-              </strong>
-              <button
-                className="icon-button"
-                disabled={adding || removing !== null}
-                onClick={() => setConfirmRemove(item.id)}
-                aria-label={`Excluir ${item.title}`}
-              >
-                <Trash2 size={14} />
-              </button>
-              {confirmRemove === item.id && <div className="finance-remove-confirm"><span>Excluir este lançamento permanentemente?</span><button className="secondary-button" disabled={!!removing} onClick={() => void removeEntry(item.id)}>Confirmar exclusão</button><button className="secondary-button" onClick={() => setConfirmRemove(null)}>Cancelar</button></div>}
-            </article>
-          ))}
-          {!visibleEntries.length && (
-            <div className="empty-compact">
-              <ReceiptText size={17} />
-              Nenhuma movimentação corresponde ao mês e aos filtros selecionados.
-            </div>
-          )}
-          {visibleEntries.length > visibleLimit && <button className="secondary-button" onClick={() => setVisibleLimit(n => n + 15)}>Mostrar mais registros</button>}
-        </div>
-      </SurfaceCard>
+      </aside>
+      </div>
     </div>
   );
 }

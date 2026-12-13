@@ -203,33 +203,9 @@ export function StudiesPage() {
         </SurfaceCard>
       )}
 
-      <section className="academic-metrics">
-        <SurfaceCard tone="blue">
-          <span>Aulas na semana</span>
-          <strong>
-            {schedule.filter((item) => item.schedule_type === "class").length}
-          </strong>
-          <small>horários cadastrados</small>
-        </SurfaceCard>
-        <SurfaceCard tone="violet">
-          <span>Plantões e blocos</span>
-          <strong>
-            {schedule.filter((item) => item.schedule_type !== "class").length}
-          </strong>
-          <small>fora da grade regular</small>
-        </SurfaceCard>
-        <SurfaceCard tone="green">
-          <span>Eventos concluídos</span>
-          <strong>{completedEvents}</strong>
-          <small>no histórico cadastrado</small>
-        </SurfaceCard>
-        <SurfaceCard tone="amber">
-          <span>Próximo evento</span>
-          <strong>{nextEvent ? daysUntil(nextEvent) : "—"}</strong>
-          <small>{nextEvent ? "dias restantes" : "sem evento próximo"}</small>
-        </SurfaceCard>
-      </section>
-
+      <div className="academic-observatory">
+      <div className="academic-observatory__main">
+      <div className="academic-register-heading"><span className="eyebrow">Observatório / horários</span><h2>Trajetória acadêmica</h2></div>
       <section className="academic-layout">
         <SurfaceCard
           className="academic-timetable"
@@ -561,6 +537,38 @@ export function StudiesPage() {
           </aside>
         )}
       </section>
+      </div>
+      <aside className="academic-observatory__readout" aria-label="Indicadores acadêmicos">
+        <div className="academic-register-heading"><span className="eyebrow">Leitura / registros</span><h2>Horizonte</h2></div>
+      <section className="academic-metrics">
+        <SurfaceCard tone="blue">
+          <span>Aulas na semana</span>
+          <strong>
+            {schedule.filter((item) => item.schedule_type === "class").length}
+          </strong>
+          <small>horários cadastrados</small>
+        </SurfaceCard>
+        <SurfaceCard tone="violet">
+          <span>Plantões e blocos</span>
+          <strong>
+            {schedule.filter((item) => item.schedule_type !== "class").length}
+          </strong>
+          <small>fora da grade regular</small>
+        </SurfaceCard>
+        <SurfaceCard tone="green">
+          <span>Eventos concluídos</span>
+          <strong>{completedEvents}</strong>
+          <small>no histórico cadastrado</small>
+        </SurfaceCard>
+        <SurfaceCard tone="amber">
+          <span>Próximo evento</span>
+          <strong>{nextEvent ? daysUntil(nextEvent) : "—"}</strong>
+          <small>{nextEvent ? "dias restantes" : "sem evento próximo"}</small>
+        </SurfaceCard>
+      </section>
+
+      </aside>
+      </div>
     </div>
   );
 }

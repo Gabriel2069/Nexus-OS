@@ -161,6 +161,7 @@ export function RoutinesPage() {
           {actionError}
         </p>
       )}
+      <section className="rhythm-station" aria-label="Ritmo do dia">
       <SurfaceCard
         tone={relevant ? "green" : "slate"}
         className="routine-now-signal"
@@ -189,6 +190,7 @@ export function RoutinesPage() {
 
       <section className="routine-summary">
         <SurfaceCard tone="green">
+          <div className="rhythm-dial" aria-label={`${pct}% das etapas concluídas`}><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="var(--hairline)" strokeWidth="2" strokeDasharray="2 4"/><circle cx="50" cy="50" r="36" fill="none" stroke="var(--hairline)" strokeWidth="5"/><circle cx="50" cy="50" r="36" fill="none" stroke="var(--green)" strokeWidth="5" pathLength="100" strokeDasharray={`${Math.max(0,Math.min(100,pct))} 100`} transform="rotate(-90 50 50)"/></svg><strong>{pct}%</strong></div>
           <div className="routine-progress">
             <div>
               <span className="eyebrow">Hoje</span>
@@ -205,6 +207,8 @@ export function RoutinesPage() {
         </SurfaceCard>
       </section>
 
+      </section>
+      <div className="rhythm-register-heading"><span className="eyebrow">Sequências registradas</span><h2>Rituais do cotidiano</h2></div>
       <section
         className={`routine-workspace ${selected ? "has-inspector" : ""}`}
       >

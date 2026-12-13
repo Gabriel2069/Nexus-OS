@@ -364,3 +364,17 @@
   background: var(--material);
   font: inherit;
 }
+
+.evolution-atlas{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(290px,1fr);gap:18px;align-items:start;}
+.evolution-atlas__attributes,.evolution-atlas__history{min-width:0;}
+.evolution-atlas__heading{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--deck-hairline);padding-bottom:12px;margin-bottom:12px;}
+.evolution-atlas__heading h2{font:500 24px var(--nx-heading);margin:0;}
+.evolution-atlas .attribute-grid--rpg{grid-template-columns:1fr;gap:0;border-top:1px solid var(--hairline);}
+.evolution-atlas .attribute-card--button{display:grid;grid-template-columns:54px minmax(0,1fr);gap:7px 14px;align-items:center;background:transparent;border:0;border-bottom:1px solid var(--hairline);border-radius:0;box-shadow:none;padding:14px 4px;text-align:left;}
+.evolution-node{grid-column:1;grid-row:1/5;width:54px;height:54px;position:relative;display:grid;place-items:center;}
+.evolution-node svg{position:absolute;inset:0;width:100%;height:100%;}
+.evolution-node strong{font:500 10px var(--nx-display);color:var(--muted);}
+.evolution-atlas .attribute-card--button > :not(.evolution-node){grid-column:2;min-width:0;}
+.evolution-atlas .attribute-card--button.selected{background:linear-gradient(90deg,color-mix(in srgb,var(--violet) 12%,var(--panel)),transparent);box-shadow:inset 2px 0 var(--violet);}
+.evolution-atlas .rpg-week-card{border-radius:10px 24px 24px 10px;min-height:300px;}
+@media(max-width:900px){.evolution-atlas{grid-template-columns:1fr;}.evolution-atlas .rpg-week-card{border-radius:20px;}}

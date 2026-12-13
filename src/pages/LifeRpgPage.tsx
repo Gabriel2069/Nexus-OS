@@ -171,15 +171,11 @@ export function LifeRpgPage() {
         </div>
       )}
 
-      <SurfaceCard eyebrow="Atividade registrada" title="Constelação de progresso" className="rpg-week-card">
-        <div className="rpg-week-summary"><strong>{week.reduce((sum, d) => sum + d.xp, 0).toLocaleString("pt-BR")} XP</strong><span>Ganhos nos últimos 7 dias</span></div>
-        <div className="rpg-week-chart" aria-label="XP ganho por dia">
-          {week.map((d) => <div key={d.key}><strong>{d.xp}</strong><span className="rpg-week-track"><span style={{ height: Math.max(0, d.xp / weekMax * 100) + "%" }} /></span><small>{d.label}</small></div>)}
-        </div>
-        <p className="muted">Histórico carregado, ganhos positivos. Um dia sem XP não representa fracasso nem implica perda de nível.</p>
-      </SurfaceCard>
+      <section className="evolution-atlas" aria-label="Mapa de evolução">
+      <div className="evolution-atlas__attributes">
+      <div className="evolution-atlas__heading"><span className="eyebrow">Constelação pessoal</span><h2>Atributos</h2></div>
       <section className="attribute-grid attribute-grid--rpg">
-        {workspace.attributes.map((attr) => (
+        {workspace.attributes.map((attr, index) => (
           <button
             className={`attribute-card attribute-card--button tone-${attr.color ?? "slate"} ${selection?.kind === "attribute" && selection.id === attr.id ? "selected" : ""}`}
             key={attr.id}
@@ -188,7 +184,7 @@ export function LifeRpgPage() {
             }
             onClick={() => inspect({ kind: "attribute", id: attr.id })}
           >
-            <CosmicTexture />
+            <div className="evolution-node" aria-hidden="true"><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="23" fill="none" stroke="var(--hairline)" strokeWidth="2" strokeDasharray="2 3"/><circle cx="27" cy="27" r="18" fill="none" stroke="var(--deck-accent)" strokeWidth="3" pathLength="100" strokeDasharray={`${Math.max(0,Math.min(100,(attr.xp%400)/4))} 100`} transform="rotate(-90 27 27)"/></svg><strong>{String(index+1).padStart(2,"0")}</strong></div>
             <div>
               <span>
                 {attr.icon && <b className="attribute-symbol">{attr.icon}</b>}
@@ -205,6 +201,18 @@ export function LifeRpgPage() {
         ))}
       </section>
 
+      </div>
+      <aside className="evolution-atlas__history">
+      <SurfaceCard eyebrow="Atividade registrada" title="Constelação de progresso" className="rpg-week-card">
+        <div className="rpg-week-summary"><strong>{week.reduce((sum, d) => sum + d.xp, 0).toLocaleString("pt-BR")} XP</strong><span>Ganhos nos últimos 7 dias</span></div>
+        <div className="rpg-week-chart" aria-label="XP ganho por dia">
+          {week.map((d) => <div key={d.key}><strong>{d.xp}</strong><span className="rpg-week-track"><span style={{ height: Math.max(0, d.xp / weekMax * 100) + "%" }} /></span><small>{d.label}</small></div>)}
+        </div>
+        <p className="muted">Histórico carregado, ganhos positivos. Um dia sem XP não representa fracasso nem implica perda de nível.</p>
+      </SurfaceCard>
+      </aside>
+      </section>
+      <div className="evolution-atlas__heading"><span className="eyebrow">Jornada / continuidade</span><h2>Temporada e recompensas</h2></div>
       <section className="split-grid">
         <SurfaceCard
           tone="violet"
