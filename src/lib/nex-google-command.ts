@@ -1,5 +1,3 @@
-import { civilDate, dateKey, shiftDate } from "./dates";
-
 export const googleDestinations = {
   gmail: { title: "Gmail", href: "https://mail.google.com/mail/u/0/" },
   calendar: { title: "Google Calendar", href: "https://calendar.google.com/calendar/" },
@@ -64,12 +62,6 @@ export function googleLaunchRows(target?:GoogleDestination,query?:string) {
   }));
 }
 export function driveSearchLink(query:string){return "https://drive.google.com/drive/search?q="+encodeURIComponent(query);}
-export function googlePeriod(period:NonNullable<GoogleRead["period"]>,now=new Date()){
-  const start=shiftDate(civilDate(dateKey(now)),period==="tomorrow"?1:0);
-  const end=shiftDate(start,period==="week"?7:1);
-  const key=(d:Date)=>d.toISOString().slice(0,10);
-  return {timeMin:key(start)+"T00:00:00-03:00",timeMax:key(end)+"T00:00:00-03:00"};
-}
 /** Adapted from PhoneBox CalendarMonitor.Current/Next, MIT Ersin KOÇ,
  * fork commit 846d85b. No feed credentials are imported. */
 export function googleCalendarSignals(items:unknown[],now=new Date()){
@@ -84,7 +76,3 @@ export function googleCalendarSignals(items:unknown[],now=new Date()){
   return {current,next:upcoming.filter(e=>e.start===upcoming[0]?.start)};
 }
 
-/** Query is a literal Drive filename fragment, not a caller-controlled query expression. */
-export function driveNameQuery(query?:string) {
-  return query ? "trashed=false and name contains '" + query.trim().replaceAll("\\","\\\\").replaceAll("'","\\'") + "'" : "trashed=false";
-}

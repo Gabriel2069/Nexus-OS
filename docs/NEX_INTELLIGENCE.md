@@ -254,3 +254,5 @@ A20 complemento: gramática local com prefixo N.E.X, preparação do Foco (sem i
 A20 ponte local: proprietário persistente em AppShell durante sessão autenticada, com instrumento modal acessível de outras áreas; segredo ainda somente memória. Controle de áudio explícito com --allow-audio, valores 0–100, mute/unmute fixos, readback e nenhum polling osascript. Adaptado de PhoneBox Unix/AudioControl.cs (MIT). Não modifica Orbit Deck nem compartilha tokens. Testes Linux com executor injetado; execução física macOS não validada.
 
 Correções do crivo A20: campos externos tratados como dados desconhecidos até estreitamento de tipo; importação compatível com TS app/Worker. A leitura de áudio usa uma única consulta AppleScript com conversão explícita em texto. Fechar o modal por qualquer via descarta propostas locais pendentes.
+
+A20 separa geração de parâmetros HTTP no Worker, preservando importação explícita de datas para testes Node ESM e proprietário de datas civis. Leitura de arquivo por link também oferece abertura direta no navegador, sem alegar que o conteúdo foi lido.

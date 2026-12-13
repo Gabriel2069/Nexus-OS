@@ -240,7 +240,7 @@ export function NexMacBridge() {
           </>
         ) : (
           <form className="nex-compose" onSubmit={(event) => { event.preventDefault(); void connect(draft.trim()); }}>
-            <p>Na pasta do repositório, execute <code>node scripts/nex-mac-bridge.mjs</code>.</p>
+            <p>Use a ponte local existente. Na pasta do repositório, execute <code>node scripts/nex-mac-bridge.mjs</code>. Para habilitar ações explicitamente, use <code>--allow-open --allow-audio</code>. Não instala pacotes.</p>
             <label className="nex-field">Chave temporária
               <input type="password" autoComplete="off" spellCheck={false} maxLength={64} value={draft} onChange={(event) => setDraft(event.target.value)} />
             </label>

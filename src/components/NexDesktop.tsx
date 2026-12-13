@@ -360,12 +360,13 @@ function GoogleFile({
       });
     return () => c.abort();
   }, [service, resource]);
-  return error ? (
-    <p role="alert">{error}</p>
-  ) : data ? (
-    <NexReadout data={data} />
-  ) : (
-    <p role="status">Consultando arquivo autorizado…</p>
+  const folder=service==="docs"?"document":service==="sheets"?"spreadsheets":service==="slides"?"presentation":null;
+  const href=folder&&/^[\w-]{1,200}$/.test(resource)?"https://docs.google.com/"+folder+"/d/"+resource+"/edit":null;
+  return (
+    <section className="nex-readout">
+      {href&&<a className="secondary-button" href={href} target="_blank" rel="noopener noreferrer">Abrir na conta Google do navegador</a>}
+      {error?<p role="alert">{error}</p>:data?<NexReadout data={data}/>:<p role="status">Consultando arquivo autorizado…</p>}
+    </section>
   );
 }
 

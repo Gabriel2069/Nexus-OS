@@ -319,7 +319,8 @@ test("Flight Deck controls resolve locally and recommendations share planner eli
 });
 
 test("Google commands use fixed destinations and reject forged URLs",async()=>{
- const {parseGoogleIntent,googleLaunchRows,googleFile,googlePeriod,googleCalendarSignals}=await import("../src/lib/nex-google-command.ts");
+ const {parseGoogleIntent,googleLaunchRows,googleFile,googleCalendarSignals}=await import("../src/lib/nex-google-command.ts");
+ const {googlePeriod}=await import("../worker/nex/google-query.ts");
  assert.deepEqual(parseGoogleIntent("Agenda Google amanhã"),{kind:"googleRead",request:{service:"calendar",period:"tomorrow"}});
  assert.deepEqual(parseLocalIntent("Abra Gmail"),{kind:"googleLaunch",target:"gmail"});
  assert.equal(googleFile("https://docs.google.com.evil.example/document/d/abc/edit"),null);
@@ -336,7 +337,7 @@ test("Google commands use fixed destinations and reject forged URLs",async()=>{
 });
 
 test("Drive name filter never interprets user text as a query expression",async()=>{
- const {driveNameQuery}=await import("../src/lib/nex-google-command.ts");
+ const {driveNameQuery}=await import("../worker/nex/google-query.ts");
  assert.equal(driveNameQuery(),"trashed=false");
  assert.equal(driveNameQuery("O'Brien"),"trashed=false and name contains 'O\\'Brien'");
  assert.equal(driveNameQuery("a\\b"),"trashed=false and name contains 'a\\\\b'");

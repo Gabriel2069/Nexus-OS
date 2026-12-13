@@ -1,4 +1,4 @@
-import { googlePeriod, driveNameQuery } from "../../src/lib/nex-google-command.ts";
+import { googlePeriod, driveNameQuery } from "./google-query.ts";
 import type { NexOperation } from "../../src/lib/nex-tools.ts";
 import {
   authenticate,
