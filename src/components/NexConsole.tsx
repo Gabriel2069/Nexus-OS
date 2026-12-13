@@ -1,5 +1,7 @@
 import { useNexus } from "../context/NexusContext";
 import { NexOrbitalCore } from "./NexOrbitalCore";
+import { NexMacBridge } from "./NexMacBridge";
+import { NexFlightDeck } from "./NexFlightDeck";
 import { NexOperationCard } from "./NexInstruments";
 import { nexAreas } from "../lib/nex-tools";
 import { useEffect, useRef, useState } from "react";
@@ -39,6 +41,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
     return () => clearInterval(id);
   }, []);
   const [input, setInput] = useState("");
+  const [view, setView] = useState<"cockpit" | "conversation">("cockpit");
   const [memory, setMemory] = useState("");
   const [disconnecting, setDisconnecting] = useState(false);
   const [deleting, setDeleting] = useState("");
@@ -126,7 +129,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
           ? "Respondendo"
           : "Em espera");
   return (
-    <div className={`nex-console ${compact ? "nex-console--compact" : ""}`}>
+    <div className={`nex-console ${compact ? "nex-console--compact" : ""}`} data-view={compact ? "cockpit" : view}>
       <header className="nex-heading">
         <div className="nex-heading__title">
           <span className="eyebrow">NexOS Intelligence</span>
@@ -144,6 +147,12 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
           <span>São Paulo</span>
         </div>
         <div className="nex-heading__actions">
+          {!compact && (
+            <div className="nex-view-switch" role="group" aria-label="Modo de visualização">
+              <button type="button" aria-pressed={view === "cockpit"} onClick={() => setView("cockpit")}>Cockpit</button>
+              <button type="button" aria-pressed={view === "conversation"} onClick={() => setView("conversation")}>Conversa</button>
+            </div>
+          )}
           <button
             className="icon-button"
             disabled={nex.busy}
@@ -325,6 +334,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
           >
             <Layers3 size={15} /> Comandos e janelas
           </button>
+          {!compact && <NexFlightDeck disabled={nex.busy || voice.active || listening} run={(command) => void nex.send(command)} /> }
         </section>
 
         <SurfaceCard
@@ -551,6 +561,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
           </form>
         </SurfaceCard>
       </div>
+      {!compact && workspace.userId && <NexMacBridge key={workspace.userId} />}
       {settings.open && (
         <NexSettingsSurface inline={compact} onClose={settings.close}>
           <header>

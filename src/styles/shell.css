@@ -27,12 +27,12 @@
   flex-direction: column;
   padding: 16px 10px 12px;
   border-right: 1px solid var(--hairline);
-  background: var(--nx-visor-bg);
-  backdrop-filter: blur(var(--nx-glass-blur));
-  -webkit-backdrop-filter: blur(var(--nx-glass-blur));
+  background: var(--nx-glass-bg);
+  backdrop-filter: blur(var(--nx-glass-blur)) saturate(var(--nx-glass-sat));
+  -webkit-backdrop-filter: blur(var(--nx-glass-blur)) saturate(var(--nx-glass-sat));
   box-shadow:
     inset -1px 0 var(--nx-glass-highlight),
-    16px 0 48px color-mix(in srgb, var(--nx-glass-shadow) 35%, transparent);
+    6px 0 24px color-mix(in srgb, var(--nx-glass-shadow) 25%, transparent);
   transition: width var(--nx-motion-panel) var(--nx-ease-standard);
 }
 .sidebar__brand {

@@ -1,5 +1,5 @@
 import { useEffect, useRef, type RefObject } from "react";
-/** A bounded projected constellation. Decorative, never a fabricated device statistic. */
+/** Layered projected orbital instrument. Decorative geometry, never fake telemetry. */
 export function NexHologram({
   state,
   coreRef,
@@ -32,6 +32,8 @@ export function NexHologram({
         ),
     );
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const ringAngles = Array.from({ length: 5 }, (_, i) => i * Math.PI / 5);
+    const trail = Array.from({ length: 72 }, (_, i) => i * Math.PI * 2 / 72);
     let size = 300,
       frame = 0,
       last = 0,
@@ -71,6 +73,46 @@ export function NexHologram({
         };
       });
       ctx.clearRect(0, 0, size, size);
+      const center = size / 2;
+      const halo = ctx.createRadialGradient(center, center, radius * 0.16, center, center, radius * 1.48);
+      halo.addColorStop(0, color);
+      halo.addColorStop(1, "transparent");
+      ctx.globalAlpha = state === "idle" ? 0.055 : 0.12;
+      ctx.fillStyle = halo;
+      ctx.fillRect(0, 0, size, size);
+      ctx.strokeStyle = color;
+      // Independent projected shells, arcs and satellites. No extra render loop.
+      ctx.lineWidth = 0.65;
+      for (const [index, orientation] of ringAngles.entries()) {
+        const spin = angle * (index % 2 ? -0.7 : 0.9) + orientation;
+        ctx.save();
+        ctx.translate(center, center);
+        ctx.rotate(spin);
+        ctx.globalAlpha = 0.14 + index * 0.025;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, radius * (1.08 + index * 0.045), radius * (0.28 + index * 0.045), 0, 0, Math.PI * 2);
+        ctx.stroke();
+        const at = angle * (1.2 + index * 0.2) + index * 1.8;
+        ctx.globalAlpha = 0.72;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(Math.cos(at) * radius * (1.08 + index * 0.045), Math.sin(at) * radius * (0.28 + index * 0.045), 1.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      // The inner helix changes shape with actual voice energy and operation phase.
+      for (const direction of [-1, 1]) {
+        ctx.globalAlpha = 0.35;
+        ctx.beginPath();
+        for (const [i, a] of trail.entries()) {
+          const p = a + angle * direction * 2;
+          const y = (i / (trail.length - 1) - 0.5) * radius * 1.3;
+          const x = Math.sin(p * 2) * radius * (0.3 + energy * 0.12);
+          if (i === 0) ctx.moveTo(center + x, center + y);
+          else ctx.lineTo(center + x, center + y);
+        }
+        ctx.stroke();
+      }
       ctx.strokeStyle = color;
       ctx.fillStyle = color;
       ctx.lineWidth = 0.55;
@@ -95,7 +137,7 @@ export function NexHologram({
         return;
       }
       if (now - last >= 33) {
-        angle += phase.current === "thinking" ? 0.014 : 0.004;
+        angle += phase.current === "thinking" || phase.current === "acting" ? 0.014 : phase.current === "listening" || phase.current === "speaking" ? 0.008 : 0.004;
         draw();
         last = now;
       }
