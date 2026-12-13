@@ -76,6 +76,7 @@ export function NexCommandHelp() {
           <label>
             {selected.parameter.label}
             <input
+              type={selected.parameter.kind === "url" ? "url" : "text"}
               autoFocus
               required
               maxLength={selected.parameter.maxLength}
@@ -130,7 +131,7 @@ export function NexCommandHelp() {
               {command.parameter
                 ? "Personalizar"
                 : command.group === "google"
-                  ? "API Google"
+                  ? "Google"
                   : "Local"}
             </span>
           </button>

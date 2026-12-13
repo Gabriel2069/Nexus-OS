@@ -341,3 +341,13 @@ test("Drive name filter never interprets user text as a query expression",async(
  assert.equal(driveNameQuery("O'Brien"),"trashed=false and name contains 'O\\'Brien'");
  assert.equal(driveNameQuery("a\\b"),"trashed=false and name contains 'a\\\\b'");
 });
+
+test("expanded local actions prepare work without starting timers or saving records",()=>{
+ assert.deepEqual(parseLocalIntent("N.E.X, preparar foco de 25 minutos"),{kind:"prepareFocus",minutes:25});
+ assert.equal(parseLocalIntent("Foco por 999 minutos"),null);
+ assert.deepEqual(parseLocalIntent("Planejar projeto: NexOS"),{kind:"projectPlan",title:"NexOS"});
+ assert.equal(parseLocalIntent("Estado do sistema").kind,"capabilities");
+ assert.deepEqual(parseLocalIntent("Check-in: energia 7, foco 8"),{kind:"operation",operation:{kind:"checkin.save",payload:{energy:7,focus:8}}});
+ assert.equal(parseLocalIntent("Check-in: energia 99, foco 8"),null);
+ assert.equal(parseLocalIntent("Guardar memória: estudo").operation.kind,"memory.save");
+});

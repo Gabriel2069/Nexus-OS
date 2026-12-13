@@ -16,6 +16,7 @@ export type CatalogCommand = {
     label: string;
     placeholder: string;
     maxLength: number;
+    kind?: "url";
   };
 };
 const examples = [
@@ -39,6 +40,8 @@ export const commandCatalog: CatalogCommand[] = examples.map((example) => {
       (intent.kind === "operation" &&
         intent.operation.kind.startsWith("google.")));
   const colon = example.indexOf(":");
+  const fileLink = intent?.kind === "googleRead" && !!intent.request.id;
+  const query = intent?.kind === "search" || (intent?.kind === "googleRead" && !!intent.request.query) || (intent?.kind === "googleLaunch" && !!intent.query);
   return {
     example,
     group: google ? "google" : action ? "organize" : "consult",
@@ -52,13 +55,14 @@ export const commandCatalog: CatalogCommand[] = examples.map((example) => {
           parameter: {
             prefix: example.slice(0, colon + 1),
             label:
-              intent?.kind === "search"
+              fileLink ? "Link do arquivo Google" : query
                 ? "Termos da busca"
                 : intent?.kind === "project"
                   ? "Nome exato do projeto"
                   : "Título do item",
             placeholder: example.slice(colon + 1).trim(),
-            maxLength: intent?.kind === "search" ? 100 : 200,
+            maxLength: fileLink ? 1000 : query ? 100 : 200,
+            ...(fileLink ? {kind:"url" as const} : {}),
           },
         }
       : {}),

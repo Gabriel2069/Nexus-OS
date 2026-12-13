@@ -303,6 +303,29 @@ function useOwner() {
       return answer === undefined ? undefined : local(answer);
     }
     if (intent) {
+      if (intent.kind === "capabilities") {
+        const current = await run(signal=>nexRequest<NexStatus>("status",undefined,"GET",signal),"Verificando conexões");
+        if(!current) return local("Não consegui verificar as conexões remotas nesta sessão. Comandos locais e acesso direto Google continuam disponíveis.");
+        setStatus(current);
+        const rows = [
+          {title:"Motor local",status:"Disponível",note:"Comandos determinísticos, sem consumo de IA."},
+          {title:"Google",status:current.google?"Autorizado":"Sem autorização confirmada",note:current.google?"Escopos da sessão: "+current.google.scopes.join(", "):"Acesso direto pelo navegador continua disponível."},
+          ...Object.entries(current.providers).map(([provider,enabled])=>({title:provider,status:enabled?"Habilitado":"Desabilitado",note:"Estado da configuração, não teste de chamada."})),
+        ];
+        openWindow("nex-capabilities","Estado do sistema",{kind:"data",data:{records:rows}});
+        return local("Abri o diagnóstico das conexões. Nenhuma chamada de inferência foi feita.");
+      }
+      if (intent.kind === "prepareFocus") {
+        navigate("/foco?"+new URLSearchParams({minutes:String(intent.minutes)}));
+        return local("Abri o Foco com a duração solicitada. Uma sessão em andamento tem precedência; não iniciei nem encerrei o cronômetro.");
+      }
+      if (intent.kind === "projectPlan") {
+        if(workspace.loading||workspace.error)return local("Os projetos ainda não estão disponíveis.");
+        const matches=workspace.workspace.projects.filter(p=>p.name.localeCompare(intent.title,"pt-BR",{sensitivity:"base"})===0);
+        if(matches.length!==1)return local("Não encontrei um único projeto com esse nome. Consulte os projetos antes de planejar.");
+        openWindow("plan:"+matches[0].id,"Plano · "+matches[0].name,{kind:"plan",minutes:45,projectId:matches[0].id});
+        return local("Preparei o planejamento do projeto com os horários e missões carregados. Nenhum registro foi alterado.");
+      }
       if (intent.kind === "briefing") {
         if (workspace.loading || workspace.error) return local("Os dados do NexOS ainda não estão disponíveis. Atualize sua sessão antes do briefing.");
         const result = briefingReadout(workspace.workspace);

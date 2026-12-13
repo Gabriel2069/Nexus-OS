@@ -2,6 +2,7 @@ import { parseGoogleIntent, type GoogleIntent } from "./nex-google-command";
 import { projectSummary, executionCandidates } from "./execution-plan";
 import {
   localNexCommand,
+  operation as validatedOperation,
   nexAreas,
   type NexArea,
   type NexOperation,
@@ -22,6 +23,9 @@ export type LocalIntent = GoogleIntent
   | { kind: "read"; area: NexArea }
   | { kind: "plan"; minutes: number }
   | { kind: "project"; title: string }
+  | { kind: "projectPlan"; title: string }
+  | { kind: "prepareFocus"; minutes: number }
+  | { kind: "capabilities" }
   | { kind: "view"; view: LocalView }
   | {
       kind: "missionStatus";
@@ -77,6 +81,14 @@ export const localExamples = [
   "Restaurar janelas",
   "Tenho 25 minutos",
   "Plano do dia",
+  "Preparar foco de 25 minutos",
+  "Planejar projeto: NexOS",
+  "Estado do sistema",
+  "Guardar memória: Preferência de estudo",
+  "Revisão semanal: Balanço da semana",
+  "Criar documento Google: Notas",
+  "Criar planilha Google: Controle",
+  "Criar apresentação Google: Projeto",
   "Resumo do projeto: NexOS",
   "Missões bloqueadas",
   "Rotinas de hoje",
@@ -88,11 +100,25 @@ export const localExamples = [
 /** Exact bounded grammar. Quoted payloads are data, never a second command. */
 export function parseLocalIntent(raw: string): LocalIntent | null {
   if (!raw.trim() || raw.length > 1200) return null;
+  raw=raw.trim().replace(/^n\.?e\.?x\.?[, ]+/i,"");
   const value = norm(raw),
     nav = localNexCommand(raw);
   if (nav) return nav;
   const external = parseGoogleIntent(raw);
   if (external) return external;
+  if (/^(estado do sistema|diagnostico do nex|conexoes do nex)$/.test(value)) return {kind:"capabilities"};
+  const focus=/^(?:preparar foco de|foco por|foco de)\s+(\d{1,3}) (?:min|minutos)$/.exec(value);
+  if(focus){const minutes=Number(focus[1]);return minutes>=5&&minutes<=240?{kind:"prepareFocus",minutes}:null;}
+  const projectPlan=/^planejar projeto\s*:\s*(.+)$/i.exec(raw);
+  if(projectPlan)return projectPlan[1].trim().length<=200?{kind:"projectPlan",title:projectPlan[1].trim()}:null;
+  const memory=/^(?:guardar mem[oó]ria|lembrar|revis[aã]o semanal)\s*:\s*(.+)$/i.exec(raw);
+  if(memory){
+    const op=validatedOperation(value.startsWith("revisao semanal")?{kind:"review.save",payload:{note:memory[1]}}:{kind:"memory.save",payload:{module:"geral",content:memory[1]}});
+    return op?{kind:"operation",operation:op}:null;
+  }
+  const checkin=/^check-?in\s*:\s*energia\s*(\d{1,2})\s*,\s*foco\s*(\d{1,2})$/i.exec(raw);
+  if(checkin){const op=validatedOperation({kind:"checkin.save",payload:{energy:Number(checkin[1]),focus:Number(checkin[2])}});return op?{kind:"operation",operation:op}:null;}
+
   if (/^(resumo operacional|briefing|briefing do dia|situacao do dia|painel operacional)$/.test(value))
     return { kind: "briefing" };
   if (/^(plano do dia|planejar execucao|planejar meu dia)$/.test(value))

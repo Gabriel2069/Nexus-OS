@@ -248,3 +248,5 @@ Rotinas de hoje mostra a próxima etapa pendente na ordem da rotina e abre a rot
 
 ## A20 · Ferramentas Google existentes
 Central de 11 destinos fixos, busca Gmail no navegador, busca Drive pelo nome e agenda por recorte via autorização existente. Docs/Sheets/Slides por link validado. Sem importação de tokens do ChatGPT ou Orbit, sem nova infraestrutura. Drive limitado ao escopo existente. Adaptação de CalendarMonitor.Current/Next do fork MIT Gabriel2069/phonebox 846d85b, licença preservada; nenhum endereço iCal privado é copiado.
+
+A20 complemento: gramática local com prefixo N.E.X, preparação do Foco (sem iniciar timer), plano de projeto exato, check-in numérico, memória e revisão com confirmação; diagnóstico de configuração de provedores e autorização Google. Catálogo distingue campo de URL; teste de formulário usa o atalho real Ctrl+Enter. Sem alteração de dados ou conexão real em demo.

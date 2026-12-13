@@ -103,7 +103,7 @@ try {
         await page.locator(".nex-command-bay").getByRole("button",{name:"Agenda",exact:true}).click();
         await page.locator(".nex-messages .nex-message--assistant").first().waitFor({state:"visible"});
         await page.locator("#nex-input").fill("Central Google");
-        await page.locator("#nex-input").press("Enter");
+        await page.locator("#nex-input").press("Control+Enter");
         await page.locator('a[href="https://mail.google.com/mail/u/0/"]').first().waitFor({state:"visible"});
         await page.locator('a[href="https://drive.google.com/drive/my-drive"]').first().waitFor({state:"visible"});
         results.push({variant:"desktop",path:"navigation",status:"rendered",overflow:0});
