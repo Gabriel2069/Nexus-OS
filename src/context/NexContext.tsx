@@ -317,6 +317,19 @@ function useOwner() {
     }
     if (intent) {
       if (intent.kind === "workflow") return local("Preparei "+intent.operations.length+" operações independentes. Revise e confirme cada uma; nenhuma foi executada.",{operations:intent.operations});
+      if (intent.kind === "memorySearch") {
+        const records = await run(async (signal) => {
+          const rows = await nexRequest<Memory[]>("memories", undefined, "GET", signal);
+          if (signal.aborted) return undefined;
+          setMemories(rows);
+          return rows;
+        }, "Consultando memórias");
+        if (!records) return local("Não consegui atualizar as memórias nesta sessão. Nenhum conteúdo foi enviado à IA.");
+        openWindow("memory-search", "Memórias N.E.X", {
+          kind: "memory", query: intent.query, module: intent.module,
+        });
+        return local("Consulta de memórias preparada. A busca usa os registros autenticados, sem inferência.");
+      }
       if (intent.kind === "operationHistory") {
         const data=await run(signal=>nexRequest<unknown>("operations/history",undefined,"GET",signal),"Consultando recibos");
         if(!Array.isArray(data))return local("Não consegui consultar o histórico de operações nesta sessão.");
