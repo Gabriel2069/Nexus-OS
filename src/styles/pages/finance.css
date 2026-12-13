@@ -326,3 +326,7 @@
 .finance-cashflow-bars strong{font-variant-numeric:tabular-nums;}
 @media(max-width:1050px){.finance-vault{grid-template-columns:1fr;}.finance-vault__main .finance-report{border-radius:22px;}.finance-vault__side .finance-metrics,.finance-vault__side .finance-layout{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:600px){.finance-vault__side .finance-metrics,.finance-vault__side .finance-layout{grid-template-columns:1fr;}.finance-cashflow-bars>div{grid-template-columns:1fr auto;}.finance-cashflow-bars>div>div{grid-row:2;grid-column:1/-1;}}
+
+.atlas-shell .finance-cashflow-visual{border-left:2px solid var(--amber);padding:20px 18px;background:linear-gradient(100deg,color-mix(in srgb,var(--amber) 11%,var(--panel)),transparent);}
+.atlas-shell .finance-cashflow-net strong{font-size:clamp(34px,4.5vw,58px);}
+.atlas-shell .finance-vault__side .finance-metric--primary{background:linear-gradient(135deg,color-mix(in srgb,var(--green) 10%,var(--panel)),var(--material));}

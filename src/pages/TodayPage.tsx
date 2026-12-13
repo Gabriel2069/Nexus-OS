@@ -259,8 +259,8 @@ export function TodayPage() {
               </div>
               <BatteryMedium size={19} />
             </div>
-            <div className="compact-energy">
-              <strong>{energy}</strong>
+            <div className="compact-energy today-energy-instrument">
+              <div className="today-energy-gauge" aria-hidden="true"><svg viewBox="0 0 160 90"><path d="M12 78A68 68 0 0 1 148 78" stroke="var(--hairline)" strokeWidth="10" fill="none" strokeLinecap="round"/><path d="M12 78A68 68 0 0 1 148 78" stroke="var(--amber)" strokeWidth="10" fill="none" strokeLinecap="round" pathLength="100" strokeDasharray={`${energy*10} 100`}/>{Array.from({length:11},(_,i)=>{const a=Math.PI-i*Math.PI/10;return <line key={i} x1={80+Math.cos(a)*54} y1={78-Math.sin(a)*54} x2={80+Math.cos(a)*49} y2={78-Math.sin(a)*49} stroke="var(--muted)"/>;})}</svg><div><strong>{energy}</strong><small>DE 10</small></div></div>
               <input
                 aria-label="Energia"
                 type="range"

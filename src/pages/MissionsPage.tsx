@@ -21,7 +21,7 @@ import {
 import { useEffect, useMemo, useRef, useState } from "react";
 import { SurfaceCard } from "../components/SurfaceCard";
 import { useNexus } from "../context/NexusContext";
-import { filterMissions } from "../lib/execution-plan";
+import { filterMissions, executionCandidates } from "../lib/execution-plan";
 import { rankMissions } from "../lib/decision-engine";
 import { useLocation, navigate } from "../lib/router";
 import { emitUI, UI_EVENTS } from "../lib/ui-events";
@@ -103,7 +103,7 @@ export function MissionsPage() {
   }, []);
   const [actionError, setActionError] = useState<string | null>(null);
 
-  const filtered = useMemo(
+  const baseFiltered = useMemo(
     () =>
       filterMissions(workspace.missions, {
         query,
@@ -111,17 +111,20 @@ export function MissionsPage() {
         status: statusFilter,
         deadline: deadlineFilter,
         minutes: durationFilter ? Number(durationFilter) : undefined,
-      }).filter((mission) => rank === "Todos" || mission.rank === rank),
+      }),
     [
       workspace.missions,
       query,
-      rank,
       projectFilter,
       statusFilter,
       deadlineFilter,
       durationFilter,
     ],
   );
+  const filtered = baseFiltered.filter((mission) => rank === "Todos" || mission.rank === rank);
+  const eligible = new Set(executionCandidates(workspace).map(m=>m.id));
+  const rankCounts = ["D","C","B","A","S"].map(value=>({value,count:baseFiltered.filter(m=>m.rank===value).length}));
+  const maxRankCount = Math.max(1,...rankCounts.map(r=>r.count));
   const inbox = filtered.filter((m) => m.status === "Inbox");
   const active = filtered.filter(
     (m) => m.status === "A fazer" || m.status === "Em andamento",
@@ -131,12 +134,12 @@ export function MissionsPage() {
   const focusQueue = useMemo(
     () =>
       rankMissions(
-        active,
+        active.filter(m=>eligible.has(m.id)),
         workspace.checkin?.checkin_date === dateKey()
           ? workspace.checkin
           : null,
       ).map((e) => e.mission),
-    [active, workspace.checkin],
+    [active, eligible, workspace.checkin],
   );
   const focusTarget = focusQueue[0];
   const selected = workspace.missions.find((m) => m.id === selectedId) ?? null;
@@ -332,18 +335,9 @@ export function MissionsPage() {
             <span>Foco</span>
           </button>
         </div>
-        <div className="rank-filter">
-          <Filter size={14} />
-          {["Todos", "D", "C", "B", "A", "S"].map((item) => (
-            <button
-              key={item}
-              aria-pressed={rank === item}
-              className={rank === item ? "active" : ""}
-              onClick={() => setRank(item)}
-            >
-              {item}
-            </button>
-          ))}
+        <div className="mission-rank-spectrum" aria-label="Filtrar por rank">
+          <div><span className="eyebrow">Distribuição / recorte atual</span><button type="button" aria-pressed={rank==="Todos"} onClick={()=>setRank("Todos")}>Todos · {baseFiltered.length}</button></div>
+          <div className="mission-rank-spectrum__bars">{rankCounts.map(({value,count})=><button key={value} type="button" aria-label={`Rank ${value}, ${count} missões`} aria-pressed={rank===value} onClick={()=>setRank(value)}><span>{count}</span><i><b style={{height:(100*count/maxRankCount)+"%"}}/></i><strong>{value}</strong></button>)}</div>
         </div>
         <div className="mission-potential">
           <Zap size={14} />

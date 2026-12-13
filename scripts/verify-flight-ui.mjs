@@ -50,6 +50,8 @@ try {
     await context.addInitScript(({ theme }) => {
       localStorage.setItem("nexus-theme", theme);
       localStorage.setItem("nexos-atmosphere", "paused");
+      localStorage.setItem("nexos-atlas-sidebar", "open");
+      localStorage.setItem("nexos-atlas-mobile-dock", "open");
     }, variant);
     // Demo-only: never contact Supabase, Google, fonts, or external providers.
     await context.route("**/*", (route) => {
@@ -67,6 +69,7 @@ try {
         await page.locator(selector).first().waitFor({ state: "visible", timeout: 18000 });
         await page.locator("main.page-content h1").first().waitFor({ state: "visible", timeout: 5000 });
         await page.evaluate(() => document.fonts.ready);
+        await page.evaluate(() => window.scrollTo(0,0));
         await page.screenshot({ path: out + "/" + variant.name + "-" + label + ".jpg", type: "jpeg", quality: 82, animations: "disabled" });
         const geometry = await page.locator("main.page-content").evaluate((main) => {
           const rect = main.getBoundingClientRect();
@@ -80,6 +83,27 @@ try {
         failures.push({ variant: variant.name, path, error: String(error), pageErrors: errors });
         await page.screenshot({ path: out + "/failure-" + variant.name + "-" + label + ".jpg", type: "jpeg", quality: 80 }).catch(() => {});
       }
+    }
+    if(variant.name === "desktop") {
+      try {
+        await page.goto(origin + "/", { waitUntil:"domcontentloaded" });
+        await page.locator(".atlas-sidebar").waitFor({state:"visible"});
+        await page.getByRole("button",{name:"Estações",exact:true}).click();
+        await page.locator(".atlas-destinations").getByRole("button",{name:/Finanças/}).click();
+        await page.locator(".finance-vault").waitFor({state:"visible"});
+        assert.ok(page.url().endsWith("/financas"));
+        await page.getByRole("button",{name:"N.E.X, central de inteligência"}).click();
+        await page.locator(".nex-stage-assembly").waitFor({state:"visible"});
+        assert.ok(page.url().endsWith("/nex"));
+        await page.locator(".nex-command-bay").waitFor({state:"visible"});
+        await page.getByRole("button",{name:"Conversa",exact:true}).click();
+        await page.locator("#nex-input").waitFor({state:"visible"});
+        await page.getByRole("button",{name:"Comando",exact:true}).click();
+        await page.locator(".nex-stage-assembly").waitFor({state:"visible"});
+        await page.locator(".nex-command-bay").getByRole("button",{name:"Agenda",exact:true}).click();
+        await page.locator(".nex-messages .nex-message--assistant").first().waitFor({state:"visible"});
+        results.push({variant:"desktop",path:"navigation",status:"rendered",overflow:0});
+      } catch(error) { failures.push({variant:"desktop",path:"navigation",error:String(error)}); }
     }
     await context.close();
   }

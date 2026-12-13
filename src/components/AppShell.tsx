@@ -29,14 +29,14 @@ export function AppShell({ pathname, children }: AppShellProps) {
   const nex = useNex();
   const [collapsed, setCollapsed] = useState(() => {
     try {
-      return localStorage.getItem("nexus-sidebar") !== "open";
+      return localStorage.getItem("nexos-atlas-sidebar") === "collapsed";
     } catch {
       return true;
     }
   });
   useEffect(() => {
     try {
-      localStorage.setItem("nexus-sidebar", collapsed ? "collapsed" : "open");
+      localStorage.setItem("nexos-atlas-sidebar", collapsed ? "collapsed" : "open");
     } catch {
       /* The menu still works without persistent storage. */
     }
@@ -69,11 +69,11 @@ export function AppShell({ pathname, children }: AppShellProps) {
   }, []);
 
   return (
-    <div className={`app-shell ${collapsed ? "app-shell--collapsed" : ""}`}>
+    <div className={`app-shell atlas-shell ${collapsed ? "app-shell--collapsed" : ""}`} data-atlas-sector={flightSector(pathname)[2]} data-atlas-route={flightSector(pathname)[0]}>
       <a className="skip-link" href="#nexos-content">
         Ir para o conteúdo
       </a>
-      <CosmicEnvironment />
+      <CosmicEnvironment sector={flightSector(pathname)[2]} />
       <Sidebar
         pathname={pathname}
         collapsed={collapsed}
