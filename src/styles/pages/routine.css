@@ -279,3 +279,12 @@
 
 .rhythm-station .routine-now-signal,.rhythm-station .routine-summary>.surface-card{border-radius:12px;}
 .rhythm-station .routine-now-signal{background:radial-gradient(ellipse at 0 0,color-mix(in srgb,var(--green) 6%,transparent),transparent 65%),var(--material);}
+
+/* A26 · shared history instrument, no implied negative score for absent records */
+.rhythm-history-grid {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-block:14px;}
+.rhythm-history-cell {display:grid;gap:5px;min-width:0;padding:8px 4px;text-align:center;border:1px solid var(--hairline);border-radius:6px;background:var(--material);color:var(--muted);}
+.rhythm-history-cell[data-active="true"] {background:color-mix(in srgb,var(--green) var(--rhythm-intensity),var(--material));color:var(--text);}
+.rhythm-history-cell strong {font-variant-numeric:tabular-nums;font-size:18px;}
+.rhythm-history-cell span {font-size:11px;overflow-wrap:anywhere;}
+.rhythm-history-cell .rhythm-history-caption {font-size:9px;}
+@media(max-width:480px){.rhythm-history-grid{grid-template-columns:repeat(4,minmax(0,1fr));}.rhythm-history-cell{padding:7px 3px;}}
