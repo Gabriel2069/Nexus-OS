@@ -282,3 +282,18 @@ html[data-theme="light"] .atlas-sky-vignette{background:linear-gradient(90deg,#f
 html[data-theme="light"] .atlas-environment{background:linear-gradient(120deg,#f3f5f8,#e4eaf0);}
 html[data-theme="light"] .atlas-sky{opacity:.12;}
 html[data-theme="light"] .atlas-sky-vignette{background:linear-gradient(90deg,#f3f5f8bb,transparent 95%);}
+
+/* Adaptive orbital material: the same geometry, independently calibrated daylight/night pigments. */
+.atlas-environment{--sky-base:#080b10;--sky-mid:#121b27;--sky-edge:#06080d;--sky-stars:#e7f3ff;--sky-depth:#253e58;--sky-light:currentColor;}
+.atlas-environment[data-sky="time"]{--sky-depth:#244452;}
+.atlas-environment[data-sky="work"]{--sky-depth:#263a58;}
+.atlas-environment[data-sky="life"]{--sky-depth:#40324e;}
+.atlas-environment[data-sky="data"]{--sky-depth:#493d32;}
+.atlas-environment[data-sky="knowledge"]{--sky-depth:#294b49;}
+html[data-theme="light"] .atlas-environment{--sky-base:#f3f5f8;--sky-mid:#d6e0e9;--sky-edge:#e4eaf0;--sky-stars:#688497;--sky-depth:color-mix(in srgb,var(--sky-light) 32%,#dae3ec);--sky-light:#7596aa;background:linear-gradient(125deg,#f3f5f8,#e3ebf2 62%,#f3f5f8);}
+html[data-theme="light"] .atlas-environment[data-sky="life"]{--sky-light:#9b8caf;}
+html[data-theme="light"] .atlas-environment[data-sky="data"]{--sky-light:#ac9579;}
+html[data-theme="light"] .atlas-environment[data-sky="knowledge"]{--sky-light:#799e95;}
+html[data-theme="light"] .atlas-environment[data-sky="time"]{--sky-light:#749ca2;}
+html[data-theme="light"] .atlas-sky{opacity:.68;}
+html[data-theme="light"] .atlas-sky-vignette{background:linear-gradient(90deg,#f3f5f8aa,transparent 95%),linear-gradient(0deg,#f3f5f8bb,transparent 60%);}

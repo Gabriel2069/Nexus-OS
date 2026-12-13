@@ -45,27 +45,27 @@ const stars=Array.from({length:170},(_,i)=>({x:(i*197.173+17)%1440,y:(i*i*13.137
 export function CosmicEnvironment({sector="central"}:{sector?:string}={}) {
  const sky=skies[sector]??skies.central, id="atlas-sky-"+sector;
  return <div className="nexos-environment atlas-environment" aria-hidden="true" data-sky={sector}>
- <svg className="atlas-sky" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+ <svg className="atlas-sky" style={{color:sky.hue}} viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
  <defs>
- <radialGradient id={id+"nebula"} cx=".78" cy=".17" r=".75"><stop stopColor={sky.secondary} stopOpacity=".72"/><stop offset=".45" stopColor={sky.secondary} stopOpacity=".24"/><stop offset="1" stopColor="#080b10" stopOpacity="0"/></radialGradient>
- <radialGradient id={id+"limb"} cx=".06" cy=".38" r=".94"><stop stopColor={sky.hue} stopOpacity=".75"/><stop offset=".12" stopColor={sky.secondary}/><stop offset=".44" stopColor="#121b27"/><stop offset=".79" stopColor="#080b10"/><stop offset="1" stopColor="#06080d"/></radialGradient>
- <radialGradient id={id+"aura"}><stop offset=".80" stopColor={sky.hue} stopOpacity="0"/><stop offset=".87" stopColor={sky.hue} stopOpacity=".18"/><stop offset=".9" stopColor={sky.hue} stopOpacity=".08"/><stop offset="1" stopColor={sky.hue} stopOpacity="0"/></radialGradient>
- <linearGradient id={id+"veil"}><stop stopColor="#080b10" stopOpacity=".82"/><stop offset=".52" stopColor="#080b10" stopOpacity=".35"/><stop offset="1" stopColor="#080b10" stopOpacity=".04"/></linearGradient>
+ <radialGradient id={id+"nebula"} cx=".78" cy=".17" r=".75"><stop stopColor="var(--sky-depth)" stopOpacity=".72"/><stop offset=".45" stopColor="var(--sky-depth)" stopOpacity=".24"/><stop offset="1" stopColor="var(--sky-base)" stopOpacity="0"/></radialGradient>
+ <radialGradient id={id+"limb"} cx=".06" cy=".38" r=".94"><stop stopColor="var(--sky-light)" stopOpacity=".75"/><stop offset=".12" stopColor="var(--sky-depth)"/><stop offset=".44" stopColor="var(--sky-mid)"/><stop offset=".79" stopColor="var(--sky-base)"/><stop offset="1" stopColor="var(--sky-edge)"/></radialGradient>
+ <radialGradient id={id+"aura"}><stop offset=".80" stopColor="var(--sky-light)" stopOpacity="0"/><stop offset=".87" stopColor="var(--sky-light)" stopOpacity=".18"/><stop offset=".9" stopColor="var(--sky-light)" stopOpacity=".08"/><stop offset="1" stopColor="var(--sky-light)" stopOpacity="0"/></radialGradient>
+ <linearGradient id={id+"veil"}><stop stopColor="var(--sky-base)" stopOpacity=".82"/><stop offset=".52" stopColor="var(--sky-base)" stopOpacity=".35"/><stop offset="1" stopColor="var(--sky-base)" stopOpacity=".04"/></linearGradient>
  <clipPath id={id+"clip"}><circle r="420"/></clipPath>
  </defs>
  <rect width="1440" height="900" fill={"url(#"+id+"nebula)"}/>
- <g fill="#e7f3ff">{stars.map((p,i)=><circle key={i} cx={p.x} cy={p.y} r={p.r} opacity={p.alpha}/>)}</g>
+ <g fill="var(--sky-stars)">{stars.map((p,i)=><circle key={i} cx={p.x} cy={p.y} r={p.r} opacity={p.alpha}/>)}</g>
  <g transform={`translate(${sky.x} ${sky.y}) rotate(${sky.angle})`}>
  <circle r="478" fill={"url(#"+id+"aura)"}/>
- <g stroke={sky.hue} opacity=".29"><ellipse rx="660" ry="166" strokeWidth=".7"/><ellipse rx="681" ry="181" strokeWidth=".45" strokeDasharray="18 6 2 9"/><ellipse rx="704" ry="196" strokeWidth=".5"/><ellipse rx="637" ry="153" strokeWidth="1.3"/></g>
- <circle r="420" fill={"url(#"+id+"limb)"} stroke={sky.hue} strokeOpacity=".42" strokeWidth=".85"/>
- <g clipPath={"url(#"+id+"clip)"} stroke={sky.hue} opacity=".065">
+ <g stroke="var(--sky-light)" opacity=".29"><ellipse rx="660" ry="166" strokeWidth=".7"/><ellipse rx="681" ry="181" strokeWidth=".45" strokeDasharray="18 6 2 9"/><ellipse rx="704" ry="196" strokeWidth=".5"/><ellipse rx="637" ry="153" strokeWidth="1.3"/></g>
+ <circle r="420" fill={"url(#"+id+"limb)"} stroke="var(--sky-light)" strokeOpacity=".42" strokeWidth=".85"/>
+ <g clipPath={"url(#"+id+"clip)"} stroke="var(--sky-light)" opacity=".065">
  {Array.from({length:30},(_,i)=><path key={i} d={`M-440 ${i*29-440} Q-175 ${i*29-520} 20 ${i*29-431} T440 ${i*29-375}`}/>)}
  </g>
- <path d="M-420 0 A420 420 0 0 1 0 -420" stroke={sky.hue} strokeOpacity=".64" strokeWidth="1.5"/>
- <path d="M-660 0 A660 166 0 0 0 660 0" stroke={sky.hue} strokeOpacity=".36" strokeWidth="1.2"/>
+ <path d="M-420 0 A420 420 0 0 1 0 -420" stroke="var(--sky-light)" strokeOpacity=".64" strokeWidth="1.5"/>
+ <path d="M-660 0 A660 166 0 0 0 660 0" stroke="var(--sky-light)" strokeOpacity=".36" strokeWidth="1.2"/>
  </g>
- <g stroke={sky.hue} opacity=".16"><path d="M0 760 Q720 465 1450 790"/><path d="M0 787 Q720 498 1450 822" strokeDasharray="1 8"/><path d="M0 822 Q720 535 1450 858"/></g>
+ <g stroke="var(--sky-light)" opacity=".16"><path d="M0 760 Q720 465 1450 790"/><path d="M0 787 Q720 498 1450 822" strokeDasharray="1 8"/><path d="M0 822 Q720 535 1450 858"/></g>
  <rect width="1440" height="900" fill={"url(#"+id+"veil)"}/>
  </svg><div className="atlas-sky-vignette"/>
  </div>;

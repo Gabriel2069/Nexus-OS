@@ -48,7 +48,7 @@ try {
       serviceWorkers: "block",
     });
     await context.addInitScript(({ theme }) => {
-      localStorage.setItem("nexus-theme", theme);
+      localStorage.setItem("nexos-theme-mode", theme);
       localStorage.setItem("nexos-atmosphere", "paused");
       localStorage.setItem("nexos-atlas-sidebar", "open");
       localStorage.setItem("nexos-atlas-mobile-dock", "open");
@@ -121,6 +121,16 @@ try {
     assert.ok(page.url().endsWith("/nex"));
     assert.ok(await page.evaluate(()=>scrollY)<5,"station navigation returns directly to top");
     await page.screenshot({path:out+"/motion-nex.jpg",type:"jpeg",quality:85,animations:"disabled"});
+    await page.emulateMedia({colorScheme:"light"});
+    await page.waitForFunction(()=>document.documentElement.dataset.theme==="light");
+    assert.equal(await page.locator("html").getAttribute("data-theme-mode"),"system");
+    await page.emulateMedia({colorScheme:"dark"});
+    await page.waitForFunction(()=>document.documentElement.dataset.theme==="dark");
+    await page.getByRole("button",{name:/Aparência automática.*Alternar aparência/}).first().click();
+    await page.waitForFunction(()=>document.documentElement.dataset.themeMode==="light");
+    await page.emulateMedia({colorScheme:"dark"});
+    assert.equal(await page.locator("html").getAttribute("data-theme"),"light");
+    results.push({variant:"adaptive-theme",path:"system/manual",status:"rendered",overflow:0});
     results.push({variant:"normal-motion",path:"navigation",status:"rendered",overflow:0});
   } catch(error) { failures.push({variant:"normal-motion",path:"navigation",error:String(error)}); }
   finally { await animated.close(); }
