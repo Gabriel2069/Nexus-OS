@@ -22,6 +22,7 @@ export function SurfaceCard({
   useEffect(() => {
     const node = ref.current;
     if (!node) return;
+    if (!node.matches(".execution-workbench, .nex-dialogue, .inbox-capture-card, .today-now-card, .focus-console, .entity-inspector")) return;
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     const transparency = matchMedia("(prefers-reduced-transparency: reduce)");
     let frame = 0,
@@ -84,7 +85,7 @@ export function SurfaceCard({
       className={`surface-card tone-${tone} ${className}`}
       style={style}
     >
-      <CosmicTexture />
+      {/execution-workbench|nex-dialogue|inbox-capture-card|today-now-card|focus-console|entity-inspector/.test(className) && <CosmicTexture />}
       {(eyebrow || title || action) && (
         <header className="surface-card__header">
           <div>

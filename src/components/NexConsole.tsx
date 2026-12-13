@@ -4,6 +4,7 @@ import { NexMacBridge } from "./NexMacBridge";
 import { NexFlightDeck } from "./NexFlightDeck";
 import { NexBriefing } from "./NexBriefing";
 import { GlassOptics } from "./GlassOptics";
+import { FlightArchitecture } from "./FlightArchitecture";
 import { NexOperationCard } from "./NexInstruments";
 import { nexAreas } from "../lib/nex-tools";
 import { useEffect, useRef, useState } from "react";
@@ -135,8 +136,8 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
     <div className={`nex-console ${compact ? "nex-console--compact" : ""}`} data-view={compact ? "cockpit" : view}>
       <header className="nex-heading">
         <div className="nex-heading__title">
-          <span className="eyebrow">NexOS Intelligence</span>
-          <h1>N.E.X</h1>
+          <span className="eyebrow">Observatório pessoal / inteligência</span>
+          <h1>N.E.X <span className="nex-title-sub">Central de comando</span></h1>
         </div>
         <div className="nex-flight-clock">
           <time dateTime={time.toISOString()}>
@@ -182,7 +183,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
       <div className="nex-workspace">
         <aside className="nex-command-rail" aria-label="Seu contexto no NexOS">
           <section className="nex-live-block">
-            <span className="eyebrow">Operação / sessão</span>
+            <span className="eyebrow">01 / Sessão</span>
             <div className="nex-connection-line">
               <i data-connected={nex.useAI} />
               <span>Motor</span>
@@ -197,7 +198,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
             <button className="text-button" onClick={() => nex.showWindows(false)}>Recolher janelas</button>
           </section>
           <section className="nex-live-block">
-            <span className="eyebrow">Contexto da conversa</span>
+            <span className="eyebrow">02 / Contexto</span>
             <label className="nex-field">
               Área
               <select
@@ -237,7 +238,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
             </button>
           </section>
           <section className="nex-live-block">
-            <span className="eyebrow">Conexões</span>
+            <span className="eyebrow">03 / Conexões</span>
             <div className="nex-connection-line">
               <i data-connected={!!nex.status?.google} />
               <span>Google</span>
@@ -251,8 +252,10 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
             </button>
           </section>
         </aside>
-        <section className="nex-core-card" aria-label="Núcleo N.E.X">
+        <section className="nex-core-card" aria-label="Núcleo N.E.X" data-phase={listening ? "listening" : speaking ? "speaking" : nex.busy ? nex.phase.includes("Executando") ? "acting" : "thinking" : "idle"}>
           {!compact && <><GlassOptics /><div className="nex-stage-label"><span><Radio size={12} /> CENTRAL / N.E.X</span><span><ShieldCheck size={12} /> {nex.useAI ? "IA opcional" : "Motor local"}</span></div></>}
+          <div className="nex-stage-assembly">
+          {!compact && <FlightArchitecture />}
           <NexOrbitalCore
             state={
               listening
@@ -267,10 +270,12 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
             }
             coreRef={coreRef}
           />
+          {!compact && <NexFlightDeck disabled={nex.busy || voice.active || listening} run={(command) => void nex.send(command)} />}
+          </div>
           <div className="nex-core-identity">
             <span className="eyebrow">Inteligência pessoal</span>
             <h2>N.E.X</h2>
-            <p role="status">{state}</p>
+            <p className="nex-phase-label" role="status"><i aria-hidden="true" />{state}</p>
           </div>
 
           <div className="nex-state" role="status">
@@ -308,12 +313,11 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
           >
             <Layers3 size={15} /> Comandos e janelas
           </button>
-          {!compact && <NexFlightDeck disabled={nex.busy || voice.active || listening} run={(command) => void nex.send(command)} /> }
         </section>
 
         <SurfaceCard
           className="nex-dialogue"
-          title={view === "stage" ? "Transmissão" : "Conversa"}
+          title={view === "conversation" ? "Conversa" : "Transmissão"}
           action={
             <button
               className="icon-button"
@@ -334,8 +338,9 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
           >
             {!nex.messages.length && (
               <div className="nex-empty">
-                <Radio size={22} />
-                <h2>Estou aqui.</h2>
+                <div className="nex-transmission-mark" aria-hidden="true"><Radio size={27} /><i /><i /><i /></div>
+                <span className="eyebrow">Canal de transmissão</span>
+                <h2>O que vamos realizar?</h2>
                 <p>
                   Fale comigo ou escreva. Os comandos locais abrem janelas;
                   ações pedem confirmação. IA é opcional.

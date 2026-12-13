@@ -61,3 +61,7 @@ Planejamento, Hoje e o desktop N.E.X usam a mesma bancada: tempo disponível, li
 ## A09 — acabamento e descoberta
 
 Menu móvel separa captura e recolhimento, com presença interrompível e estados de acesso imediatos. A biblioteca de comandos N.E.X é pesquisável e pede o conteúdo pessoal antes de preparar ações; não executa exemplos de criação. Rotinas abre o registro exato e informa a próxima etapa. Refração de luz fica em uma camada própria do card, acionada por ponteiro de mouse e limitada a um frame pendente, sem transformar texto ou animar blur. Temas e alternativas estáticas preservados. [Revisão e limites](docs/design/A09_REVIEW.md).
+
+## A14 · Flight Deck / observatório cinematográfico
+
+Direção autorizada para substituir a repetição de cards: vazio grafite-azulado, metal óptico, tipografia editorial, luz seletiva. N.E.X passa a uma arquitetura palco/transmissão/linha de contexto; nove instrumentos locais em cinturão funcional, com grade em telas estreitas. Órbitas e núcleo reagem a estados reais; delta temporal suavizado, cadência ociosa reduzida. Mantidos estrela, relógio de Foco, dados, controles, navegação, permissões e fallback de transparência. Não equivale a aprovação estética nem a QA em navegador.

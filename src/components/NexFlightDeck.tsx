@@ -21,12 +21,13 @@ export function NexFlightDeck({
 }) {
   return (
     <section className="nex-flight-deck" aria-label="Instrumentos rápidos do N.E.X">
-      <span className="eyebrow">Instrumentos locais</span>
+      <span className="eyebrow nex-flight-deck__label">Instrumentos locais</span>
       <div className="nex-flight-deck__grid">
-        {instruments.map(({ label, command, Icon }) => (
+        {instruments.map(({ label, command, Icon }, index) => (
           <button key={command} type="button" disabled={disabled} onClick={() => run(command)}>
+            <span className="nex-instrument-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
             <Icon size={19} aria-hidden="true" />
-            <span>{label}</span>
+            <span className="nex-instrument-name">{label}</span>
           </button>
         ))}
       </div>

@@ -46,6 +46,7 @@ export function CosmicEnvironment() {
         data-ambient
       />
       <div className="nexos-environment__galaxy" />
+      <svg className="nexos-horizon" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none"><g stroke="currentColor"><path d="M-200 1000 Q720 -120 1640 1000" opacity=".35"/><path d="M-100 1000 Q720 30 1540 1000" opacity=".24"/><path d="M-400 870 Q720 -280 1840 870" opacity=".18" strokeDasharray="3 12"/><path d="M0 785H1440 M0 802H1440" opacity=".15"/></g></svg>
       <svg className="nexos-star-chart" viewBox="0 0 1440 900" fill="none">
         <path d="M872 78 939 148 1052 117 1154 223 1290 181M37 636 94 701 198 670 263 764" />
         <g>

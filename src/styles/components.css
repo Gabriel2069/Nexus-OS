@@ -5489,10 +5489,8 @@ select:focus-visible {
   padding: var(--card-pad);
   isolation: isolate;
   overflow: hidden;
-  background: var(--material-strong);
-  box-shadow:
-    inset 0 1px var(--nx-glass-highlight),
-    0 5px 18px color-mix(in srgb, var(--nx-glass-shadow) 55%, transparent);
+  background: linear-gradient(155deg, color-mix(in srgb,var(--panel2) 29%,var(--panel)), var(--material-strong) 42%);
+  box-shadow: inset 0 1px var(--nx-glass-highlight), 0 4px 18px color-mix(in srgb,var(--nx-glass-shadow) 32%,transparent);
 }
 /* Optical feedback has its own layer; never transform or blur reading content. */
 .surface-card > .visor-texture::after {
@@ -6118,7 +6116,8 @@ html[data-atmosphere="paused"] .surface-card > .visor-texture::after {
   align-items: center;
   justify-content: space-between;
   gap: 28px;
-  padding: 4px 0 8px;
+  padding: 12px 0 20px;
+  border-bottom: 1px solid var(--deck-hairline);
 }
 .orbital-heading > div {
   min-width: 0;
@@ -6129,7 +6128,7 @@ html[data-atmosphere="paused"] .surface-card > .visor-texture::after {
   color: var(--muted);
 }
 .orbital-heading h1 {
-  font: 500 34px/1.15 var(--nx-heading);
+  font: 500 clamp(30px, 4vw, 48px)/1.05 var(--nx-heading);
   letter-spacing: -0.05em;
   margin: 12px 0;
 }
@@ -6551,11 +6550,13 @@ html[data-atmosphere="paused"] .surface-card > .visor-texture::after {
 }
 .nex-workspace {
   display: grid;
-  grid-template-columns: 184px minmax(260px, 1fr) minmax(270px, 340px);
-  gap: 12px;
+  grid-template-columns: minmax(0, 1.8fr) minmax(300px, 1fr);
+  gap: 14px;
   align-items: stretch;
-  min-height: 610px;
-  height: clamp(640px, calc(100dvh - 145px), 850px);
+  min-height: 0;
+  height: auto;
+  grid-template-areas: "core dialogue" "rail rail";
+  grid-template-rows: minmax(640px, auto) auto;
 }
 .nex-core-card {
   position: relative;
@@ -6567,12 +6568,14 @@ html[data-atmosphere="paused"] .surface-card > .visor-texture::after {
   justify-content: center;
   gap: 8px;
   text-align: center;
-  padding: 36px 16px 16px;
+  padding: 42px 16px 18px;
   isolation: isolate;
   border: 1px solid var(--nx-glass-border);
-  border-radius: 24px;
-  background: radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--cyan) 10%, transparent), transparent 59%), radial-gradient(ellipse at 10% 100%, color-mix(in srgb, var(--violet) 8%, transparent), transparent 55%), var(--material);
-  box-shadow: inset 0 1px var(--nx-glass-highlight);
+  border-radius: 32px 32px 22px 22px;
+  background: radial-gradient(ellipse at 50% 38%,color-mix(in srgb,var(--blue) 11%,transparent),transparent 54%), linear-gradient(155deg,var(--deck-metal),var(--panel) 65%);
+  box-shadow: inset 0 1px var(--nx-glass-highlight), 0 18px 48px var(--nx-glass-shadow);
+  grid-area: core;
+  container-type: inline-size;
 }
 .nex-flight-clock {
   display: flex;
@@ -6640,13 +6643,14 @@ html[data-atmosphere="paused"] .surface-card > .visor-texture::after {
   --nex-energy: 0;
   --core-light: var(--nx-photon);
   position: relative;
-  width: min(100%, 400px, 37vh);
+  width: min(100%, 420px);
   aspect-ratio: 1;
   display: grid;
   place-items: center;
   isolation: isolate;
   color: var(--core-light);
   flex: 0 1 auto;
+  z-index: 1;
 }
 .nex-orbital-core[data-state="listening"],
 .nex-orbital-core[data-state="speaking"] {
@@ -6666,7 +6670,7 @@ html[data-atmosphere="paused"] .surface-card > .visor-texture::after {
   animation: nex-core-orbit 38s linear infinite;
 }
 .nex-orbital-sphere {
-  width: 10%;
+  width: 14%;
   aspect-ratio: 1;
   border-radius: 50%;
   border: 1px solid var(--hairline);
@@ -6702,10 +6706,15 @@ html[data-atmosphere="paused"] .surface-card > .visor-texture::after {
   min-width: 0;
   display: grid;
   align-content: start;
-  gap: 20px;
-  overflow-y: auto;
+  gap: 0;
+  overflow-y: visible;
   scrollbar-width: thin;
-  padding-right: 4px;
+  padding-right: 0;
+  grid-area: rail;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  background: var(--material);
 }
 .nex-command-areas {
   display: grid;
@@ -6808,9 +6817,12 @@ html[data-atmosphere="paused"] .surface-card > .visor-texture::after {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  padding: 14px;
-  border-radius: 16px;
+  padding: 20px;
+  border-radius: 22px;
   box-shadow: inset 0 1px var(--nx-glass-highlight);
+  grid-area: dialogue;
+  max-height: min(850px, 84dvh);
+  min-height: 580px;
 }
 .nex-messages {
   min-height: 0;
@@ -6824,7 +6836,7 @@ html[data-atmosphere="paused"] .surface-card > .visor-texture::after {
   scrollbar-width: thin;
 }
 .nex-empty {
-  padding: 20px 4px;
+  padding: 30px 2px;
   display: grid;
   justify-items: start;
   gap: 10px;
@@ -6862,15 +6874,18 @@ html[data-atmosphere="paused"] .surface-card > .visor-texture::after {
 }
 .nex-message {
   padding: 12px;
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--panel) 45%, transparent);
-  border: 1px solid var(--hairline);
+  border-radius: 0 14px 14px 0;
+  background: transparent;
+  border: 0;
   overflow-wrap: anywhere;
   font-size: 13px;
+  border-left: 1px solid var(--deck-hairline);
 }
 .nex-message--user {
   margin-left: 12%;
-  background: var(--material);
+  background: var(--deck-metal);
+  border-radius: 14px 14px 3px 14px;
+  border-left: 0;
 }
 .nex-message p {
   white-space: pre-wrap;
@@ -6890,6 +6905,8 @@ html[data-atmosphere="paused"] .surface-card > .visor-texture::after {
   display: grid;
   gap: 8px;
   margin-top: 12px;
+  border-top: 1px solid var(--hairline);
+  padding-top: 12px;
 }
 .nex-compose textarea,
 .nex-console .nex-field textarea {
@@ -7104,10 +7121,10 @@ html[data-atmosphere="paused"] .nex-orbital-sphere__light {
 }
 .nex-live-block {
   min-width: 0;
-  border: 1px solid var(--hairline);
-  border-radius: 16px;
-  padding: 12px;
-  background: var(--material-strong);
+  border: 0;
+  border-radius: 0;
+  padding: 16px;
+  background: transparent;
 }
 .nex-live-block > .eyebrow {
   color: var(--muted);
@@ -7708,6 +7725,8 @@ html[data-atmosphere="paused"] .nex-orbital-sphere__light {
 }
 .nex-console--compact .nex-workspace {
   height: 540px;
+  grid-template-areas: "core dialogue";
+  grid-template-rows: minmax(0,1fr);
   grid-template-columns: minmax(220px, 1fr) minmax(260px, 1fr);
 }
 .nex-console--compact .nex-command-rail {
@@ -7730,10 +7749,7 @@ html[data-atmosphere="paused"] .nex-orbital-sphere__light {
 }
 @media (max-width: 1190px) {
   .nex-workspace {
-    grid-template-columns: minmax(250px, 1fr) minmax(270px, 1fr);
-  }
-  .nex-command-rail {
-    display: none;
+    grid-template-columns: minmax(0, 1.5fr) minmax(270px, 1fr);
   }
 }
 @media (max-width: 700px) {
@@ -7742,6 +7758,8 @@ html[data-atmosphere="paused"] .nex-orbital-sphere__light {
     min-height: 0;
     height: auto;
     grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "core" "dialogue" "rail";
+    grid-template-rows: auto;
     gap: 14px;
   }
   .nex-core-card {
@@ -8098,13 +8116,14 @@ html[data-atmosphere="paused"] .nex-orbital-sphere__light {
 }
 .nex-console[data-view="conversation"] .nex-workspace {
   grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "dialogue" "rail";
+  grid-template-rows: auto;
 }
-.nex-console[data-view="conversation"] .nex-command-rail,
 .nex-console[data-view="conversation"] .nex-core-card {
   display: none;
 }
 .nex-flight-deck {
-  width: min(100%, 380px);
+  width: 100%;
   margin-top: 4px;
   display: grid;
   gap: 7px;
@@ -8115,17 +8134,20 @@ html[data-atmosphere="paused"] .nex-orbital-sphere__light {
   gap: 5px;
 }
 .nex-flight-deck__grid button {
-  display: grid;
+  display: flex;
   place-items: center;
-  gap: 4px;
+  gap: 7px;
   min-height: 44px;
-  padding: 5px 3px;
-  border-radius: 12px;
+  padding: 8px;
+  border-radius: 9px 14px 14px 9px;
   border: 1px solid var(--hairline);
-  background: var(--nx-glass-bg-strong);
+  background: linear-gradient(120deg,var(--deck-metal),var(--material));
   color: var(--text);
   font: inherit;
-  font-size: 10px;
+  font-size: 11px;
+  justify-content: flex-start;
+  text-align: left;
+  min-width: 0;
 }
 .nex-flight-deck__grid button svg {
   color: var(--cyan);
@@ -8243,11 +8265,12 @@ html[data-atmosphere="paused"] .nex-orbital-sphere__light {
   min-width: 0;
   padding: 12px;
   text-align: left;
-  border: 1px solid var(--hairline);
-  border-radius: 14px;
-  background: var(--material);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   color: var(--text);
   font: inherit;
+  border-left: 1px solid var(--hairline);
 }
 .nex-briefing__grid button > svg {
   color: var(--cyan);
@@ -8327,14 +8350,12 @@ html[data-atmosphere="paused"] .nex-orbital-sphere__light {
   color: var(--nx-photon);
 }
 .nex-console[data-view="stage"] .nex-workspace {
-  grid-template-columns: minmax(300px, 1.7fr) minmax(280px, 1fr);
-  height: clamp(660px, calc(100dvh - 100px), 940px);
-}
-.nex-console[data-view="stage"] .nex-command-rail {
-  display: none;
+  grid-template-columns: minmax(0, 2.1fr) minmax(280px, 1fr);
+  height: auto;
+  grid-template-rows: minmax(680px, auto) auto;
 }
 .nex-console[data-view="stage"] .nex-orbital-core {
-  width: min(100%, 530px, 43vh);
+  width: min(100%, 490px);
 }
 .nex-console[data-view="stage"] .nex-core-card {
   background: radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--cyan) 13%, transparent), transparent 58%), var(--material);
@@ -8472,6 +8493,7 @@ html[data-atmosphere="paused"] .nex-orbital-sphere__light {
 @media (max-width: 700px) {
   .nex-console[data-view="stage"] .nex-workspace {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
     height: auto;
   }
   .nex-console[data-view="stage"] .nex-orbital-core {
@@ -8509,3 +8531,53 @@ html[data-atmosphere="paused"] .nex-orbital-sphere__light {
 .nex-readout-progress > div[role="progressbar"] { height:7px; border-radius:6px; background:var(--panel2); overflow:hidden; }
 .nex-readout-progress > div[role="progressbar"] > span { display:block; height:100%; background:linear-gradient(90deg,var(--violet),var(--nx-photon)); border-radius:6px; }
 .nex-readout-due { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--muted); }
+
+/* A14: Flight Deck spatial assembly. */
+.nex-title-sub { display:block; font:400 12px var(--nx-body); color:var(--muted); letter-spacing:0; margin-top:5px; }
+.nex-stage-assembly { position:relative; width:100%; min-width:0; display:grid; justify-items:center; gap:12px; isolation:isolate; }
+.nex-flight-architecture { position:absolute; inset:0; width:100%; height:100%; color:var(--deck-accent); pointer-events:none; opacity:.8; z-index:-1; }
+.nex-stage-assembly .nex-orbital-core { margin-block:10px; }
+.nex-instrument-index { font:500 9px var(--nx-display); color:var(--muted); font-variant-numeric:tabular-nums; flex:none; }
+.nex-instrument-name { min-width:0; overflow-wrap:anywhere; }
+.nex-flight-deck__grid button svg { flex:none; width:16px; }
+.nex-flight-deck__grid button:hover:not(:disabled) { background:color-mix(in srgb,var(--cyan) 9%,var(--panel)); }
+.nex-phase-label { display:inline-flex; align-items:center; justify-content:center; gap:8px; font-size:13px; color:var(--text); }
+.nex-phase-label i { width:7px; height:7px; border-radius:50%; background:var(--muted); box-shadow:0 0 0 3px var(--hairline); }
+.nex-core-card[data-phase="listening"] .nex-phase-label i,.nex-core-card[data-phase="speaking"] .nex-phase-label i { background:var(--cyan); }
+.nex-core-card[data-phase="thinking"] .nex-phase-label i { background:var(--violet); }
+.nex-core-card[data-phase="acting"] .nex-phase-label i { background:var(--amber); }
+.nex-transmission-mark { display:flex; align-items:center; gap:4px; color:var(--deck-accent); }
+.nex-transmission-mark i { width:2px; height:12px; border-radius:4px; background:currentColor; opacity:.4; }
+.nex-transmission-mark i:nth-child(3) { height:22px; opacity:.7; }
+.nex-transmission-mark i:nth-child(4) { height:8px; }
+.nex-dialogue .nex-empty h2 { font:500 clamp(20px,2.6vw,29px)/1.1 var(--nx-heading); letter-spacing:-.05em; }
+.nex-command-rail > .nex-live-block + .nex-live-block { border-left:1px solid var(--hairline); }
+.nex-console--compact .nex-dialogue { min-height:0; max-height:none; }
+.nex-console--compact .nex-core-card { padding:14px; }
+.nex-console--compact .nex-orbital-core { width:min(100%,260px); }
+@container (min-width: 560px) {
+  .nex-stage-assembly { min-height:440px; align-items:center; padding-inline:116px; }
+  .nex-flight-deck { position:absolute; inset:0; margin:0; pointer-events:none; display:block; }
+  .nex-flight-deck__label { position:absolute; bottom:60px; left:50%; transform:translateX(-50%); white-space:nowrap; }
+  .nex-flight-deck__grid { position:absolute; inset:18px 0 0; grid-template-columns:repeat(2, minmax(0,112px)); grid-template-rows:repeat(3,1fr) auto; justify-content:space-between; align-items:center; }
+  .nex-flight-deck__grid button { pointer-events:auto; min-height:50px; }
+  .nex-flight-deck__grid button:nth-child(1) { grid-column:1; grid-row:1; }
+  .nex-flight-deck__grid button:nth-child(2) { grid-column:1; grid-row:2; }
+  .nex-flight-deck__grid button:nth-child(3) { grid-column:1; grid-row:3; }
+  .nex-flight-deck__grid button:nth-child(4) { grid-column:2; grid-row:1; }
+  .nex-flight-deck__grid button:nth-child(5) { grid-column:2; grid-row:2; }
+  .nex-flight-deck__grid button:nth-child(6) { grid-column:2; grid-row:3; }
+  .nex-flight-deck__grid button:nth-child(7) { grid-column:1; grid-row:4; }
+  .nex-flight-deck__grid button:nth-child(8) { grid-column:2; grid-row:4; }
+  .nex-flight-deck__grid button:nth-child(9) { grid-column:1/-1; grid-row:4; justify-self:center; width:112px; }
+  .nex-stage-assembly .nex-orbital-core { margin:0 0 42px; }
+}
+@media(max-width:700px) {
+  .nex-command-rail { grid-template-columns:1fr; }
+  .nex-command-rail > .nex-live-block + .nex-live-block { border-left:0; border-top:1px solid var(--hairline); }
+  .nex-dialogue { min-height:450px; max-height:none; }
+  .nex-stage-assembly .nex-orbital-core { width:min(100%,300px); }
+  .nex-flight-architecture { opacity:.4; }
+  .nex-instrument-index { display:none; }
+}
+@media(max-width:420px) { .nex-flight-deck__grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }

@@ -42,6 +42,7 @@ export function NexHologram({
       frame = 0,
       last = 0,
       angle = 0,
+      velocity = 1.1,
       visible = true,
       color = "#f0faff";
     const moving = () =>
@@ -182,11 +183,13 @@ export function NexHologram({
         frame = 0;
         return;
       }
-      if (now - last >= 33) {
+      const active = phase.current !== "idle";
+      if (now - last >= (active ? 33 : 50)) {
         const dt = last ? (now - last) / 1000 : .033;
         const speed = phase.current === "thinking" || phase.current === "acting" ? 4 : phase.current === "listening" || phase.current === "speaking" ? 2.3 : 1.1;
-        angle = advanceOrbit(angle, dt, speed);
-        for (const satellite of satellites) satellite.angle = advanceOrbit(satellite.angle, dt, satellite.speed * (speed / 1.1));
+        velocity += (speed - velocity) * Math.min(1, dt * 4);
+        angle = advanceOrbit(angle, dt, velocity);
+        for (const satellite of satellites) satellite.angle = advanceOrbit(satellite.angle, dt, satellite.speed * (velocity / 1.1));
         draw();
         last = now;
       }
