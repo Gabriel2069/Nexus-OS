@@ -8,6 +8,7 @@ export type NexWindowBody =
   | { kind: "proposal"; proposalId: string }
   | { kind: "help" }
   | { kind: "plan"; minutes: number; projectId?: string }
+  | { kind: "weeklyPlan"; minutes: number }
   | { kind: "google"; service: string; resource: string }
   | { kind: "compose"; area: string };
 export type NexWindow = {
@@ -85,13 +86,15 @@ export function addNexWindow(
         title:
           (previous.body.kind === "data" && next.body.kind === "data") ||
           (previous.body.kind === "plan" && next.body.kind === "plan") ||
-          (previous.body.kind === "memory" && next.body.kind === "memory")
+          (previous.body.kind === "memory" && next.body.kind === "memory") ||
+          (previous.body.kind === "weeklyPlan" && next.body.kind === "weeklyPlan")
             ? next.title
             : previous.title,
         body:
           (previous.body.kind === "data" && next.body.kind === "data") ||
           (previous.body.kind === "plan" && next.body.kind === "plan") ||
-          (previous.body.kind === "memory" && next.body.kind === "memory")
+          (previous.body.kind === "memory" && next.body.kind === "memory") ||
+          (previous.body.kind === "weeklyPlan" && next.body.kind === "weeklyPlan")
             ? next.body
             : previous.body,
         minimized: false,
