@@ -15,7 +15,7 @@ jobs:
   demo-browser:
     # Standard hosted runner, public repository. No external service or production deployment.
     if: github.event.repository.private == false
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
