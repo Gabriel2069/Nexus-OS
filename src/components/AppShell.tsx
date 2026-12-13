@@ -19,6 +19,7 @@ import { Sidebar } from "./Sidebar";
 import { Topbar } from "./Topbar";
 import { CosmicEnvironment } from "./CosmicEnvironment";
 import { emitUI } from "../lib/ui-events";
+import { flightSector } from "../lib/flight-sectors";
 
 type AppShellProps = PropsWithChildren<{ pathname: string }>;
 type IOSNavigator = Navigator & { standalone?: boolean };
@@ -84,6 +85,7 @@ export function AppShell({ pathname, children }: AppShellProps) {
           id="nexos-content"
           tabIndex={-1}
           className="page-content"
+          data-flight-sector={flightSector(pathname)[2]}
           key={pathname}
         >
           <NexModuleBridge pathname={pathname} />

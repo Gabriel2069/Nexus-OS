@@ -15,6 +15,7 @@ import { useNexus } from "../context/NexusContext";
 import { isCurrentDestination, navigation } from "../data/navigation";
 import { AppearanceControls } from "./AppearanceControls";
 import { emitUI } from "../lib/ui-events";
+import { flightSector } from "../lib/flight-sectors";
 
 type InstallPromptEvent = Event & {
   prompt: () => Promise<void>;
@@ -68,6 +69,7 @@ export function Topbar({ pathname }: TopbarProps) {
           data-motion="route-context"
         >
           <small>{route.group}</small>
+          <span className="flight-coordinate" aria-hidden="true">{flightSector(pathname)[0]}</span>
           <strong key={route.label} className="route-label-enter">
             {route.label}
           </strong>

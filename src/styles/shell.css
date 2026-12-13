@@ -26,8 +26,8 @@
   display: flex;
   flex-direction: column;
   padding: 16px 10px 12px;
-  border-right: 1px solid var(--hairline);
-  background: var(--nx-glass-bg);
+  border-right: 1px solid var(--deck-hairline);
+  background: linear-gradient(170deg, color-mix(in srgb, var(--panel2) 82%, transparent), var(--nx-glass-bg) 38%);
   backdrop-filter: blur(var(--nx-glass-blur)) saturate(var(--nx-glass-sat));
   -webkit-backdrop-filter: blur(var(--nx-glass-blur)) saturate(var(--nx-glass-sat));
   box-shadow:
@@ -103,7 +103,7 @@
   min-height: 44px;
   width: 100%;
   border: 1px solid transparent;
-  border-radius: 11px;
+  border-radius: 12px;
   padding: 6px 8px;
   text-align: left;
   background: transparent;
@@ -122,7 +122,7 @@
   width: 24px;
   height: 24px;
   border-radius: 9px;
-  background: color-mix(in srgb, currentColor 7%, transparent);
+  background: transparent;
   transition:
     translate var(--nx-motion-ui),
     box-shadow var(--nx-motion-ui),
@@ -136,8 +136,8 @@
 .nav-item--active {
   color: var(--text);
   border-color: var(--nx-glass-border);
-  background: linear-gradient(135deg, color-mix(in srgb, var(--text) 9%, var(--panel)), color-mix(in srgb, var(--cyan) 6%, var(--panel)));
-  box-shadow: inset 0 1px var(--nx-glass-highlight), 0 3px 10px var(--nx-glass-shadow);
+  background: linear-gradient(110deg, color-mix(in srgb,var(--cyan) 13%,var(--panel)), var(--material));
+  box-shadow: inset 0 1px var(--nx-glass-highlight), 0 4px 10px var(--nx-glass-shadow);
 }
 .nav-item--active .nav-item__icon {
   box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 18%, transparent);
@@ -155,7 +155,7 @@
 .nav-item--active .nav-item__active-light {
   opacity: 1;
   background: var(--nx-photon);
-  box-shadow: 0 0 12px var(--nx-photon-glow);
+  box-shadow: 0 0 7px var(--nx-photon-glow);
 }
 .sidebar__collapse {
   margin-top: auto;
@@ -193,7 +193,7 @@
   min-height: 56px;
   padding: 6px var(--nx-gutter);
   border-bottom: 1px solid var(--hairline);
-  background: var(--nx-glass-bg);
+  background: linear-gradient(180deg, var(--nx-glass-bg-strong), var(--nx-glass-bg));
   backdrop-filter: blur(var(--nx-glass-blur)) saturate(var(--nx-glass-sat));
   -webkit-backdrop-filter: blur(var(--nx-glass-blur)) saturate(var(--nx-glass-sat));
   box-shadow:
@@ -934,3 +934,13 @@ html.nexus-standalone .topbar {
   border-color: var(--hairline);
   box-shadow: inset 0 1px var(--nx-glass-highlight);
 }
+
+.sidebar-brand-coordinate { display:block; margin-top:8px; font:500 9px var(--nx-display); letter-spacing:.17em; color:var(--muted); font-style:normal; }
+.flight-coordinate { font:500 10px var(--nx-display); font-variant-numeric:tabular-nums; color:var(--muted); padding:4px 6px; border:1px solid var(--hairline); border-radius:6px; }
+.page-content[data-flight-sector="central"] { --deck-accent:var(--nx-photon); }
+.page-content[data-flight-sector="time"] { --deck-accent:var(--cyan); }
+.page-content[data-flight-sector="work"] { --deck-accent:var(--blue); }
+.page-content[data-flight-sector="life"] { --deck-accent:var(--violet); }
+.page-content[data-flight-sector="data"] { --deck-accent:var(--amber); }
+.page-content[data-flight-sector="knowledge"] { --deck-accent:var(--green); }
+@media(max-width:600px) { .flight-coordinate { display:none; } }

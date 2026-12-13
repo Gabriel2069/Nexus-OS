@@ -7,12 +7,18 @@
 .projects-metrics {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: 0;
+  border: 1px solid var(--deck-hairline);
+  border-radius: 18px;
 }
 .projects-metrics > .surface-card {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
 .projects-metrics > .surface-card > span:not(.visor-texture),
 .projects-metrics small {
@@ -315,3 +321,6 @@
     justify-self: start;
   }
 }
+
+.projects-metrics > .surface-card + .surface-card {border-left:1px solid var(--hairline);}
+@media(max-width:700px){.projects-metrics > .surface-card + .surface-card {border-left:0;border-top:1px solid var(--hairline);}}

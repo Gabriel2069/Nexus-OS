@@ -34,6 +34,7 @@
 }
 .focus-console {
   text-align: center;
+  background: radial-gradient(ellipse at 50% 42%, color-mix(in srgb,var(--cyan) 8%,transparent),transparent 60%),var(--material);
 }
 .focus-clock__ring {
   --progress: 0deg;

@@ -45,6 +45,8 @@
 .calendar-grid {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-radius: 9px;
+  background: var(--material);
 }
 .calendar-weekdays span {
   padding: 10px 2px;

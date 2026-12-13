@@ -12,7 +12,7 @@
   padding: 4px 0 8px;
 }
 .now-heading h1 {
-  font: 500 32px/1.1 var(--nx-heading);
+  font: 500 clamp(30px,4.5vw,50px)/1.05 var(--nx-heading);
   letter-spacing: -0.055em;
   margin-top: 10px;
 }
@@ -43,19 +43,15 @@
   position: relative;
   overflow: hidden;
   border: 1px solid var(--nx-visor-rim);
-  border-radius: 18px;
-  background: linear-gradient(
-    115deg,
-    color-mix(in srgb, var(--panel) 82%, transparent),
-    color-mix(in srgb, var(--violet) 6%, var(--nx-glass-bg))
-  );
+  border-radius: 26px;
+  background: radial-gradient(ellipse at 87% 40%,color-mix(in srgb,var(--blue) 18%,transparent),transparent 50%),linear-gradient(120deg,var(--material-strong),var(--deck-metal));
   box-shadow:
     inset 0 1px var(--nx-glass-highlight),
     0 24px 60px var(--nx-glass-shadow);
 }
 .now-stage__main {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 170px;
+  grid-template-columns: minmax(0,1fr) minmax(170px, .45fr);
   gap: 24px;
   align-items: center;
   padding: 24px;

@@ -75,7 +75,7 @@
   padding: 36px;
   border-radius: 28px;
   border: 1px solid var(--nx-glass-border);
-  background: var(--nx-glass-bg-strong);
+  background: linear-gradient(145deg,var(--deck-metal),var(--material-strong) 62%);
   backdrop-filter: blur(var(--nx-glass-blur)) saturate(var(--nx-glass-sat));
   -webkit-backdrop-filter: blur(var(--nx-glass-blur));
   box-shadow:

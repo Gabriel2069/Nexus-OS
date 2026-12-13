@@ -7,7 +7,9 @@
 .mission-context-strip {
   display: grid;
   grid-template-columns: 1.6fr 1fr 1fr;
-  gap: 16px;
+  gap: 0;
+  border: 1px solid var(--deck-hairline);
+  border-radius: 18px;
 }
 .mission-context-strip button {
   display: grid;
@@ -16,9 +18,9 @@
   padding: 20px;
   text-align: left;
   color: var(--text);
-  border: 1px solid var(--hairline);
-  border-radius: 18px;
-  background: var(--nx-visor-bg);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
 .mission-context-strip span,
 .mission-context-strip small {
@@ -376,3 +378,6 @@
     padding: 22px;
   }
 }
+
+.mission-context-strip button + button { border-left:1px solid var(--hairline); }
+@media(max-width:700px){.mission-context-strip button + button {border-left:0;border-top:1px solid var(--hairline);}}
