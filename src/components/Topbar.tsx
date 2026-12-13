@@ -68,11 +68,9 @@ export function Topbar({ pathname }: TopbarProps) {
           aria-label="Local atual"
           data-motion="route-context"
         >
-          <small>{route.group}</small>
-          <span className="flight-coordinate" aria-hidden="true">{flightSector(pathname)[0]}</span>
-          <strong key={route.label} className="route-label-enter">
-            {route.label}
-          </strong>
+          <span className="atlas-route-emblem" aria-hidden="true">{flightSector(pathname)[0]}</span>
+          <div className="atlas-route-copy"><small>{route.group} / {flightSector(pathname)[1]}</small>
+          <strong key={route.label} className="route-label-enter">{route.label}</strong></div>
         </div>
         <button
           className="command-search"

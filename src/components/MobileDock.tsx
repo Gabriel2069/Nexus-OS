@@ -9,7 +9,7 @@ export function MobileDock({ pathname }: { pathname: string }) {
   const motion = useRef<Animation | null>(null);
   const [collapsed, setCollapsed] = useState(() => {
     try {
-      return localStorage.getItem("nexos-mobile-dock") !== "open";
+      return localStorage.getItem("nexos-atlas-mobile-dock") === "collapsed";
     } catch {
       return true;
     }
@@ -17,7 +17,7 @@ export function MobileDock({ pathname }: { pathname: string }) {
   useEffect(() => {
     try {
       localStorage.setItem(
-        "nexos-mobile-dock",
+        "nexos-atlas-mobile-dock",
         collapsed ? "collapsed" : "open",
       );
     } catch {
@@ -116,7 +116,7 @@ export function MobileDock({ pathname }: { pathname: string }) {
         onClick={() => setCollapsed(!collapsed)}
       >
         {collapsed ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
-        <span>{collapsed ? "Menu" : "Recolher"}</span>
+        <span>{collapsed ? "Estações" : "Recolher"}</span>
       </button>
       <nav
         ref={nav}

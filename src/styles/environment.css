@@ -266,3 +266,12 @@ html[data-theme="light"] .cosmic-lens {
 }
 
 .nexos-horizon { position:absolute; inset:0; width:100%; height:100%; color:var(--nx-photon); opacity:.18; pointer-events:none; }
+
+/* The authored sector sky replaces the previous low-contrast repeating constellation. */
+.atlas-environment{background:linear-gradient(125deg,#070b15,#11172a 55%,#060911);}
+.atlas-sky{position:absolute;inset:0;width:100%;height:100%;opacity:.92;}
+.atlas-sky-vignette{position:absolute;inset:0;background:linear-gradient(90deg,#070a13aa 0%,#070a1344 48%,transparent 85%),linear-gradient(0deg,#070a13bf,transparent 52%);pointer-events:none;}
+html[data-theme="light"] .atlas-environment{background:linear-gradient(120deg,#f4f6fc,#e7eef9);}
+html[data-theme="light"] .atlas-sky{opacity:.17;}
+html[data-theme="light"] .atlas-sky-vignette{background:linear-gradient(90deg,#f4f6fcaa,transparent 92%);}
+@media(max-width:760px){.atlas-sky{width:140%;left:-40%;opacity:.73;}.atlas-sky-vignette{background:linear-gradient(90deg,#070a13bb,transparent),linear-gradient(0deg,#070a13d9,transparent 65%);}}

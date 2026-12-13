@@ -32,41 +32,49 @@ export function CosmicLens() {
     </div>
   );
 }
-export function CosmicEnvironment() {
-  return (
-    <div className="nexos-environment" aria-hidden="true">
-      <div className="nexos-environment__stars nexos-environment__stars--near" />
-      <div className="nexos-environment__stars nexos-environment__stars--far" />
-      <div
-        className="nexos-environment__nebula nexos-environment__nebula--violet"
-        data-ambient
-      />
-      <div
-        className="nexos-environment__nebula nexos-environment__nebula--blue"
-        data-ambient
-      />
-      <div className="nexos-environment__galaxy" />
-      <svg className="nexos-horizon" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none"><g stroke="currentColor"><path d="M-200 1000 Q720 -120 1640 1000" opacity=".35"/><path d="M-100 1000 Q720 30 1540 1000" opacity=".24"/><path d="M-400 870 Q720 -280 1840 870" opacity=".18" strokeDasharray="3 12"/><path d="M0 785H1440 M0 802H1440" opacity=".15"/></g></svg>
-      <svg className="nexos-star-chart" viewBox="0 0 1440 900" fill="none">
-        <path d="M872 78 939 148 1052 117 1154 223 1290 181M37 636 94 701 198 670 263 764" />
-        <g>
-          <circle cx="872" cy="78" r="2" />
-          <circle cx="1052" cy="117" r="2" />
-          <circle cx="1290" cy="181" r="2" />
-          <circle cx="37" cy="636" r="2" />
-          <circle cx="198" cy="670" r="2" />
-        </g>
-        <path
-          className="nexos-star-chart__beacon"
-          d="m939 135 3 10 10 3-10 3-3 10-3-10-10-3 10-3Z"
-        />
-        <path
-          className="nexos-star-chart__beacon"
-          d="m94 692 2 7 7 2-7 2-2 7-2-7-7-2 7-2Z"
-        />
-      </svg>
-    </div>
-  );
+const skies: Record<string,{hue:string; secondary:string; angle:number; x:number; y:number}> = {
+ central:{hue:"#73c7ff",secondary:"#9274df",angle:-25,x:1185,y:34},
+ time:{hue:"#73d3d9",secondary:"#446dd6",angle:-12,x:1320,y:100},
+ work:{hue:"#809aff",secondary:"#5163d9",angle:-36,x:1260,y:10},
+ life:{hue:"#b59af4",secondary:"#8b5cbe",angle:22,x:1160,y:65},
+ data:{hue:"#e9bc79",secondary:"#a66661",angle:-18,x:1310,y:120},
+ knowledge:{hue:"#82c7ba",secondary:"#527ac2",angle:34,x:1230,y:55},
+};
+const stars=Array.from({length:145},(_,i)=>{
+ const x=(i*197.173+17)%1440, y=(i*i*13.137+i*31.731+9)%900;
+ return {x,y,r:i%17===0?1.45:i%4===0?.85:.42,alpha:i%7===0?.7:.24};
+});
+export function CosmicEnvironment({sector="central"}:{sector?:string}={}) {
+ const sky=skies[sector]??skies.central;
+ const id="atlas-sky-"+sector;
+ return <div className="nexos-environment atlas-environment" aria-hidden="true" data-sky={sector}>
+   <svg className="atlas-sky" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+    <defs>
+      <radialGradient id={id+"nebula"} cx=".63" cy=".3" r=".7"><stop stopColor={sky.secondary} stopOpacity=".53"/><stop offset=".45" stopColor={sky.hue} stopOpacity=".12"/><stop offset="1" stopColor="#02040c" stopOpacity="0"/></radialGradient>
+      <radialGradient id={id+"aura"}><stop offset=".63" stopColor={sky.hue} stopOpacity="0"/><stop offset=".78" stopColor={sky.hue} stopOpacity=".12"/><stop offset=".84" stopColor={sky.hue} stopOpacity=".32"/><stop offset="1" stopColor={sky.hue} stopOpacity="0"/></radialGradient>
+      <radialGradient id={id+"planet"} cx=".16" cy=".27" r=".94"><stop stopColor={sky.hue}/><stop offset=".18" stopColor={sky.secondary}/><stop offset=".42" stopColor="#20253f"/><stop offset=".66" stopColor="#0a1121"/><stop offset="1" stopColor="#050812"/></radialGradient>
+      <linearGradient id={id+"veil"} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#070a13" stopOpacity=".85"/><stop offset=".55" stopColor="#070a13" stopOpacity=".42"/><stop offset="1" stopColor="#070a13" stopOpacity=".06"/></linearGradient>
+      <clipPath id={id+"clip"}><circle cx="0" cy="0" r="280"/></clipPath>
+    </defs>
+    <rect width="1440" height="900" fill={"url(#"+id+"nebula)"}/>
+    <g fill="#e7f3ff">{stars.map((star,i)=><circle key={i} cx={star.x} cy={star.y} r={star.r} opacity={star.alpha}/>)}</g>
+    <g transform={`translate(${sky.x} ${sky.y}) rotate(${sky.angle})`}>
+      <circle r="345" fill={"url(#"+id+"aura)"}/>
+      <g stroke={sky.hue} opacity=".48"><ellipse rx="448" ry="125" strokeWidth="1"/><ellipse rx="465" ry="145" strokeDasharray="22 6 2 12" strokeWidth=".7"/><ellipse rx="490" ry="168" strokeWidth=".5"/><ellipse rx="420" ry="109" strokeWidth="2.2" opacity=".42"/></g>
+      <circle r="280" fill={"url(#"+id+"planet)"} stroke={sky.hue} strokeOpacity=".7" strokeWidth="1.5"/>
+      <g clipPath={"url(#"+id+"clip)"} opacity=".18" stroke={sky.hue} strokeWidth=".8">
+        {Array.from({length:21},(_,i)=><path key={i} d={`M-300 ${i*29-320} Q-65 ${i*29-410} 40 ${i*29-295} T305 ${i*29-240}`}/>)}
+      </g>
+      <path d="M-445 8 A448 125 0 0 0 445 8" stroke={sky.hue} strokeOpacity=".76" strokeWidth="2"/>
+      <path d="M-465 3 A465 145 0 0 0 465 3" stroke={sky.hue} strokeOpacity=".35" strokeDasharray="3 8"/>
+      <circle cx="-340" cy="82" r="3" fill="#e7f3ff"/><circle cx="391" cy="-66" r="2" fill={sky.hue}/>
+    </g>
+    <g stroke={sky.hue} opacity=".23"><path d="M20 658Q700 425 1450 756"/><path d="M0 713Q700 482 1450 802" strokeDasharray="3 9"/><path d="M0 765Q700 536 1450 853"/></g>
+    <rect width="1440" height="900" fill={"url(#"+id+"veil)"}/>
+    <g stroke={sky.hue} opacity=".55"><path d="M1365 454V490M1347 472H1383"/><circle cx="1365" cy="472" r="9" strokeDasharray="2 4"/><path d="M1086 398L1245 470L1365 472" strokeDasharray="2 7"/></g>
+   </svg>
+   <div className="atlas-sky-vignette"/>
+ </div>;
 }
 
 export function OrbitalSignal() {

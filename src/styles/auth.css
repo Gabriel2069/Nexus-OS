@@ -375,3 +375,7 @@
 .auth-intro h1 {
   text-shadow: 0 0 28px var(--nx-photon-glow);
 }
+
+.auth-screen .auth-intro h1{font-weight:450;letter-spacing:-.075em;}
+.auth-screen .auth-card{border-radius:12px 36px 36px 12px;background:var(--material);border-color:var(--deck-hairline);}
+@media(max-width:760px){.auth-screen .auth-card{border-radius:24px;}}
