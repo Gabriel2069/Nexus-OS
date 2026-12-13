@@ -466,6 +466,10 @@ function useOwner() {
         setError(workspace.error ?? "Aguarde os dados do NexOS.");
         return;
       }
+      if (intent.kind === "weeklyPlan") {
+        openWindow("weekly-plan", "Planejamento semanal", {kind:"weeklyPlan",minutes:intent.minutes});
+        return local("Preparei uma proposta para os próximos sete dias, com limite de "+intent.minutes+" minutos de missões por dia. Nenhum horário foi reservado.");
+      }
       if (intent.kind === "plan") {
         openWindow("execution-plan", "Planejar próximo bloco", {
           kind: "plan",
