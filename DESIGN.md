@@ -91,3 +91,5 @@ Crivo A17 inicial: 47 capturas + teste de navegação renderizados, sem falhas/o
 ## A18 · Materiais de precisão
 
 Preserva A16–A17 e remove excesso de tratamento lúdico: paleta de grafite, titânio e ciano dessaturado, Inter para hierarquia editorial, monoespaçada para dados técnicos. Horizontes astronômicos escuros e recortados, órbitas finas, destaque sem saturação, bordas estruturais e reflexos contidos. Núcleo N.E.X com graduação angular de 3 graus e base de projeção em duas camadas; marcas representam geometria, não medições inventadas. Sem novas dependências ou loops. Tema claro, acessibilidade e controles existentes preservados.
+
+A18 revisão: especialização de materiais em Agora, Hoje, Projetos, Missões, RPG, Foco e Finanças; graduação da bússola em quartos de hora. Os dois seletores de títulos apontados pelo primeiro CI foram movidos para seus proprietários, sem alterar foundations.

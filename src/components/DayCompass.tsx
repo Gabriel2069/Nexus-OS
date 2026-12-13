@@ -13,8 +13,8 @@ export function DayCompass({now,events}:{now:Date;events:EventSpan[]}) {
   <circle cx="160" cy="160" r="144" fill="none" stroke="currentColor" strokeOpacity=".26" strokeDasharray="1 7"/>
   <circle cx="160" cy="160" r="131" fill="none" stroke="currentColor" strokeOpacity=".42"/>
   <circle cx="160" cy="160" r="112" fill="none" stroke="currentColor" strokeOpacity=".14" strokeWidth="11"/>
-  {spans.map((e,i)=><path key={e.id+":"+i} d={arc(e.start,e.end,112)} fill="none" stroke="var(--violet)" strokeWidth="9" strokeLinecap="round" strokeOpacity=".8"/>)}
-  {Array.from({length:48},(_,i)=>{const a=polar(i*30,127),b=polar(i*30,i%2===0?136:132);return <path key={i} d={`M${a[0]} ${a[1]}L${b[0]} ${b[1]}`} stroke="currentColor" opacity={i%2===0?.65:.22}/>;})}
+  {spans.map((e,i)=><path key={e.id+":"+i} d={arc(e.start,e.end,112)} fill="none" stroke="var(--violet)" strokeWidth="6" strokeLinecap="butt" strokeOpacity=".8"/>)}
+  {Array.from({length:96},(_,i)=>{const a=polar(i*15,127),b=polar(i*15,i%4===0?137:i%2===0?133:130);return <path key={i} d={`M${a[0]} ${a[1]}L${b[0]} ${b[1]}`} stroke="currentColor" strokeWidth={i%4===0?1:.65} opacity={i%4===0?.65:.25}/>;})}
   <path d={arc(0,minutes,143)} stroke="currentColor" strokeWidth="2.4" fill="none" strokeOpacity=".78"/>
   <circle cx="160" cy="160" r="87" stroke="currentColor" strokeOpacity=".15" fill="none"/>
   <path d="M160 48V75M160 245V272M48 160H75M245 160H272" stroke="currentColor" strokeOpacity=".2" strokeDasharray="2 5"/>
