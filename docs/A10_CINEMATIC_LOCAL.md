@@ -54,3 +54,7 @@ Adaptação da indexação de fluxo de [Actual Budget](https://github.com/actual
 ## A14 · Integração Flight Deck
 
 Observatório com cinturão de nove comandos, palco e transmissão, controles de contexto preservados em todos os modos completos. Registro de instrumentos testado contra parsers local e Mac. Recomendações de próxima ação compartilham os critérios de elegibilidade do planejador Super Productivity adaptado, excluindo projetos pausados/arquivados/ausentes. O redesenho altera os 15 proprietários de página e material comum, sem remover funcionalidades. Para avaliação local sem conta: `VITE_NEXOS_DEMO=true npm run dev -- --host 127.0.0.1`. Demo explicitamente fictícia; sem validar Supabase ou Mac físico. Não publicar por esta instrução.
+
+## A15 · Reconstrução compositiva
+
+Modificações de estrutura React nas páginas de Agora, Hoje, Projetos, Missões, Calendário, Inbox, Foco, Finanças, Life RPG, Rotinas, Estudos, Insights, Revisão, Section e Tutorial e no ExecutionWorkbench compartilhado. N.E.X mantém palco A14. Sem mudança de esquema ou integração. Filtros das áreas contextuais operam só sobre os registros carregados; os módulos auxiliares não ganham falsa persistência. A inspeção de navegador continua requisito antes de produção.

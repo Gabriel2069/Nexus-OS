@@ -214,3 +214,12 @@
     padding: 16px;
   }
 }
+
+.flight-manual{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,1fr);gap:18px;align-items:start;}
+.flight-manual>.surface-card{border-radius:24px 10px 10px 24px;}
+.flight-manual .tutorial-grid{grid-template-columns:1fr;}
+.flight-manual .tutorial-flow{grid-template-columns:1fr;gap:0;}
+.flight-manual .tutorial-step{grid-template-columns:54px minmax(0,1fr);padding:20px 0;border-top:1px solid var(--deck-hairline);}
+.flight-manual .tutorial-step__icon{width:48px;height:58px;border-radius:12px;display:grid;gap:4px;place-content:center;text-align:center;}
+.flight-manual .tutorial-step__icon small{font:500 10px var(--nx-display);}
+@media(max-width:900px){.flight-manual{grid-template-columns:1fr;}.flight-manual>.surface-card{border-radius:20px;}}

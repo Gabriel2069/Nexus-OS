@@ -205,51 +205,9 @@ export function InsightsPage() {
         </div>
       </section>
 
-      <section className="metrics-grid">
-        <SurfaceCard tone="violet" className="metric-card">
-          <div className="metric-icon">
-            <Zap size={18} />
-          </div>
-          <div>
-            <span>XP registrado</span>
-            <strong>{totalXp}</strong>
-            <small>{range} dias</small>
-          </div>
-        </SurfaceCard>
-        <SurfaceCard tone="blue" className="metric-card">
-          <div className="metric-icon">
-            <Clock3 size={18} />
-          </div>
-          <div>
-            <span>Tempo em foco</span>
-            <strong>{totalFocus}m</strong>
-            <small>sessões concluídas</small>
-          </div>
-        </SurfaceCard>
-        <SurfaceCard tone="green" className="metric-card">
-          <div className="metric-icon">
-            <Flame size={18} />
-          </div>
-          <div>
-            <span>Dias com atividade</span>
-            <strong>{consistency}%</strong>
-            <small>
-              {activeDays}/{range} dias
-            </small>
-          </div>
-        </SurfaceCard>
-        <SurfaceCard tone="cyan" className="metric-card">
-          <div className="metric-icon">
-            <Brain size={18} />
-          </div>
-          <div>
-            <span>Energia média</span>
-            <strong>{averageEnergy}</strong>
-            <small>check-ins</small>
-          </div>
-        </SurfaceCard>
-      </section>
-
+      <div className="analysis-station">
+      <div className="analysis-station__charts">
+      <div className="analysis-station__heading"><span className="eyebrow">Séries / período</span><h2>Trajetórias</h2></div>
       <section className="split-grid split-grid--wide">
         <SurfaceCard tone="violet" eyebrow="XP" title="Ao longo do período">
           <Sparkline data={xp} />
@@ -369,6 +327,56 @@ export function InsightsPage() {
         </aside>
       </section>
 
+      </div>
+      <aside className="analysis-station__metrics" aria-label="Síntese do período">
+        <div className="analysis-station__heading"><span className="eyebrow">Leitura / indicadores</span><h2>{range} dias</h2></div>
+      <section className="metrics-grid">
+        <SurfaceCard tone="violet" className="metric-card">
+          <div className="metric-icon">
+            <Zap size={18} />
+          </div>
+          <div>
+            <span>XP registrado</span>
+            <strong>{totalXp}</strong>
+            <small>{range} dias</small>
+          </div>
+        </SurfaceCard>
+        <SurfaceCard tone="blue" className="metric-card">
+          <div className="metric-icon">
+            <Clock3 size={18} />
+          </div>
+          <div>
+            <span>Tempo em foco</span>
+            <strong>{totalFocus}m</strong>
+            <small>sessões concluídas</small>
+          </div>
+        </SurfaceCard>
+        <SurfaceCard tone="green" className="metric-card">
+          <div className="metric-icon">
+            <Flame size={18} />
+          </div>
+          <div>
+            <span>Dias com atividade</span>
+            <strong>{consistency}%</strong>
+            <small>
+              {activeDays}/{range} dias
+            </small>
+          </div>
+        </SurfaceCard>
+        <SurfaceCard tone="cyan" className="metric-card">
+          <div className="metric-icon">
+            <Brain size={18} />
+          </div>
+          <div>
+            <span>Energia média</span>
+            <strong>{averageEnergy}</strong>
+            <small>check-ins</small>
+          </div>
+        </SurfaceCard>
+      </section>
+
+      </aside>
+      </div>
       <section className="split-grid">
         <SurfaceCard
           tone="green"
