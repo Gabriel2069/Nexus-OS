@@ -6554,8 +6554,8 @@ html[data-atmosphere="paused"] .surface-card > .visor-texture::after {
   grid-template-columns: 184px minmax(260px, 1fr) minmax(270px, 340px);
   gap: 12px;
   align-items: stretch;
-  min-height: 590px;
-  height: clamp(590px, calc(100dvh - 185px), 820px);
+  min-height: 610px;
+  height: clamp(610px, calc(100dvh - 145px), 820px);
 }
 .nex-core-card {
   position: relative;
@@ -6640,7 +6640,7 @@ html[data-atmosphere="paused"] .surface-card > .visor-texture::after {
   --nex-energy: 0;
   --core-light: var(--nx-photon);
   position: relative;
-  width: min(100%, 380px, 35vh);
+  width: min(100%, 400px, 37vh);
   aspect-ratio: 1;
   display: grid;
   place-items: center;
@@ -8118,8 +8118,8 @@ html[data-atmosphere="paused"] .nex-orbital-sphere__light {
   display: grid;
   place-items: center;
   gap: 4px;
-  min-height: 50px;
-  padding: 6px 3px;
+  min-height: 44px;
+  padding: 5px 3px;
   border-radius: 12px;
   border: 1px solid var(--hairline);
   background: var(--nx-glass-bg-strong);
@@ -8183,6 +8183,10 @@ html[data-atmosphere="paused"] .nex-orbital-sphere__light {
 }
 .nex-mac-bridge__metrics strong {
   font: 500 18px var(--nx-heading);
+}
+.nex-mac-bridge__metrics small {
+  font-size: 11px;
+  color: var(--muted);
 }
 .nex-mac-bridge__apps {
   display: flex;

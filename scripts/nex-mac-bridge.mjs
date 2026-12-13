@@ -2,7 +2,7 @@ import { createServer } from "node:http";
 import { randomBytes, timingSafeEqual } from "node:crypto";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
-import { arch, freemem, totalmem, uptime, availableParallelism, platform } from "node:os";
+import { arch, freemem, totalmem, uptime, availableParallelism, platform, cpus } from "node:os";
 import { pathToFileURL } from "node:url";
 
 const exec = promisify(execFile);
@@ -13,8 +13,41 @@ export const APPS = Object.freeze({
   calendar: "Calendar",
   notes: "Notes",
   finder: "Finder",
+  safari: "Safari",
+  reminders: "Reminders",
+  music: "Music",
+  preview: "Preview",
 });
 
+export function cpuCounters(entries = cpus()) {
+  return entries.reduce((acc, cpu) => ({
+    idle: acc.idle + cpu.times.idle,
+    total: acc.total + Object.values(cpu.times).reduce((sum, t) => sum + t, 0),
+  }), { idle: 0, total: 0 });
+}
+export function cpuUsage(before, after) {
+  if (!before) return null;
+  const total = after.total - before.total;
+  const idle = after.idle - before.idle;
+  if (!(total > 0) || idle < 0 || idle > total) return null;
+  return Math.round((1 - idle / total) * 100);
+}
+export function parseBattery(value) {
+  if (typeof value !== "string") return null;
+  const source = value.match(/Now drawing from '([^']+)'/);
+  const match = value.match(/(\d{1,3})%;\s*([^;]+)/);
+  if (!source || !match) return null;
+  const percent = Number(match[1]);
+  if (!Number.isFinite(percent) || percent < 0 || percent > 100) return null;
+  return { percent, externalPower: source[1] === "AC Power", charging: /^charging$/i.test(match[2].trim()) };
+}
+async function readBattery() {
+  if (platform() !== "darwin") return null;
+  try {
+    const { stdout } = await exec("/usr/bin/pmset", ["-g", "batt"], { timeout: 1500, maxBuffer: 4096 });
+    return parseBattery(stdout);
+  } catch { return null; }
+}
 export function deviceSnapshot() {
   return {
     platform: platform(),
@@ -52,6 +85,9 @@ export function createBridge({
     throw Error("Origem inválida: use uma origem HTTPS exata ou Vite local.");
   }
   let opening = false;
+  let previousCpu = cpuCounters();
+  let battery = null, batteryAt = 0;
+  let batteryRead = null;
   const server = createServer(async (req, res) => {
     res.setHeader("Cache-Control", "no-store");
     res.setHeader("X-Content-Type-Options", "nosniff");
@@ -78,7 +114,14 @@ export function createBridge({
       return respond(401, { error: "Pareamento inválido." });
     }
     if (status && req.method === "GET") {
-      return respond(200, { version: 1, ...snapshot(), allowOpen });
+      const counters = cpuCounters();
+      const cpuPercent = cpuUsage(previousCpu, counters);
+      previousCpu = counters;
+      if (Date.now() - batteryAt >= 30000) {
+        batteryRead ??= readBattery().then((value) => { battery = value; batteryAt = Date.now(); }).finally(() => { batteryRead = null; });
+        await batteryRead;
+      }
+      return respond(200, { version: 1, ...snapshot(), cpuPercent, battery, allowOpen });
     }
     if (appMatch && req.method === "POST") {
       if (!allowOpen) return respond(403, { error: "Abertura de apps desativada." });

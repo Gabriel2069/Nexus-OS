@@ -13,3 +13,11 @@ test("Mac commands are deterministic and bounded", () => {
   assert.equal(parseMacCommand("abra calendário"), null);
   assert.equal(parseMacCommand("a".repeat(121)), null);
 });
+
+test("expanded allowlist remains exact and never accepts executable input", () => {
+  assert.deepEqual(parseMacCommand("abra o Safari"), { kind: "open", app: "safari" });
+  assert.deepEqual(parseMacCommand("abra os lembretes"), null);
+  assert.deepEqual(parseMacCommand("abrir lembretes"), { kind: "open", app: "reminders" });
+  assert.deepEqual(parseMacCommand("abrir música"), { kind: "open", app: "music" });
+  assert.equal(parseMacCommand("abra Safari e execute um script"), null);
+});

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createBridge, DEFAULT_ORIGIN } from "../scripts/nex-mac-bridge.mjs";
+import { createBridge, DEFAULT_ORIGIN, parseBattery, cpuUsage } from "../scripts/nex-mac-bridge.mjs";
 
 const token = "a".repeat(64);
 async function fixture(t, options = {}) {
@@ -51,4 +51,13 @@ test("CORS preflight is origin-restricted and remote plain HTTP origins are reje
   assert.equal(response.headers.get("access-control-allow-private-network"), "true");
   assert.equal((await call("/v1/status", { method: "OPTIONS", headers: { Origin: "null" } })).status, 403);
   assert.throws(() => createBridge({ origin: "http://evil.example" }), /Origem inválida/);
+});
+
+test("CPU deltas and macOS battery parsing report real values or unavailable", () => {
+  assert.equal(cpuUsage({ total: 100, idle: 20 }, { total: 200, idle: 60 }), 60);
+  assert.equal(cpuUsage({ total: 100, idle: 20 }, { total: 100, idle: 20 }), null);
+  assert.equal(cpuUsage(null, { total: 100, idle: 20 }), null);
+  assert.deepEqual(parseBattery("Now drawing from 'AC Power'\n -InternalBattery-0  82%; charging; 1:20 remaining"), { percent: 82, externalPower: true, charging: true });
+  assert.deepEqual(parseBattery("Now drawing from 'Battery Power'\n -InternalBattery-0  42%; discharging; 1:20 remaining"), { percent: 42, externalPower: false, charging: false });
+  assert.equal(parseBattery("No battery"), null);
 });

@@ -1,4 +1,5 @@
 import { useEffect, useRef, type RefObject } from "react";
+import { orbitalShell } from "../lib/ultron-orb-geometry";
 /** Layered projected orbital instrument. Decorative geometry, never fake telemetry. */
 export function NexHologram({
   state,
@@ -31,6 +32,7 @@ export function NexHologram({
             : [],
         ),
     );
+    const shell = orbitalShell();
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const ringAngles = Array.from({ length: 5 }, (_, i) => i * Math.PI / 5);
     const trail = Array.from({ length: 72 }, (_, i) => i * Math.PI * 2 / 72);
@@ -81,6 +83,25 @@ export function NexHologram({
       ctx.fillStyle = halo;
       ctx.fillRect(0, 0, size, size);
       ctx.strokeStyle = color;
+      const shellTilt = 0.32 + Math.sin(angle * 0.6) * 0.16;
+      const ca = Math.cos(angle), sa = Math.sin(angle), ct = Math.cos(shellTilt), st = Math.sin(shellTilt);
+      for (const ring of shell) {
+        ctx.globalAlpha = ring.opacity;
+        ctx.lineWidth = 0.7;
+        ctx.beginPath();
+        for (let i = 0; i < ring.points.length; i++) {
+          const p = ring.points[i];
+          const x = p.x * ca + p.z * sa;
+          const z = -p.x * sa + p.z * ca;
+          const y = p.y * ct - z * st;
+          const depth = 2.8 / (2.8 - (p.y * st + z * ct) * 0.28);
+          const px = center + x * radius * depth;
+          const py = center + y * radius * depth;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      }
       // Independent projected shells, arcs and satellites. No extra render loop.
       ctx.lineWidth = 0.65;
       for (const [index, orientation] of ringAngles.entries()) {
@@ -116,17 +137,26 @@ export function NexHologram({
       ctx.strokeStyle = color;
       ctx.fillStyle = color;
       ctx.lineWidth = 0.55;
-      for (const [a, b] of edges) {
-        ctx.globalAlpha = 0.035 + (points[a].z + points[b].z + 2) * 0.045;
+      // Batch paths by depth instead of issuing one paint call per line or dot.
+      for (let band = 0; band < 4; band++) {
+        ctx.globalAlpha = 0.05 + band * 0.05;
         ctx.beginPath();
-        ctx.moveTo(points[a].x, points[a].y);
-        ctx.lineTo(points[b].x, points[b].y);
+        for (const [a, b] of edges) {
+          const depth = Math.min(3, Math.max(0, Math.floor((points[a].z + points[b].z + 2) * 1)));
+          if (depth !== band) continue;
+          ctx.moveTo(points[a].x, points[a].y);
+          ctx.lineTo(points[b].x, points[b].y);
+        }
         ctx.stroke();
-      }
-      for (const p of points) {
-        ctx.globalAlpha = 0.25 + (p.z + 1) * 0.34;
+        ctx.globalAlpha = 0.3 + band * 0.17;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, 0.7 + (p.z + 1) * 0.45, 0, Math.PI * 2);
+        for (const p of points) {
+          const depth = Math.min(3, Math.max(0, Math.floor((p.z + 1) * 2)));
+          if (depth !== band) continue;
+          const r = 0.7 + band * 0.3;
+          ctx.moveTo(p.x + r, p.y);
+          ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+        }
         ctx.fill();
       }
       ctx.globalAlpha = 1;

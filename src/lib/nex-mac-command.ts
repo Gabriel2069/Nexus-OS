@@ -3,6 +3,10 @@ export const macApps = {
   calendar: "Calendário",
   notes: "Notas",
   finder: "Finder",
+  safari: "Safari",
+  reminders: "Lembretes",
+  music: "Música",
+  preview: "Pré-Visualização",
 } as const;
 export type MacApp = keyof typeof macApps;
 export type MacIntent = { kind: "status" } | { kind: "open"; app: MacApp };
@@ -15,13 +19,17 @@ export function parseMacCommand(raw: string): MacIntent | null {
     .toLowerCase().trim().replace(/[.!?]+$/, "").replace(/^n\.?e\.?x\.?[, ]+/, "");
   if (/^(estado do mac|status do mac|como esta (o |meu )?mac|consultar mac|mostrar meu mac|atualizar mac)$/.test(value))
     return { kind: "status" };
-  const match = /^(?:abra|abrir|abra o|abra a|abrir o|abrir a) (calculadora|calendario do mac|notas do mac|finder)$/.exec(value);
+  const match = /^(?:abra|abrir|abra o|abra a|abrir o|abrir a) (calculadora|calendario do mac|notas do mac|finder|safari|lembretes|musica|pre-visualizacao)$/.exec(value);
   if (!match) return null;
   const names = {
     calculadora: "calculator",
     "calendario do mac": "calendar",
     "notas do mac": "notes",
     finder: "finder",
+    safari: "safari",
+    lembretes: "reminders",
+    musica: "music",
+    "pre-visualizacao": "preview",
   } as const;
   return { kind: "open", app: names[match[1] as keyof typeof names] };
 }

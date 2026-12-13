@@ -17,6 +17,8 @@ type Snapshot = {
   uptimeSeconds: number;
   observedAt: string;
   allowOpen: boolean;
+  cpuPercent?: number | null;
+  battery?: { percent: number; externalPower: boolean; charging: boolean } | null;
 };
 const gb = (bytes: number) =>
   new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 }).format(bytes / 1024 ** 3);
@@ -28,7 +30,9 @@ function valid(value: unknown): value is Snapshot {
     typeof s.observedAt === "string" && Number.isFinite(Date.parse(s.observedAt)) &&
     [s.logicalCores, s.totalMemory, s.freeMemory, s.uptimeSeconds].every(
       (n) => typeof n === "number" && Number.isFinite(n) && n >= 0,
-    ) && s.freeMemory <= s.totalMemory;
+    ) && s.freeMemory <= s.totalMemory &&
+    (s.cpuPercent == null || (Number.isFinite(s.cpuPercent) && s.cpuPercent >= 0 && s.cpuPercent <= 100)) &&
+    (s.battery == null || (Number.isFinite(s.battery.percent) && s.battery.percent >= 0 && s.battery.percent <= 100 && typeof s.battery.externalPower === "boolean" && typeof s.battery.charging === "boolean"));
 }
 
 export function NexMacBridge() {
@@ -42,12 +46,21 @@ export function NexMacBridge() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [pending, setPending] = useState<AppId | null>(null);
+  const [live, setLive] = useState(false);
+  const refreshRef = useRef<() => void>(() => {});
   useEffect(() => () => {
     request.current?.abort();
     request.current = null;
     secret.current = "";
   }, []);
   useEffect(() => registerMacTool((intent, signal) => tool.current(intent, signal)), [registerMacTool]);
+
+  useEffect(() => {
+    if (!live) return;
+    const tick = () => { if (!document.hidden && details.current?.open && secret.current && !request.current) refreshRef.current(); };
+    const timer = window.setInterval(tick, 10000);
+    return () => window.clearInterval(timer);
+  }, [live]);
 
   async function call(path: string, method: "GET" | "POST", key: string, signal?: AbortSignal) {
     if (signal?.aborted) return null;
@@ -80,6 +93,8 @@ export function NexMacBridge() {
         if (method === "GET") {
           secret.current = "";
           setSnapshot(null);
+          setLive(false);
+          setPending(null);
         }
       }
       return null;
@@ -109,6 +124,8 @@ export function NexMacBridge() {
     } else if (data !== null) {
       secret.current = "";
       setSnapshot(null);
+      setLive(false);
+      setPending(null);
       setMessage("Resposta de ponte incompatível.");
     }
   }
@@ -119,6 +136,7 @@ export function NexMacBridge() {
     secret.current = "";
     setDraft("");
     setSnapshot(null);
+    setLive(false);
     setPending(null);
     setBusy(false);
     setMessage("Desconectado desta página. Encerre o Terminal para invalidar a chave.");
@@ -132,13 +150,15 @@ export function NexMacBridge() {
     }
   }
 
+  refreshRef.current = () => { if (secret.current && !request.current) void connect(secret.current); };
   tool.current = async (intent, signal) => {
     if (details.current) {
       details.current.open = true;
       details.current.scrollIntoView({ block: "nearest" });
     }
+    if (signal.aborted) return "Consulta cancelada.";
     if (!secret.current) return "Pareie o Mac no instrumento local. Não consultei o computador.";
-    if (busy) return "A ponte já está realizando uma consulta. Tente novamente ao terminar.";
+    if (busy || request.current) return "A ponte já está realizando uma consulta. Tente novamente ao terminar.";
     if (intent.kind === "open") {
       if (!snapshot?.allowOpen) return "A abertura de apps está desativada na ponte. A conexão continua somente leitura.";
       setPending(intent.app);
@@ -146,7 +166,7 @@ export function NexMacBridge() {
     }
     const data = await connect(secret.current, signal);
     if (!data) return "Não consegui atualizar o Mac. Confira a ponte local.";
-    return "Mac conectado. " + data.logicalCores + " núcleos lógicos disponíveis, " + gb(data.totalMemory) + " GiB de memória total e " + gb(data.freeMemory) + " GiB livres conforme o sistema. Os detalhes estão no instrumento Mac.";
+    return "Mac conectado. " + data.logicalCores + " núcleos lógicos disponíveis, " + gb(data.totalMemory) + " GiB de memória total e " + gb(data.freeMemory) + " GiB livres conforme o sistema." + (data.battery ? " Bateria em " + data.battery.percent + "%." : "") + (data.cpuPercent == null ? "" : " CPU em " + data.cpuPercent + "% no intervalo medido.") + " Os detalhes estão no instrumento Mac.";
   };
 
   return (
@@ -166,8 +186,11 @@ export function NexMacBridge() {
               <div><span>Memória total</span><strong>{gb(snapshot.totalMemory)} GiB</strong></div>
               <div><span>Memória livre (sistema)</span><strong>{gb(snapshot.freeMemory)} GiB</strong></div>
               <div><span>Tempo ligado</span><strong>{Math.floor(snapshot.uptimeSeconds / 3600)} h</strong></div>
+              <div><span>CPU · intervalo medido</span><strong>{snapshot.cpuPercent == null ? "Indisponível" : snapshot.cpuPercent + "%"}</strong></div>
+              <div><span>Bateria</span><strong>{snapshot.battery ? snapshot.battery.percent + "%" : "Indisponível"}</strong>{snapshot.battery && <small>{snapshot.battery.charging ? "Carregando" : snapshot.battery.externalPower ? "Na tomada" : "Na bateria"}</small>}</div>
             </div>
-            <p className="muted">Última leitura: {new Date(snapshot.observedAt).toLocaleTimeString("pt-BR")}. Não é monitoramento contínuo.</p>
+            <p className="muted">Última leitura: {new Date(snapshot.observedAt).toLocaleTimeString("pt-BR")}. {live ? "Atualização a cada 10 s enquanto o painel estiver aberto e visível." : "Atualização manual."}</p>
+            <label className="nex-consent"><input type="checkbox" checked={live} onChange={(e) => setLive(e.target.checked)} /> Monitoramento local ao vivo</label>
             <div className="nex-compose__actions">
               <button className="secondary-button" disabled={busy} onClick={() => void connect(secret.current)}><RefreshCw size={16} /> Atualizar</button>
               <button className="secondary-button" onClick={disconnect}>Desconectar</button>

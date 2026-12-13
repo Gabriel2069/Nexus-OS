@@ -173,7 +173,6 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
           verificada abaixo.
         </p>
       )}
-      {!compact && view === "cockpit" && <NexBriefing disabled={nex.busy || voice.active || listening} run={(command) => void nex.send(command)} />}
       <div className="nex-workspace">
         <aside className="nex-command-rail" aria-label="Seu contexto no NexOS">
           <section className="nex-live-block">
@@ -529,6 +528,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
           </form>
         </SurfaceCard>
       </div>
+      {!compact && view === "cockpit" && <NexBriefing disabled={nex.busy || voice.active || listening} run={(command) => void nex.send(command)} />}
       {!compact && workspace.userId && <NexMacBridge key={workspace.userId} />}
       {settings.open && (
         <NexSettingsSurface inline={compact} onClose={settings.close}>
