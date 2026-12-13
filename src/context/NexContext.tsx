@@ -13,6 +13,7 @@ import {
 import { useNexus } from "./NexusContext";
 import {
   parseLocalIntent,
+  briefingReadout,
   localReadout,
   dayReadout,
   nextReadout,
@@ -301,6 +302,12 @@ function useOwner() {
       return answer === undefined ? undefined : local(answer);
     }
     if (intent) {
+      if (intent.kind === "briefing") {
+        if (workspace.loading || workspace.error) return local("Os dados do NexOS ainda não estão disponíveis. Atualize sua sessão antes do briefing.");
+        const result = briefingReadout(workspace.workspace);
+        openWindow("briefing", "Briefing operacional", { kind: "data", data: result.data });
+        return local(result.reply);
+      }
       if (intent.kind === "navigate") {
         navigate(nexAreas[intent.area].path);
         return local(`Abrindo ${nexAreas[intent.area].label}.`);

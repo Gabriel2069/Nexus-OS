@@ -2,6 +2,7 @@ import { useNexus } from "../context/NexusContext";
 import { NexOrbitalCore } from "./NexOrbitalCore";
 import { NexMacBridge } from "./NexMacBridge";
 import { NexFlightDeck } from "./NexFlightDeck";
+import { NexBriefing } from "./NexBriefing";
 import { NexOperationCard } from "./NexInstruments";
 import { nexAreas } from "../lib/nex-tools";
 import { useEffect, useRef, useState } from "react";
@@ -20,13 +21,10 @@ import {
 } from "lucide-react";
 import { useNex } from "../context/NexContext";
 import { nexModules, nexRequest } from "../lib/nex-api";
-import { navigate } from "../lib/router";
-import { entityPath } from "../lib/navigation-state";
 import { localExamples } from "../lib/nex-local";
 import { useOverlay } from "../lib/use-overlay";
 import { ModalSurface } from "./ModalSurface";
 import { SurfaceCard } from "./SurfaceCard";
-import { emitUI } from "../lib/ui-events";
 const labels = Object.fromEntries(
   Object.entries(nexAreas).map(([k, v]) => [k, v.label]),
 );
@@ -175,53 +173,23 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
           verificada abaixo.
         </p>
       )}
+      {!compact && view === "cockpit" && <NexBriefing disabled={nex.busy || voice.active || listening} run={(command) => void nex.send(command)} />}
       <div className="nex-workspace">
         <aside className="nex-command-rail" aria-label="Seu contexto no NexOS">
           <section className="nex-live-block">
-            <span className="eyebrow">Agora / seu espaço</span>
-            {workspace.loading ? (
-              <p role="status">Carregando…</p>
-            ) : workspace.error ? (
-              <p role="alert">{workspace.error}</p>
-            ) : (
-              <>
-                <div className="nex-telemetry">
-                  <div>
-                    <strong>
-                      {
-                        workspace.workspace.missions.filter(
-                          (m) => !["Feita", "Cancelada"].includes(m.status),
-                        ).length
-                      }
-                    </strong>
-                    <span>Missões abertas</span>
-                  </div>
-                  <div>
-                    <strong>{workspace.workspace.projects.length}</strong>
-                    <span>Projetos</span>
-                  </div>
-                </div>
-                {workspace.workspace.missions
-                  .filter(
-                    (m) => !["Feita", "Cancelada", "Inbox"].includes(m.status),
-                  )
-                  .slice(0, 2)
-                  .map((m) => (
-                    <button
-                      className="nex-live-item"
-                      key={m.id}
-                      onClick={() => {
-                        navigate(entityPath("mission", m.id));
-                        emitUI("inspect");
-                      }}
-                    >
-                      <span>{m.title}</span>
-                      <small>{m.priority}</small>
-                      <ArrowUpRight size={14} />
-                    </button>
-                  ))}
-              </>
-            )}
+            <span className="eyebrow">Operação / sessão</span>
+            <div className="nex-connection-line">
+              <i data-connected={nex.useAI} />
+              <span>Motor</span>
+              <small>{nex.useAI ? "IA opcional" : "Local"}</small>
+            </div>
+            <div className="nex-connection-line">
+              <i data-connected={nex.windows.length > 0} />
+              <span>Janelas</span>
+              <small>{nex.windows.length} / 6</small>
+            </div>
+            <button className="text-button" onClick={() => nex.showWindows(true)}>Restaurar janelas <ArrowUpRight size={14} /></button>
+            <button className="text-button" onClick={() => nex.showWindows(false)}>Recolher janelas</button>
           </section>
           <section className="nex-live-block">
             <span className="eyebrow">Contexto da conversa</span>

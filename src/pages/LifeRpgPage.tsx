@@ -19,6 +19,7 @@ import { ProgressRing } from "../components/ProgressRing";
 import { SurfaceCard } from "../components/SurfaceCard";
 import { useNexus } from "../context/NexusContext";
 import { navigate } from "../lib/router";
+import { dateKey, civilDate, shiftDate } from "../lib/dates";
 
 type Selection = {
   kind: "attribute" | "reward" | "achievement";
@@ -29,6 +30,8 @@ export function LifeRpgPage() {
   const { workspace, claimReward, loading, error, refresh } = useNexus();
   const [message, setMessage] = useState<string | null>(null);
   const [selection, setSelection] = useState<Selection>(null);
+  const [achievementFilter, setAchievementFilter] = useState<"all" | "unlocked" | "locked">("all");
+  const [rewardFilter, setRewardFilter] = useState<"all" | "available">("all");
   const redeemLock = useRef(false);
   const [redeeming, setRedeeming] = useState(false);
   const trigger = useRef<HTMLElement | null>(null);
@@ -43,7 +46,9 @@ export function LifeRpgPage() {
     if (!workspace.season?.starts_on) return 0;
     return workspace.activity
       .filter(
-        (e) => e.created_at.slice(0, 10) >= (workspace.season?.starts_on ?? ""),
+        (e) => Number.isFinite(Date.parse(e.created_at)) &&
+          dateKey(new Date(e.created_at)) >= (workspace.season?.starts_on ?? "") &&
+          (!workspace.season?.ends_on || dateKey(new Date(e.created_at)) <= workspace.season.ends_on),
       )
       .reduce((s, e) => s + Math.max(0, e.xp_delta), 0);
   }, [workspace.activity, workspace.season]);
@@ -52,6 +57,23 @@ export function LifeRpgPage() {
     Math.round((seasonXp / Math.max(workspace.season?.xp_goal ?? 1, 1)) * 100),
   );
   const unlocked = workspace.achievements.filter((item) => item.unlocked_at);
+  const achievements = workspace.achievements.filter((item) => achievementFilter === "all" || Boolean(item.unlocked_at) === (achievementFilter === "unlocked"));
+  const available = workspace.rewards.filter((item) => item.is_active && !!profile && profile.level >= item.minimum_level && profile.nexus_coins >= item.cost);
+  const rewards = rewardFilter === "available" ? available : workspace.rewards;
+  const week = useMemo(() => {
+    const end = civilDate(dateKey());
+    const byDay = new Map<string, number>();
+    for (const e of workspace.activity) {
+      if (!Number.isFinite(Date.parse(e.created_at))) continue;
+      const key = dateKey(new Date(e.created_at));
+      byDay.set(key, (byDay.get(key) ?? 0) + Math.max(0, e.xp_delta));
+    }
+    return Array.from({ length: 7 }, (_, i) => {
+      const date = shiftDate(end, i - 6);
+      return { key: dateKey(date), label: new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", weekday: "short" }).format(date), xp: byDay.get(dateKey(date)) ?? 0 };
+    });
+  }, [workspace.activity]);
+  const weekMax = Math.max(1, ...week.map((day) => day.xp));
   const selectedAttribute =
     selection?.kind === "attribute"
       ? workspace.attributes.find((a) => a.id === selection.id)
@@ -149,6 +171,13 @@ export function LifeRpgPage() {
         </div>
       )}
 
+      <SurfaceCard eyebrow="Atividade registrada" title="Constelação de progresso" className="rpg-week-card">
+        <div className="rpg-week-summary"><strong>{week.reduce((sum, d) => sum + d.xp, 0).toLocaleString("pt-BR")} XP</strong><span>Ganhos nos últimos 7 dias</span></div>
+        <div className="rpg-week-chart" aria-label="XP ganho por dia">
+          {week.map((d) => <div key={d.key}><strong>{d.xp}</strong><span className="rpg-week-track"><span style={{ height: Math.max(0, d.xp / weekMax * 100) + "%" }} /></span><small>{d.label}</small></div>)}
+        </div>
+        <p className="muted">Histórico carregado, ganhos positivos. Um dia sem XP não representa fracasso nem implica perda de nível.</p>
+      </SurfaceCard>
       <section className="attribute-grid attribute-grid--rpg">
         {workspace.attributes.map((attr) => (
           <button
@@ -221,11 +250,12 @@ export function LifeRpgPage() {
           </div>
         </SurfaceCard>
         <SurfaceCard tone="amber" eyebrow="Coins" title="Recompensas">
+          <div className="rpg-filterbar"><label>Recompensas <select value={rewardFilter} onChange={(e) => setRewardFilter(e.target.value as typeof rewardFilter)}><option value="all">Todas</option><option value="available">Posso resgatar ({available.length})</option></select></label></div>
           <div className="reward-list">
-            {!workspace.rewards.length && (
-              <p className="empty-compact">Nenhuma recompensa cadastrada.</p>
+            {!rewards.length && (
+              <p className="empty-compact">{rewardFilter === "available" ? "Nenhuma recompensa disponível para o saldo e nível atuais." : "Nenhuma recompensa cadastrada."}</p>
             )}
-            {workspace.rewards.map((reward) => (
+            {rewards.map((reward) => (
               <button
                 className={`reward-card ${selection?.kind === "reward" && selection.id === reward.id ? "selected" : ""}`}
                 key={reward.id}
@@ -259,13 +289,14 @@ export function LifeRpgPage() {
           eyebrow="Conquistas"
           title={`${unlocked.length} / ${workspace.achievements.length} desbloqueadas`}
         >
+          <div className="rpg-filterbar"><label>Conquistas <select value={achievementFilter} onChange={(e) => setAchievementFilter(e.target.value as typeof achievementFilter)}><option value="all">Todas</option><option value="unlocked">Desbloqueadas ({unlocked.length})</option><option value="locked">A descobrir</option></select></label></div>
           <div className="achievement-grid">
-            {!workspace.achievements.length && (
+            {!achievements.length && (
               <p className="empty-compact">
-                As conquistas cadastradas aparecem aqui.
+                {workspace.achievements.length ? "Nenhuma conquista nesta seleção." : "As conquistas cadastradas aparecem aqui."}
               </p>
             )}
-            {workspace.achievements.map((item) => (
+            {achievements.map((item) => (
               <button
                 className={`achievement-card achievement-card--button ${item.unlocked_at ? "is-unlocked" : ""} ${selection?.kind === "achievement" && selection.id === item.id ? "selected" : ""}`}
                 key={item.id}
@@ -394,7 +425,7 @@ export function LifeRpgPage() {
                 <button
                   className="primary-button"
                   disabled={
-                    redeeming ||
+                    redeeming || !selectedReward.is_active || !profile ||
                     (profile?.nexus_coins ?? 0) < selectedReward.cost ||
                     (profile?.level ?? 1) < selectedReward.minimum_level
                   }
@@ -403,6 +434,8 @@ export function LifeRpgPage() {
                   <Award size={15} />
                   {redeeming
                     ? "Resgatando…"
+                    : !selectedReward.is_active ? "Recompensa inativa"
+                    : !profile ? "Perfil indisponível"
                     : (profile?.nexus_coins ?? 0) < selectedReward.cost
                       ? "Coins insuficientes"
                       : "Resgatar recompensa"}

@@ -28,3 +28,7 @@ Com a ponte pareada, diga ou digite “estado do Mac”, “abra a Calculadora�
 - `npm run check`, incluindo testes da ponte de origem, autenticação, somente leitura, allowlist, CORS e gramática local Mac.
 - Testar Mac físico e navegador com conexão/recusa/desconexão, abertura explicitamente autorizada, tela pequena, tema claro/escuro, movimento reduzido e comandos locais.
 - Validar conta autenticada e conexões reais após resolver B01. Sem novas despesas. Próximas fronteiras: mais ferramentas Mac com proposta/confirmar, módulos produtivos e gamificação, sem promover antes de prova.
+
+## A11 · Continuidade operacional
+
+Briefing local por comando e instrumento, leitura de prazos, entradas, bloqueios, agenda restante, foco e sugestão baseada em regras. Todos os números se limitam aos dados carregados. Inbox com busca normalizada, ordenação, continuidade dentro do filtro e confirmação de descarte. Life RPG com atividade registrada dos últimos sete dias e filtros de conquistas/recompensas, sem alterar XP ou recompensas no banco. Testes unitários de briefing, data civil e exclusão de tarefas não executáveis. Validação visual e conta real continuam pendentes.

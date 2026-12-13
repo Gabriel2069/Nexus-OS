@@ -6554,7 +6554,8 @@ html[data-atmosphere="paused"] .surface-card > .visor-texture::after {
   grid-template-columns: 184px minmax(260px, 1fr) minmax(270px, 340px);
   gap: 12px;
   align-items: stretch;
-  height: clamp(570px, calc(100dvh - 140px), 820px);
+  min-height: 590px;
+  height: clamp(590px, calc(100dvh - 185px), 820px);
 }
 .nex-core-card {
   position: relative;
@@ -6639,7 +6640,7 @@ html[data-atmosphere="paused"] .surface-card > .visor-texture::after {
   --nex-energy: 0;
   --core-light: var(--nx-photon);
   position: relative;
-  width: min(100%, 400px, 40vh);
+  width: min(100%, 380px, 35vh);
   aspect-ratio: 1;
   display: grid;
   place-items: center;
@@ -7738,6 +7739,7 @@ html[data-atmosphere="paused"] .nex-orbital-sphere__light {
 @media (max-width: 700px) {
   .nex-workspace,
   .nex-console--compact .nex-workspace {
+    min-height: 0;
     height: auto;
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
@@ -8200,5 +8202,94 @@ html[data-atmosphere="paused"] .nex-orbital-sphere__light {
   }
   .nex-flight-deck {
     margin-bottom: 10px;
+  }
+}
+
+/* A11: real operational readouts, shared component owner. */
+.nex-briefing {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  background: var(--material-strong);
+  border: 1px solid var(--hairline);
+  border-radius: 20px;
+}
+.nex-briefing__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.nex-briefing__heading > div {
+  display: grid;
+  gap: 3px;
+}
+.nex-briefing__heading strong {
+  font: 500 18px var(--nx-heading);
+}
+.nex-briefing__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.nex-briefing__grid button {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 12px;
+  text-align: left;
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  background: var(--material);
+  color: var(--text);
+  font: inherit;
+}
+.nex-briefing__grid button > svg {
+  color: var(--cyan);
+}
+.nex-briefing__grid button > span, .nex-briefing__grid button > small {
+  color: var(--muted);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.nex-briefing__grid button > strong {
+  font: 500 clamp(18px, 2vw, 26px) var(--nx-heading);
+  font-variant-numeric: tabular-nums;
+}
+.nex-briefing__next {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  min-height: 48px;
+  background: var(--nx-glass-bg);
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+}
+.nex-briefing__next > span {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+  overflow-wrap: anywhere;
+}
+.nex-briefing__next small {
+  color: var(--muted);
+  font-size: 11px;
+}
+.nex-briefing__next svg {
+  color: var(--cyan);
+  flex: none;
+}
+@media (max-width: 820px) {
+  .nex-briefing__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nex-briefing__heading {
+    flex-wrap: wrap;
   }
 }

@@ -1,4 +1,4 @@
-import { CalendarDays, Clock3, Layers3, Target, BookOpen, ListChecks } from "lucide-react";
+import { CalendarDays, Clock3, Layers3, Target, BookOpen, ListChecks, Monitor, Activity, Inbox } from "lucide-react";
 
 const instruments = [
   { label: "Agenda", command: "O que tenho hoje?", Icon: CalendarDays },
@@ -7,6 +7,9 @@ const instruments = [
   { label: "Projetos", command: "Mostre projetos", Icon: Layers3 },
   { label: "Estudos", command: "Estudos de hoje", Icon: BookOpen },
   { label: "Rotinas", command: "Rotinas de hoje", Icon: ListChecks },
+  { label: "Briefing", command: "Resumo operacional", Icon: Activity },
+  { label: "Caixa de entrada", command: "Mostre caixa de entrada", Icon: Inbox },
+  { label: "Meu Mac", command: "Estado do Mac", Icon: Monitor },
 ];
 
 export function NexFlightDeck({
