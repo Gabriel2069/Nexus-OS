@@ -1,5 +1,5 @@
-const CACHE = "nexos-shell-v5";
-const SHELL = ["/", "/manifest.webmanifest", "/nexos-mark.svg", "/nexos-symbol.svg", "/apple-touch-icon.png"];
+const CACHE = "nexos-shell-v6";
+const SHELL = ["/", "/manifest.webmanifest", "/nexos-mark.svg", "/nexos-symbol.svg", "/apple-touch-icon.png", "/nexos-favicon.svg", "/nexos-app-icon.svg", "/apple-touch-light.png", "/apple-touch-dark.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)));
