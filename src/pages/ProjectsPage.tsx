@@ -257,6 +257,7 @@ export function ProjectsPage() {
           {actionError}
         </p>
       )}
+      <div className="portfolio-command">
       <section className="projects-metrics">
         <SurfaceCard tone="violet">
           <span>Progresso médio</span>
@@ -311,6 +312,8 @@ export function ProjectsPage() {
         </div>
       </SurfaceCard>
 
+      </div>
+      <section className="portfolio-filter-frame" aria-label="Pesquisar no portfólio"><div className="portfolio-filter-title"><span className="eyebrow">Atlas / catálogo</span><h2>Portfólio de projetos</h2></div>
       <section className="execution-filters" aria-label="Recorte dos projetos">
         <label>
           Buscar projeto
@@ -361,12 +364,13 @@ export function ProjectsPage() {
         </span>
       </section>
 
+      </section>
       <section
         className={`project-workspace ${selected ? "has-inspector" : ""}`}
       >
         <div className="project-portfolio-grid project-portfolio-grid--interactive">
           {portfolio.length ? (
-            portfolio.map((project) => {
+            portfolio.map((project, index) => {
               const linked = workspace.missions.filter(
                 (m) =>
                   m.project_id === project.id &&
@@ -381,7 +385,7 @@ export function ProjectsPage() {
                   key={project.id}
                   onClick={() => inspect(project)}
                 >
-                  <CosmicTexture />
+                  <div className="portfolio-index" aria-hidden="true">{String(index + 1).padStart(2,"0")}</div>
                   <div className="project-command-card__top">
                     <span
                       className={`rank-badge rank-${project.priority === "Crítica" ? "S" : project.priority === "Alta" ? "A" : project.priority === "Média" ? "B" : "C"}`}
@@ -390,10 +394,11 @@ export function ProjectsPage() {
                     </span>
                     <span>Nv. {project.level}</span>
                   </div>
-                  <h3>{project.name}</h3>
+                  <div className="portfolio-project-copy"><h3>{project.name}</h3>
                   <p>
                     {project.description || "Resultado maior em andamento."}
-                  </p>
+                  </p></div>
+                  <div className="portfolio-progress-lens"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="var(--hairline)" strokeWidth="3"/><circle cx="32" cy="32" r="27" fill="none" stroke="var(--deck-accent)" strokeWidth="3" pathLength="100" strokeDasharray={`${Math.max(0,Math.min(100,project.progress))} 100`} strokeLinecap="round" transform="rotate(-90 32 32)"/></svg><strong>{project.progress}<small>%</small></strong></div>
                   <div className="project-progress-line">
                     <div>
                       <span>Progresso</span>

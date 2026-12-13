@@ -121,27 +121,7 @@ export function InboxPage() {
           {inbox.length} pendência{inbox.length === 1 ? "" : "s"}
         </span>
       </header>
-      <section className="inbox-command-grid">
-        <SurfaceCard tone="amber" className="inbox-capture-card">
-          <span className="eyebrow">Captura rápida</span>
-          <h2>Libere espaço na cabeça.</h2>
-          <p>Anote agora. O destino pode esperar pelo contexto certo.</p>
-          <button
-            className="primary-button"
-            onClick={() => emitUI("quickAdd", { type: "inbox" })}
-          >
-            <Sparkles size={16} />
-            Capturar uma ideia
-          </button>
-        </SurfaceCard>
-        <SurfaceCard eyebrow="Processar bem" title="Três decisões, com calma">
-          <ol className="inbox-rule-list">
-            <li>Isso exige uma ação?</li>
-            <li>Quando precisa voltar à sua atenção?</li>
-            <li>É independente ou pertence a um projeto?</li>
-          </ol>
-        </SurfaceCard>
-      </section>
+      <div className="inbox-processing-desk">
       <section className={`inbox-workspace ${selected ? "has-inspector" : ""}`}>
         <SurfaceCard
           eyebrow="Pendências"
@@ -344,6 +324,28 @@ export function InboxPage() {
           </aside>
         )}
       </section>
+      <section className="inbox-command-grid">
+        <SurfaceCard tone="amber" className="inbox-capture-card">
+          <span className="eyebrow">Captura rápida</span>
+          <h2>Libere espaço na cabeça.</h2>
+          <p>Anote agora. O destino pode esperar pelo contexto certo.</p>
+          <button
+            className="primary-button"
+            onClick={() => emitUI("quickAdd", { type: "inbox" })}
+          >
+            <Sparkles size={16} />
+            Capturar uma ideia
+          </button>
+        </SurfaceCard>
+        <SurfaceCard eyebrow="Processar bem" title="Três decisões, com calma">
+          <ol className="inbox-rule-list">
+            <li>Isso exige uma ação?</li>
+            <li>Quando precisa voltar à sua atenção?</li>
+            <li>É independente ou pertence a um projeto?</li>
+          </ol>
+        </SurfaceCard>
+      </section>
+      </div>
     </div>
   );
 }

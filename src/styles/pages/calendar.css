@@ -432,3 +432,13 @@
     height: 25px;
   }
 }
+
+.calendar-chart-column{min-width:0;display:grid;gap:18px;align-content:start;}
+.calendar-page .calendar-layout--consultable{grid-template-columns:minmax(0,1.45fr) minmax(290px,1fr);gap:14px;}
+.calendar-chart-column .calendar-card{border-radius:24px 10px 10px 24px;}
+.calendar-page .calendar-day-inspector{display:grid;gap:14px;border-left:1px solid var(--deck-hairline);padding-left:14px;}
+.calendar-page .day-inspector-card{background:linear-gradient(150deg,var(--deck-metal),var(--material));border-radius:10px 24px 24px 10px;}
+.calendar-day-band{height:8px;background:var(--hairline);border-radius:4px;overflow:hidden;margin-block:14px;}
+.calendar-day-band span{display:block;height:100%;background:var(--deck-accent);}
+.calendar-page .calendar-horizon{grid-template-columns:1fr;}
+@media(max-width:1000px){.calendar-page .calendar-layout--consultable{grid-template-columns:1fr;}.calendar-page .calendar-day-inspector{border-left:0;padding-left:0;}.calendar-chart-column .calendar-card,.calendar-page .day-inspector-card{border-radius:18px;}}

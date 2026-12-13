@@ -247,8 +247,9 @@ export function FocusPage() {
       {workspaceError && (
         <WorkspaceFeedback error={workspaceError} retry={refresh} />
       )}
-      <section className="focus-layout">
+      <section className="focus-layout concentration-chamber">
         <SurfaceCard tone="indigo" className="focus-console">
+          <div className="concentration-chamber__caption"><span className="eyebrow">Câmara / sessão</span><span>{running ? "Em execução" : active ? "Pausada" : "Preparação"}</span></div>
           <div className="focus-modes">
             {[...new Set([25, 45, 60, 90, minutes])]
               .sort((a, b) => a - b)
@@ -264,7 +265,7 @@ export function FocusPage() {
                 </button>
               ))}
           </div>
-          <div className="focus-clock">
+          <div className="concentration-lens"><div className="concentration-lens__axis" aria-hidden="true"/><div className="focus-clock">
             <div
               className="focus-clock__ring"
               style={{ "--progress": `${progress * 360}deg` } as CSSProperties}
@@ -276,6 +277,7 @@ export function FocusPage() {
                 </small>
               </div>
             </div>
+          </div>
           </div>
           <select
             aria-label="Missão vinculada"
