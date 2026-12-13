@@ -126,7 +126,8 @@ try {
     assert.equal(await page.locator("html").getAttribute("data-theme-mode"),"system");
     await page.emulateMedia({colorScheme:"dark"});
     await page.waitForFunction(()=>document.documentElement.dataset.theme==="dark");
-    await page.getByRole("button",{name:/Aparência automática.*Alternar aparência/}).first().click();
+    await page.getByRole("button",{name:"Preferências de aparência",exact:true}).click();
+    await page.getByRole("button",{name:/Aparência automática.*Alternar aparência/}).click();
     await page.waitForFunction(()=>document.documentElement.dataset.themeMode==="light");
     await page.emulateMedia({colorScheme:"dark"});
     assert.equal(await page.locator("html").getAttribute("data-theme"),"light");
