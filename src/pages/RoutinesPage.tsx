@@ -15,6 +15,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation } from "../lib/router";
 import { UI_EVENTS } from "../lib/ui-events";
 import { SurfaceCard } from "../components/SurfaceCard";
+import { RoutineRhythm } from "../components/RoutineRhythm";
 import { useNexus } from "../context/NexusContext";
 
 export function RoutinesPage() {
@@ -208,6 +209,7 @@ export function RoutinesPage() {
       </section>
 
       </section>
+      <RoutineRhythm />
       <div className="rhythm-register-heading"><span className="eyebrow">Sequências registradas</span><h2>Rituais do cotidiano</h2></div>
       <section
         className={`routine-workspace ${selected ? "has-inspector" : ""}`}
