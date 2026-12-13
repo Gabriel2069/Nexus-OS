@@ -351,3 +351,31 @@ test("A23 calendar capacity clips boundaries, merges overlap and ignores optiona
   assert.deepEqual(c.windows.map(w => w.minutes), [180, 480]);
   assert.equal(calendarCapacity(items, date("22:00"), date("07:00")).freeMinutes, 0);
 });
+
+test("A24 memory lookup is local, scoped, accent-insensitive and ranked without mutation", async () => {
+  const { searchMemories } = await import("../src/lib/nex-memory.ts");
+  const memory = (id, module, content) => ({id, module, content, agent:"N.E.X"});
+  const rows = [
+    memory("a","estudos","Revisão de anatomia"),
+    memory("b","geral","Anatomia e revisão"),
+    memory("c","estudos","Revisão anatomia"),
+    memory("d","financas","Orçamento"),
+  ];
+  const before = structuredClone(rows);
+  assert.deepEqual(searchMemories(rows,"revisao anatomia").map(m => m.id), ["c","a","b"]);
+  assert.deepEqual(searchMemories(rows,"revisão","estudos").map(m => m.id), ["a","c"]);
+  assert.deepEqual(searchMemories(rows,"inexistente"), []);
+  assert.deepEqual(rows, before);
+  assert.deepEqual(parseLocalIntent("Listar memórias"), {kind:"memorySearch",query:"",module:"all"});
+  assert.deepEqual(parseLocalIntent("Memórias de Estudos"), {kind:"memorySearch",query:"",module:"estudos"});
+  assert.deepEqual(parseLocalIntent("Buscar memória: revisão"), {kind:"memorySearch",query:"revisão",module:"all"});
+  assert.deepEqual(parseLocalIntent("Guardar memória de Estudos: Revisar anatomia"), {
+    kind:"operation",operation:{kind:"memory.save",payload:{module:"estudos",content:"Revisar anatomia"}},
+  });
+  assert.equal(parseLocalIntent("Memórias de constructor"), null);
+  const original = {id:"stable",key:"memory-search",title:"Memórias",body:{kind:"memory",query:"a",module:"all"},minimized:true};
+  const next = addNexWindow([original], {...original,id:"other",body:{kind:"memory",query:"b",module:"estudos"}});
+  assert.equal(next[0].id,"stable");
+  assert.equal(next[0].body.query,"b");
+  assert.equal(next[0].minimized,false);
+});

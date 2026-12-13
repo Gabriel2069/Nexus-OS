@@ -1,6 +1,7 @@
-import type { NexOperation, NexPanel } from "./nex-tools.ts";
+import type { NexOperation, NexPanel, NexArea } from "./nex-tools.ts";
 export type NexWindowBody =
   | { kind: "data"; data: unknown }
+  | { kind: "memory"; query: string; module: NexArea | "all" }
   | { kind: "panel"; panel: NexPanel }
   | { kind: "operation"; operation: NexOperation; operationId: string }
   | { kind: "workflow"; steps: {id:string; operation:NexOperation}[] }
@@ -83,12 +84,14 @@ export function addNexWindow(
         ...previous,
         title:
           (previous.body.kind === "data" && next.body.kind === "data") ||
-          (previous.body.kind === "plan" && next.body.kind === "plan")
+          (previous.body.kind === "plan" && next.body.kind === "plan") ||
+          (previous.body.kind === "memory" && next.body.kind === "memory")
             ? next.title
             : previous.title,
         body:
           (previous.body.kind === "data" && next.body.kind === "data") ||
-          (previous.body.kind === "plan" && next.body.kind === "plan")
+          (previous.body.kind === "plan" && next.body.kind === "plan") ||
+          (previous.body.kind === "memory" && next.body.kind === "memory")
             ? next.body
             : previous.body,
         minimized: false,

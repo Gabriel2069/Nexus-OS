@@ -1,4 +1,5 @@
 import { parseGoogleIntent, type GoogleIntent } from "./nex-google-command";
+import { memoryModule } from "./nex-memory";
 import { projectSummary, executionCandidates } from "./execution-plan";
 import {
   localNexCommand,
@@ -28,6 +29,7 @@ export type LocalIntent = GoogleIntent
   | { kind: "prepareFocus"; minutes: number }
   | { kind: "capabilities" }
   | { kind: "operationHistory" }
+  | { kind: "memorySearch"; query: string; module: NexArea | "all" }
   | { kind:"googlePlan"; minutes:number }
   | { kind: "workflow"; operations: NexOperation[] }
   | { kind: "view"; view: LocalView }
@@ -92,6 +94,10 @@ export const localExamples = [
   "Estado do sistema",
   "Histórico de operações",
   "Guardar memória: Preferência de estudo",
+  "Guardar memória de Estudos: Preferência de revisão",
+  "Listar memórias",
+  "Buscar memória: revisão",
+  "Memórias de Estudos",
   "Revisão semanal: Balanço da semana",
   "Criar documento Google: Notas",
   "Criar planilha Google: Controle",
@@ -129,6 +135,25 @@ export function parseLocalIntent(raw: string): LocalIntent | null {
   if(focus){const minutes=Number(focus[1]);return minutes>=5&&minutes<=240?{kind:"prepareFocus",minutes}:null;}
   const projectPlan=/^planejar projeto\s*:\s*(.+)$/i.exec(raw);
   if(projectPlan)return projectPlan[1].trim().length<=200?{kind:"projectPlan",title:projectPlan[1].trim()}:null;
+  if (/^(listar memorias|mostrar memorias|minhas memorias)$/.test(value))
+    return { kind: "memorySearch", query: "", module: "all" };
+  const memorySearch = /^buscar mem[oó]rias?\s*:\s*(.+)$/i.exec(raw);
+  if (memorySearch) {
+    const query = memorySearch[1].trim();
+    return query.length >= 2 && query.length <= 100
+      ? { kind: "memorySearch", query, module: "all" } : null;
+  }
+  const scopedList = /^mem[oó]rias de (.+)$/i.exec(raw);
+  if (scopedList) {
+    const module = memoryModule(scopedList[1]);
+    return module ? { kind: "memorySearch", query: "", module } : null;
+  }
+  const scopedSave = /^guardar mem[oó]ria de ([^:]+)\s*:\s*(.+)$/i.exec(raw);
+  if (scopedSave) {
+    const module = memoryModule(scopedSave[1]);
+    const op = module && validatedOperation({kind:"memory.save",payload:{module,content:scopedSave[2]}});
+    return op ? {kind:"operation",operation:op} : null;
+  }
   const memory=/^(?:guardar mem[oó]ria|lembrar|revis[aã]o semanal)\s*:\s*(.+)$/i.exec(raw);
   if(memory){
     const op=validatedOperation(value.startsWith("revisao semanal")?{kind:"review.save",payload:{note:memory[1]}}:{kind:"memory.save",payload:{module:"geral",content:memory[1]}});
