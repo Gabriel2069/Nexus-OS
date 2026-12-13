@@ -1,5 +1,6 @@
 import { StellarSpark } from "../components/CosmicEnvironment";
 import { ExecutionWorkbench } from "../components/ExecutionWorkbench";
+import { WeeklyWorkbench } from "../components/WeeklyWorkbench";
 export function PlanningPage() {
   return (
     <div className="page-stack planning-page">
@@ -17,6 +18,7 @@ export function PlanningPage() {
         </div>
       </header>
       <ExecutionWorkbench />
+      <WeeklyWorkbench />
     </div>
   );
 }
