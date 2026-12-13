@@ -276,3 +276,6 @@
 .routines-page .routine-select-card{border:0;border-bottom:1px solid var(--hairline);border-radius:0;background:transparent;box-shadow:none;}
 .routines-page .routine-select-card.selected{background:color-mix(in srgb,var(--green) 7%,var(--panel));box-shadow:inset 2px 0 var(--green);}
 @media(max-width:900px){.rhythm-station{grid-template-columns:1fr;}.rhythm-station .routine-now-signal,.rhythm-station .routine-summary>.surface-card{border-radius:18px;}}
+
+.rhythm-station .routine-now-signal,.rhythm-station .routine-summary>.surface-card{border-radius:12px;}
+.rhythm-station .routine-now-signal{background:radial-gradient(ellipse at 0 0,color-mix(in srgb,var(--green) 6%,transparent),transparent 65%),var(--material);}

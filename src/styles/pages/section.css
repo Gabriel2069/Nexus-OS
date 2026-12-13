@@ -216,3 +216,6 @@
 .contextual-section-page[data-context-atlas="archive"] .context-atlas__records{border:1px solid var(--deck-hairline);border-radius:18px;padding:18px;}
 .contextual-section-page[data-context-atlas="knowledge"] .context-atlas__signal .context-signal-card{background:radial-gradient(ellipse at 5% 10%,color-mix(in srgb,var(--cyan) 14%,transparent),transparent 65%),var(--material);}
 @media(max-width:900px){.context-atlas,.contextual-section-page[data-context-atlas="horizon"] .context-atlas__signal{grid-template-columns:1fr;}.context-atlas__signal .contextual-metrics{grid-template-columns:repeat(2,minmax(0,1fr));border:0;}.contextual-section-page[data-context-atlas="history"] .context-atlas__records{border:0;padding-left:0;}}
+
+.context-atlas__signal .context-signal-card,.contextual-section-page[data-context-atlas="archive"] .context-atlas__records{border-radius:12px;}
+.contextual-section-page[data-context-atlas="knowledge"] .context-atlas__signal .context-signal-card{background:linear-gradient(145deg,color-mix(in srgb,var(--cyan) 5%,var(--panel)),var(--material));}

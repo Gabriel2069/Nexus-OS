@@ -442,3 +442,7 @@
 .calendar-day-band span{display:block;height:100%;background:var(--deck-accent);}
 .calendar-page .calendar-horizon{grid-template-columns:1fr;}
 @media(max-width:1000px){.calendar-page .calendar-layout--consultable{grid-template-columns:1fr;}.calendar-page .calendar-day-inspector{border-left:0;padding-left:0;}.calendar-chart-column .calendar-card,.calendar-page .day-inspector-card{border-radius:18px;}}
+
+.calendar-chart-column .calendar-card,.calendar-page .day-inspector-card{border-radius:12px;}
+.calendar-day-band{height:5px;border-radius:1px;}
+.calendar-page .free-window{border-radius:4px;background:transparent;border:0;border-bottom:1px solid var(--hairline);}

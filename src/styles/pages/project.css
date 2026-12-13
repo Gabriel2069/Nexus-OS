@@ -373,3 +373,8 @@
 .portfolio-constellation__states strong{font:500 17px var(--nx-heading);}
 @media(max-width:1050px){.portfolio-constellation{grid-template-columns:1fr 1fr;}.portfolio-constellation__states{grid-column:1/-1;}}
 @media(max-width:520px){.portfolio-constellation{padding:15px;gap:12px;}.portfolio-constellation__orbit{max-width:140px;}.portfolio-constellation__orbit strong{font-size:25px;}}
+
+.atlas-shell .portfolio-constellation{background:linear-gradient(110deg,color-mix(in srgb,var(--blue) 5%,var(--panel)),transparent);}
+.atlas-shell .portfolio-command .project-create{border-radius:10px;background:var(--material);}
+.atlas-shell .portfolio-project-copy h3{font-weight:500;letter-spacing:-.03em;}
+.portfolio-constellation__orbit strong,.portfolio-progress-lens strong{font-variant-numeric:tabular-nums;}

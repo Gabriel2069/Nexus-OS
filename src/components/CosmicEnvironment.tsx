@@ -32,48 +32,42 @@ export function CosmicLens() {
     </div>
   );
 }
+// A18: low-light astronomical optics. One static SVG, no per-frame background work.
 const skies: Record<string,{hue:string; secondary:string; angle:number; x:number; y:number}> = {
- central:{hue:"#73c7ff",secondary:"#9274df",angle:-25,x:1185,y:34},
- time:{hue:"#73d3d9",secondary:"#446dd6",angle:-12,x:1320,y:100},
- work:{hue:"#809aff",secondary:"#5163d9",angle:-36,x:1260,y:10},
- life:{hue:"#b59af4",secondary:"#8b5cbe",angle:22,x:1160,y:65},
- data:{hue:"#e9bc79",secondary:"#a66661",angle:-18,x:1310,y:120},
- knowledge:{hue:"#82c7ba",secondary:"#527ac2",angle:34,x:1230,y:55},
+ central:{hue:"#8dbbce",secondary:"#253e58",angle:-25,x:1400,y:-140},
+ time:{hue:"#83b5b9",secondary:"#244452",angle:-12,x:1350,y:25},
+ work:{hue:"#8ea6c0",secondary:"#263a58",angle:-36,x:1470,y:5},
+ life:{hue:"#ad9dbd",secondary:"#40324e",angle:22,x:1430,y:-70},
+ data:{hue:"#c5ac85",secondary:"#493d32",angle:-18,x:1510,y:130},
+ knowledge:{hue:"#8cb3a5",secondary:"#294b49",angle:34,x:1390,y:40},
 };
-const stars=Array.from({length:145},(_,i)=>{
- const x=(i*197.173+17)%1440, y=(i*i*13.137+i*31.731+9)%900;
- return {x,y,r:i%17===0?1.45:i%4===0?.85:.42,alpha:i%7===0?.7:.24};
-});
+const stars=Array.from({length:170},(_,i)=>({x:(i*197.173+17)%1440,y:(i*i*13.137+i*31.731+9)%900,r:i%23===0?1.2:i%5===0?.65:.36,alpha:i%11===0?.62:.22}));
 export function CosmicEnvironment({sector="central"}:{sector?:string}={}) {
- const sky=skies[sector]??skies.central;
- const id="atlas-sky-"+sector;
+ const sky=skies[sector]??skies.central, id="atlas-sky-"+sector;
  return <div className="nexos-environment atlas-environment" aria-hidden="true" data-sky={sector}>
-   <svg className="atlas-sky" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
-    <defs>
-      <radialGradient id={id+"nebula"} cx=".63" cy=".3" r=".7"><stop stopColor={sky.secondary} stopOpacity=".53"/><stop offset=".45" stopColor={sky.hue} stopOpacity=".12"/><stop offset="1" stopColor="#02040c" stopOpacity="0"/></radialGradient>
-      <radialGradient id={id+"aura"}><stop offset=".63" stopColor={sky.hue} stopOpacity="0"/><stop offset=".78" stopColor={sky.hue} stopOpacity=".12"/><stop offset=".84" stopColor={sky.hue} stopOpacity=".32"/><stop offset="1" stopColor={sky.hue} stopOpacity="0"/></radialGradient>
-      <radialGradient id={id+"planet"} cx=".16" cy=".27" r=".94"><stop stopColor={sky.hue}/><stop offset=".18" stopColor={sky.secondary}/><stop offset=".42" stopColor="#20253f"/><stop offset=".66" stopColor="#0a1121"/><stop offset="1" stopColor="#050812"/></radialGradient>
-      <linearGradient id={id+"veil"} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#070a13" stopOpacity=".85"/><stop offset=".55" stopColor="#070a13" stopOpacity=".42"/><stop offset="1" stopColor="#070a13" stopOpacity=".06"/></linearGradient>
-      <clipPath id={id+"clip"}><circle cx="0" cy="0" r="280"/></clipPath>
-    </defs>
-    <rect width="1440" height="900" fill={"url(#"+id+"nebula)"}/>
-    <g fill="#e7f3ff">{stars.map((star,i)=><circle key={i} cx={star.x} cy={star.y} r={star.r} opacity={star.alpha}/>)}</g>
-    <g transform={`translate(${sky.x} ${sky.y}) rotate(${sky.angle})`}>
-      <circle r="345" fill={"url(#"+id+"aura)"}/>
-      <g stroke={sky.hue} opacity=".48"><ellipse rx="448" ry="125" strokeWidth="1"/><ellipse rx="465" ry="145" strokeDasharray="22 6 2 12" strokeWidth=".7"/><ellipse rx="490" ry="168" strokeWidth=".5"/><ellipse rx="420" ry="109" strokeWidth="2.2" opacity=".42"/></g>
-      <circle r="280" fill={"url(#"+id+"planet)"} stroke={sky.hue} strokeOpacity=".7" strokeWidth="1.5"/>
-      <g clipPath={"url(#"+id+"clip)"} opacity=".18" stroke={sky.hue} strokeWidth=".8">
-        {Array.from({length:21},(_,i)=><path key={i} d={`M-300 ${i*29-320} Q-65 ${i*29-410} 40 ${i*29-295} T305 ${i*29-240}`}/>)}
-      </g>
-      <path d="M-445 8 A448 125 0 0 0 445 8" stroke={sky.hue} strokeOpacity=".76" strokeWidth="2"/>
-      <path d="M-465 3 A465 145 0 0 0 465 3" stroke={sky.hue} strokeOpacity=".35" strokeDasharray="3 8"/>
-      <circle cx="-340" cy="82" r="3" fill="#e7f3ff"/><circle cx="391" cy="-66" r="2" fill={sky.hue}/>
-    </g>
-    <g stroke={sky.hue} opacity=".23"><path d="M20 658Q700 425 1450 756"/><path d="M0 713Q700 482 1450 802" strokeDasharray="3 9"/><path d="M0 765Q700 536 1450 853"/></g>
-    <rect width="1440" height="900" fill={"url(#"+id+"veil)"}/>
-    <g stroke={sky.hue} opacity=".55"><path d="M1365 454V490M1347 472H1383"/><circle cx="1365" cy="472" r="9" strokeDasharray="2 4"/><path d="M1086 398L1245 470L1365 472" strokeDasharray="2 7"/></g>
-   </svg>
-   <div className="atlas-sky-vignette"/>
+ <svg className="atlas-sky" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+ <defs>
+ <radialGradient id={id+"nebula"} cx=".78" cy=".17" r=".75"><stop stopColor={sky.secondary} stopOpacity=".72"/><stop offset=".45" stopColor={sky.secondary} stopOpacity=".24"/><stop offset="1" stopColor="#080b10" stopOpacity="0"/></radialGradient>
+ <radialGradient id={id+"limb"} cx=".06" cy=".38" r=".94"><stop stopColor={sky.hue} stopOpacity=".75"/><stop offset=".12" stopColor={sky.secondary}/><stop offset=".44" stopColor="#121b27"/><stop offset=".79" stopColor="#080b10"/><stop offset="1" stopColor="#06080d"/></radialGradient>
+ <radialGradient id={id+"aura"}><stop offset=".80" stopColor={sky.hue} stopOpacity="0"/><stop offset=".87" stopColor={sky.hue} stopOpacity=".18"/><stop offset=".9" stopColor={sky.hue} stopOpacity=".08"/><stop offset="1" stopColor={sky.hue} stopOpacity="0"/></radialGradient>
+ <linearGradient id={id+"veil"}><stop stopColor="#080b10" stopOpacity=".82"/><stop offset=".52" stopColor="#080b10" stopOpacity=".35"/><stop offset="1" stopColor="#080b10" stopOpacity=".04"/></linearGradient>
+ <clipPath id={id+"clip"}><circle r="420"/></clipPath>
+ </defs>
+ <rect width="1440" height="900" fill={"url(#"+id+"nebula)"}/>
+ <g fill="#e7f3ff">{stars.map((p,i)=><circle key={i} cx={p.x} cy={p.y} r={p.r} opacity={p.alpha}/>)}</g>
+ <g transform={`translate(${sky.x} ${sky.y}) rotate(${sky.angle})`}>
+ <circle r="478" fill={"url(#"+id+"aura)"}/>
+ <g stroke={sky.hue} opacity=".29"><ellipse rx="660" ry="166" strokeWidth=".7"/><ellipse rx="681" ry="181" strokeWidth=".45" strokeDasharray="18 6 2 9"/><ellipse rx="704" ry="196" strokeWidth=".5"/><ellipse rx="637" ry="153" strokeWidth="1.3"/></g>
+ <circle r="420" fill={"url(#"+id+"limb)"} stroke={sky.hue} strokeOpacity=".42" strokeWidth=".85"/>
+ <g clipPath={"url(#"+id+"clip)"} stroke={sky.hue} opacity=".065">
+ {Array.from({length:30},(_,i)=><path key={i} d={`M-440 ${i*29-440} Q-175 ${i*29-520} 20 ${i*29-431} T440 ${i*29-375}`}/>)}
+ </g>
+ <path d="M-420 0 A420 420 0 0 1 0 -420" stroke={sky.hue} strokeOpacity=".64" strokeWidth="1.5"/>
+ <path d="M-660 0 A660 166 0 0 0 660 0" stroke={sky.hue} strokeOpacity=".36" strokeWidth="1.2"/>
+ </g>
+ <g stroke={sky.hue} opacity=".16"><path d="M0 760 Q720 465 1450 790"/><path d="M0 787 Q720 498 1450 822" strokeDasharray="1 8"/><path d="M0 822 Q720 535 1450 858"/></g>
+ <rect width="1440" height="900" fill={"url(#"+id+"veil)"}/>
+ </svg><div className="atlas-sky-vignette"/>
  </div>;
 }
 

@@ -87,3 +87,9 @@ N.E.X deixa de ser dois cartões equivalentes: quadro único de comando, núcleo
 A17 complemento: mapa clicável dos estados reais dos projetos, espectro de ranks das missões conforme recorte e instrumento semicircular de energia no check-in. Os filtros continuam locais, não escrevem no banco. A recomendação de missões passa a usar a mesma elegibilidade do planejador/N.E.X. Teste de navegador executa comando Agenda e alterna Comando/Conversa no N.E.X.
 
 Crivo A17 inicial: 47 capturas + teste de navegação renderizados, sem falhas/overflow no relatório. Inspeção desktop e tema claro revelou comando fora da primeira dobra; mobile abriu deslocado por scrollIntoView. Ajustados núcleo, ordem dos controles, scroll interno da conversa e captura no topo. Contraste ciano reforçado. Reavaliar a revisão final.
+
+## A18 · Materiais de precisão
+
+Preserva A16–A17 e remove excesso de tratamento lúdico: paleta de grafite, titânio e ciano dessaturado, Inter para hierarquia editorial, monoespaçada para dados técnicos. Horizontes astronômicos escuros e recortados, órbitas finas, destaque sem saturação, bordas estruturais e reflexos contidos. Núcleo N.E.X com graduação angular de 3 graus e base de projeção em duas camadas; marcas representam geometria, não medições inventadas. Sem novas dependências ou loops. Tema claro, acessibilidade e controles existentes preservados.
+
+A18 revisão: especialização de materiais em Agora, Hoje, Projetos, Missões, RPG, Foco e Finanças; graduação da bússola em quartos de hora. Os dois seletores de títulos apontados pelo primeiro CI foram movidos para seus proprietários, sem alterar foundations.

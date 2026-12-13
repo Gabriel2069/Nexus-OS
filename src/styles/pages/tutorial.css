@@ -223,3 +223,6 @@
 .flight-manual .tutorial-step__icon{width:48px;height:58px;border-radius:12px;display:grid;gap:4px;place-content:center;text-align:center;}
 .flight-manual .tutorial-step__icon small{font:500 10px var(--nx-display);}
 @media(max-width:900px){.flight-manual{grid-template-columns:1fr;}.flight-manual>.surface-card{border-radius:20px;}}
+
+.flight-manual>.surface-card{border-radius:12px;}
+.flight-manual .tutorial-step__icon{border-radius:6px;}

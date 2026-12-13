@@ -407,3 +407,8 @@
 .mission-rank-spectrum__bars strong{font:500 13px var(--nx-display);}
 .mission-rank-spectrum__bars span{font:500 11px var(--nx-display);}
 .atlas-shell .mission-command-deck .mission-context-strip button:first-child{background:radial-gradient(ellipse at 10% 0%,color-mix(in srgb,var(--blue) 20%,transparent),transparent 75%);}
+
+.atlas-shell .mission-command-deck{border-radius:12px;}
+.atlas-shell .mission-command-deck .mission-context-strip button:first-child{background:radial-gradient(ellipse at 10% 0%,color-mix(in srgb,var(--blue) 9%,transparent),transparent 75%);}
+.mission-rank-spectrum__bars i,.mission-rank-spectrum__bars b{border-radius:1px;}
+.mission-rank-spectrum__bars button{border-radius:4px;}

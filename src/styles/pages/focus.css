@@ -810,3 +810,6 @@
 
 .atlas-shell .concentration-chamber .focus-console{background:radial-gradient(ellipse at 50% 43%,color-mix(in srgb,var(--cyan) 15%,transparent),transparent 49%),linear-gradient(160deg,var(--material),color-mix(in srgb,var(--bg) 75%,transparent));border-radius:44px;border-color:var(--deck-hairline);}
 .atlas-shell .concentration-lens__axis{inset:0 8%;background:linear-gradient(90deg,transparent,var(--deck-hairline),transparent) center/100% 1px no-repeat,repeating-radial-gradient(ellipse at center,transparent 0 23%,color-mix(in srgb,var(--cyan) 12%,transparent) 23.2% 23.5%,transparent 23.8% 31%);}
+
+.atlas-shell .concentration-chamber .focus-console{border-radius:20px;background:radial-gradient(ellipse at 50% 43%,color-mix(in srgb,var(--cyan) 8%,transparent),transparent 52%),linear-gradient(160deg,var(--material),color-mix(in srgb,var(--bg) 80%,transparent));}
+.atlas-shell .concentration-lens__axis{opacity:.6;}

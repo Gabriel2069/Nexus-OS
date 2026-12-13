@@ -289,3 +289,6 @@
 @media(min-width:1250px){.inbox-processing-desk:has(.has-inspector){grid-template-columns:1fr;}.inbox-processing-desk .inbox-workspace.has-inspector{grid-template-columns:minmax(0,1fr) minmax(310px,1.25fr);}.inbox-processing-desk:has(.has-inspector) .inbox-command-grid{grid-template-columns:1fr 1fr;}}
 @media(max-width:900px){.inbox-processing-desk{grid-template-columns:1fr;}.inbox-processing-desk .inbox-command-grid{grid-template-columns:1fr 1fr;}}
 @media(max-width:600px){.inbox-processing-desk .inbox-command-grid{grid-template-columns:1fr;}}
+
+.inbox-processing-desk .inbox-capture-card,.inbox-processing-desk .inbox-inspector>.surface-card{border-radius:12px;}
+.inbox-processing-desk .inbox-inspector>.surface-card{border-top-width:1px;}
