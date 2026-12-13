@@ -22,6 +22,7 @@ import { supabase } from "../lib/supabase";
 import { emitUI } from "../lib/ui-events";
 import { occurrencesForDay, upcomingOccurrences } from "../lib/routine-context";
 import type { CalendarOccurrence } from "../lib/routine-context";
+import { calendarCapacity } from "../lib/time-capacity";
 
 const weekday = ["DOM", "SEG", "TER", "QUA", "QUI", "SEX", "SÁB"];
 const TZ = "America/Sao_Paulo";
@@ -89,55 +90,16 @@ function atLocal(date: Date, hhmm: string) {
 function isTimed(event: CalendarOccurrence) {
   return event.end.getTime() - event.start.getTime() < 20 * 60 * 60_000;
 }
-function durationMinutes(start: Date, end: Date) {
-  return Math.max(0, Math.round((end.getTime() - start.getTime()) / 60_000));
-}
 function focusPreset(minutes: number) {
   return minutes >= 90 ? 90 : minutes >= 60 ? 60 : minutes >= 45 ? 45 : 25;
 }
 
 function freeWindows(date: Date, events: CalendarOccurrence[], now: Date) {
-  const dayStart = atLocal(date, "07:00");
-  const dayEnd = atLocal(date, "22:00");
-  const isToday = iso(date) === iso(now);
-  let cursor = isToday && now > dayStart ? now : dayStart;
   if (iso(date) < iso(now)) return [];
-  const blocks = events
-    .filter(
-      (event) =>
-        !event.isOptional &&
-        isTimed(event) &&
-        event.end > dayStart &&
-        event.start < dayEnd,
-    )
-    .map((event) => ({
-      start: new Date(Math.max(event.start.getTime(), dayStart.getTime())),
-      end: new Date(Math.min(event.end.getTime(), dayEnd.getTime())),
-    }))
-    .sort((a, b) => a.start.getTime() - b.start.getTime());
-  const merged: { start: Date; end: Date }[] = [];
-  blocks.forEach((block) => {
-    const last = merged.at(-1);
-    if (last && block.start <= last.end) {
-      if (block.end > last.end) last.end = block.end;
-    } else merged.push({ ...block });
-  });
-  const gaps: { start: Date; end: Date; minutes: number }[] = [];
-  merged.forEach((block) => {
-    if (block.end <= cursor) return;
-    if (block.start > cursor) {
-      const minutes = durationMinutes(cursor, block.start);
-      if (minutes >= 25)
-        gaps.push({ start: new Date(cursor), end: block.start, minutes });
-    }
-    if (block.end > cursor) cursor = block.end;
-  });
-  if (cursor < dayEnd) {
-    const minutes = durationMinutes(cursor, dayEnd);
-    if (minutes >= 25)
-      gaps.push({ start: new Date(cursor), end: dayEnd, minutes });
-  }
-  return gaps;
+  const start = atLocal(date, "07:00");
+  const end = atLocal(date, "22:00");
+  const lower = iso(date) === iso(now) && now > start ? now : start;
+  return calendarCapacity(events, lower, end).windows.filter(window => window.minutes >= 25);
 }
 
 export function CalendarPage() {
@@ -148,6 +110,7 @@ export function CalendarPage() {
   const [actionError, setActionError] = useState<string | null>(null);
   const [completing, setCompleting] = useState<string | null>(null);
   const [selectedDate, setSelectedDate] = useState(initialDate);
+  const [view, setView] = useState<"month" | "week">("month");
   const [cursor, setCursor] = useState(() => {
     const d = initialDate();
     return monthDate(d.getUTCFullYear(), d.getUTCMonth());
@@ -182,17 +145,24 @@ export function CalendarPage() {
     return map;
   }, [workspace.missions]);
   const selectedEvents = useMemo(
-    () =>
-      occurrencesForDay(workspace.calendarCommitments, selectedDate).filter(
-        (event) => !["sleep", "recovery"].includes(event.category),
-      ),
+    () => occurrencesForDay(workspace.calendarCommitments, selectedDate),
     [workspace.calendarCommitments, selectedDate],
   );
   const selectedMissions = missionsByDate.get(iso(selectedDate)) ?? [];
   const windows = freeWindows(selectedDate, selectedEvents, now);
-  const busyMinutes = selectedEvents
-    .filter((event) => !event.isOptional && isTimed(event))
-    .reduce((sum, event) => sum + durationMinutes(event.start, event.end), 0);
+  const busyMinutes = calendarCapacity(
+    selectedEvents,
+    atLocal(selectedDate, "00:00"),
+    atLocal(shiftDate(selectedDate, 1), "00:00"),
+  ).busyMinutes;
+  const weekStart = shiftDate(selectedDate, -selectedDate.getUTCDay());
+  const weekDays = Array.from({ length: 7 }, (_, index) => {
+    const date = shiftDate(weekStart, index);
+    const events = occurrencesForDay(workspace.calendarCommitments, date);
+    const capacity = calendarCapacity(events, atLocal(date, "07:00"), atLocal(date, "22:00"));
+    const missions = missionsByDate.get(iso(date)) ?? [];
+    return { date, events, capacity, missions };
+  });
   const upcomingCalendar = useMemo(
     () =>
       upcomingOccurrences(workspace.calendarCommitments, now, 16)
@@ -203,7 +173,7 @@ export function CalendarPage() {
   const selectedIsToday = iso(selectedDate) === iso(now);
 
   function selectDay(date: Date) {
-    const next = new Date(date);
+    const next = civilDate(iso(date));
     setSelectedDate(next);
     setExpandedEvent(null);
     if (next.getUTCMonth() !== month || next.getUTCFullYear() !== year)
@@ -316,12 +286,12 @@ export function CalendarPage() {
         <div className="calendar-chart-column">
         <SurfaceCard className="calendar-card">
           <div className="calendar-toolbar">
-            <strong>{monthLabel}</strong>
+            <strong>{view === "month" ? monthLabel : compactDate(weekStart) + " · " + compactDate(shiftDate(weekStart, 6))}</strong>
             <div>
               <button
-                aria-label="Mês anterior"
+                aria-label={view === "month" ? "Mês anterior" : "Semana anterior"}
                 className="icon-button"
-                onClick={() => setCursor(monthDate(year, month - 1))}
+                onClick={() => view === "month" ? setCursor(monthDate(year, month - 1)) : shiftSelected(-7)}
               >
                 <ChevronLeft size={16} />
               </button>
@@ -329,14 +299,19 @@ export function CalendarPage() {
                 Hoje
               </button>
               <button
-                aria-label="Próximo mês"
+                aria-label={view === "month" ? "Próximo mês" : "Próxima semana"}
                 className="icon-button"
-                onClick={() => setCursor(monthDate(year, month + 1))}
+                onClick={() => view === "month" ? setCursor(monthDate(year, month + 1)) : shiftSelected(7)}
               >
                 <ChevronRight size={16} />
               </button>
             </div>
           </div>
+          <div className="view-switcher" aria-label="Visualização do calendário">
+            <button className={view === "month" ? "active" : ""} aria-pressed={view === "month"} onClick={() => setView("month")}>Mês</button>
+            <button className={view === "week" ? "active" : ""} aria-pressed={view === "week"} onClick={() => setView("week")}>Semana</button>
+          </div>
+          {view === "month" ? <>
           <div className="calendar-weekdays">
             {weekday.map((day) => (
               <span key={day}>{day}</span>
@@ -449,6 +424,26 @@ export function CalendarPage() {
               );
             })}
           </div>
+          </> : (
+            <div className="calendar-week-overview">
+              <p className="panel-copy">Disponibilidade estimada entre 7h e 22h, com sono e recuperação registrados protegidos. Compromissos opcionais e eventos longos não bloqueiam automaticamente. Somente agenda NexOS carregada.</p>
+              <div className="free-window-list">
+                {weekDays.map(({date, events, capacity, missions}) => (
+                  <button key={iso(date)} className="free-window calendar-week-row" aria-pressed={iso(date) === iso(selectedDate)} aria-label={fullDate(date)} onClick={() => selectDay(date)}>
+                    <div>
+                      <strong>{compactDate(date)}</strong>
+                      <span>{events.length} compromissos · {missions.length} missões</span>
+                    </div>
+                    <div className="calendar-week-capacity">
+                      <div className="calendar-day-band" aria-hidden="true"><span style={{width: Math.min(100, capacity.busyMinutes / 900 * 100) + "%"}}/></div>
+                      <span>{Math.floor(capacity.freeMinutes / 60)}h {capacity.freeMinutes % 60}min sem bloqueio</span>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
         </SurfaceCard>
         <SurfaceCard
           tone="green"

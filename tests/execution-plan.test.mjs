@@ -335,3 +335,19 @@ test("ordered planning preserves the first over-budget priority and exposes defe
   assert.equal(ordered.capacity.busyMinutes, 0);
   assert.equal(ordered.policy, "ordered");
 });
+
+test("A23 calendar capacity clips boundaries, merges overlap and ignores optional events", async () => {
+  const { calendarCapacity } = await import("../src/lib/time-capacity.ts");
+  const date = (time) => new Date("2026-12-14T" + time + ":00-03:00");
+  const event = (start, end, isOptional = false) => ({start: date(start), end: date(end), isOptional});
+  const items = [
+    event("06:00", "08:00"), event("07:30", "09:00"),
+    event("11:00", "12:00", true), event("12:00", "13:00"),
+    event("18:00", "17:00"), event("21:00", "23:00"),
+  ];
+  const c = calendarCapacity(items, date("07:00"), date("22:00"));
+  assert.equal(c.busyMinutes, 240);
+  assert.equal(c.freeMinutes, 660);
+  assert.deepEqual(c.windows.map(w => w.minutes), [180, 480]);
+  assert.equal(calendarCapacity(items, date("22:00"), date("07:00")).freeMinutes, 0);
+});

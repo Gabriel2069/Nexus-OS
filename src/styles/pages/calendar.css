@@ -446,3 +446,44 @@
 .calendar-chart-column .calendar-card,.calendar-page .day-inspector-card{border-radius:12px;}
 .calendar-day-band{height:5px;border-radius:1px;}
 .calendar-page .free-window{border-radius:4px;background:transparent;border:0;border-bottom:1px solid var(--hairline);}
+
+/* A23: the weekly capacity instrument belongs to the calendar owner. */
+.calendar-card > .view-switcher {
+  margin-bottom: 16px;
+}
+.calendar-week-overview {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.calendar-page .calendar-week-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(100px, 1fr);
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  color: var(--text);
+  min-width: 0;
+  min-height: 64px;
+}
+.calendar-week-row[aria-pressed="true"] {
+  box-shadow: inset 3px 0 var(--deck-accent);
+  background: color-mix(in srgb, var(--cyan) 7%, transparent);
+}
+.calendar-week-row:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: -2px;
+}
+.calendar-week-capacity {
+  min-width: 0;
+}
+.calendar-week-capacity .calendar-day-band {
+  margin-block: 0 6px;
+}
+@media (max-width: 450px) {
+  .calendar-page .calendar-week-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+}
