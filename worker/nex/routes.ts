@@ -8,6 +8,7 @@ import {
 import { operations } from "./operations.ts";
 import { isGoogleCallback } from "./google-callback.ts";
 import { weather } from "./weather.ts";
+import { googleContextProjection } from "./google-context.ts";
 import { dateKey } from "../../src/lib/dates.ts";
 import {
   authenticate,
@@ -294,7 +295,11 @@ export async function route(request: Request, env: Env): Promise<Response> {
                     .map(([k, x]) => [k, compact(x)]),
                 )
               : v;
-      let shared = JSON.stringify(compact({ data, memories, google }));
+      // Google content was explicitly selected for this one turn. Prioritize its
+      // bounded projection rather than dropping deeply nested document text.
+      let shared = JSON.stringify({data:compact(data),memories:compact(memories),google:googleContextProjection(google)});
+      if (new TextEncoder().encode(shared).length > 2200 && google)
+        shared = JSON.stringify({google:googleContextProjection(google),limited:true,notice:"Contexto local omitido para preservar o trecho Google autorizado."});
       if (new TextEncoder().encode(shared).length > 2200)
         shared = JSON.stringify({
           limited: true,

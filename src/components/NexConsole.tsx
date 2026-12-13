@@ -58,10 +58,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
   >([]);
   const importId = useRef(crypto.randomUUID());
   const coreRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (nex.googleContext)
-      nex.setGoogleContext({ service, id: resource, range });
-  }, [service, resource, range]);
+  // The explicitly selected Google resource is immutable until consumed or cancelled.
   const messagesRef = useRef<HTMLDivElement>(null);
   const settingsOverlay = useOverlay("nexSettings");
   const [inlineSettings, setInlineSettings] = useState(false);
@@ -225,6 +222,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
               placeholder="Fale com N.E.X…"
               rows={2}
             />
+            {nex.googleContext&&<div className="nex-compose__actions" role="status"><span>Contexto Google autorizado para a próxima mensagem com IA · {nex.googleContext.service}{nex.googleContext.range?" · "+nex.googleContext.range:""}</span><button type="button" className="secondary-button" onClick={()=>nex.setGoogleContext(null)}>Remover contexto</button></div>}
             <div className="nex-compose__actions">
               <button
                 type="button"
@@ -771,7 +769,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
                 <label className="nex-consent">
                   <input
                     type="checkbox"
-                    checked={!!nex.googleContext}
+                    checked={!!nex.googleContext && nex.googleContext.service===service && nex.googleContext.id===resource && nex.googleContext.range===range}
                     disabled={nex.busy}
                     onChange={(e) =>
                       nex.setGoogleContext(

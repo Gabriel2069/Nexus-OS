@@ -355,6 +355,7 @@ function GoogleFile({
   service: string;
   resource: string;
 }) {
+  const nex=useNex();
   const [data, setData] = useState<unknown>(null),
     [error, setError] = useState("");
   useEffect(() => {
@@ -371,6 +372,7 @@ function GoogleFile({
   return (
     <section className="nex-readout">
       {href&&<a className="secondary-button" href={href} target="_blank" rel="noopener noreferrer">Abrir na conta Google do navegador</a>}
+      {href&&data!=null&&<button className="secondary-button" disabled={nex.busy} onClick={()=>{nex.setGoogleContext({service,id:resource,range:""});nex.setUseAI(true);navigate("/nex");}}>Autorizar contexto deste arquivo na próxima pergunta</button>}
       {error?<p role="alert">{error}</p>:data?<NexReadout data={data}/>:<p role="status">Consultando arquivo autorizado…</p>}
     </section>
   );

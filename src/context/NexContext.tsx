@@ -315,6 +315,17 @@ function useOwner() {
     }
     if (intent) {
       if (intent.kind === "workflow") return local("Preparei "+intent.operations.length+" operações independentes. Revise e confirme cada uma; nenhuma foi executada.",{operations:intent.operations});
+      if (intent.kind === "operationHistory") {
+        const data=await run(signal=>nexRequest<unknown>("operations/history",undefined,"GET",signal),"Consultando recibos");
+        if(!Array.isArray(data))return local("Não consegui consultar o histórico de operações nesta sessão.");
+        const rows=data.slice(0,20).flatMap(item=>{
+          if(!item||typeof item!=="object"||!Object.hasOwn(operationKinds,item.kind))return [];
+          const receipt=item.receipt;
+          return [{title:operationKinds[item.kind as keyof typeof operationKinds],status:receipt?.applied===true?"Confirmada":item.state==="pending"?"Resultado pendente":"Não confirmada",note:String(item.created_at??"")+" · "+(receipt?.applied===true?"Recibo registrado no destino.":"Não repita automaticamente; confira o destino."),webViewLink:receipt?.href}];
+        });
+        openWindow("operation-history","Histórico de operações",{kind:"data",data:{summary:rows.length+" operações recentes registradas. Não inclui todas as ações locais.",records:rows}});
+        return local("Abri os recibos das últimas operações registradas, incluindo resultados pendentes. Nenhuma operação foi repetida.");
+      }
       if (intent.kind === "capabilities") {
         const current = await run(signal=>nexRequest<NexStatus>("status",undefined,"GET",signal),"Verificando conexões");
         if(!current) return local("Não consegui verificar as conexões remotas nesta sessão. Comandos locais e acesso direto Google continuam disponíveis.");

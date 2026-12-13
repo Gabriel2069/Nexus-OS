@@ -637,3 +637,13 @@ test("model batches reject duplicates, unknown operations and mixed proposal for
  assert.equal(answer({operations:[a,b],operation:a}).operation,null);
  assert.equal(answer({operations:[a,b],proposal:{kind:"mission",title:"X"}}).proposal,null);
 });
+
+test("selected Google context projects document text without arbitrary metadata or instructions",async()=>{
+ const {googleContextProjection}=await import("../worker/nex/google-context.ts");
+ const d=googleContextProjection({service:"docs",data:{title:"Arquivo",body:{content:[{paragraph:{elements:[{textRun:{content:"Trecho autorizado"}}]}}]},secret:"TOKEN"}});
+ assert.equal(d.excerpt,"Trecho autorizado");assert.equal(d.limited,true);assert.equal(JSON.stringify(d).includes("TOKEN"),false);
+ const slides=googleContextProjection({service:"slides",data:{slides:[{pageElements:[{shape:{text:{textElements:[{textRun:{content:"Slide"}}]}}}]}]}});
+ assert.equal(slides.excerpt,"Slide");
+ const sheet=googleContextProjection({service:"sheets",data:{values:[[1,"a"],[true,"b"]],secret:"TOKEN"}});
+ assert.deepEqual(sheet.values,[[1,"a"],[true,"b"]]);
+});
