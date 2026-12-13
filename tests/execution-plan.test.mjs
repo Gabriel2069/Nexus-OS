@@ -428,3 +428,32 @@ test("A25 weekly scheduling reserves academic time and transition buffers, inclu
   assert.equal(p.days[1].capacity.freeMinutes,0);
   assert.equal(p.days[1].steps.length,0);
 });
+
+test("A26 routine history counts actual unique completions and never retroactively assumes obligations", async () => {
+  const { routineRhythm } = await import("../src/lib/routine-rhythm.ts");
+  const routines=[
+    {id:"r",is_active:true,days_of_week:[1],routine_items:[{id:"a",is_optional:false},{id:"b",is_optional:true}]},
+    {id:"other",is_active:true,days_of_week:[2],routine_items:[{id:"c",is_optional:false}]},
+    {id:"old",is_active:false,days_of_week:[],routine_items:[{id:"d",is_optional:false}]},
+  ];
+  const row=(id,item,date)=>({id,routine_item_id:item,completion_date:date});
+  const records=[
+    row("1","a","2026-12-14"),row("2","a","2026-12-14"),row("3","b","2026-12-14"),
+    row("4","c","2026-12-13"),row("5","a","2026-11-17"),
+    row("6","a","2026-11-16"),row("7","d","2026-12-14"),
+    row("8","unknown","2026-12-14"),row("9","a","2026-12-15"),
+  ];
+  const before=structuredClone(records);
+  const result=routineRhythm(routines,records,"2026-12-14");
+  assert.equal(result.days.length,28);
+  assert.equal(result.days[0].key,"2026-11-17");
+  assert.equal(result.activeDays,3);
+  assert.equal(result.recorded,4);
+  assert.equal(result.todayRequired,1);
+  assert.equal(result.todayDone,1);
+  assert.equal(result.todayOptional,1);
+  assert.equal(result.todayOptionalDone,1);
+  assert.equal(routineRhythm(routines,records,"2026-12-14","r").recorded,3);
+  assert.equal(routineRhythm(routines,[],"2026-12-14").activeDays,0);
+  assert.deepEqual(records,before);
+});

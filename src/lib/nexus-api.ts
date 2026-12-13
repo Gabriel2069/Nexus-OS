@@ -513,3 +513,20 @@ export async function cancelFocusSession(userId: string, sessionId: string) {
     .eq("user_id", userId);
   if (error) throw error;
 }
+
+/** Bounded read only, independent of the daily workspace and its writes. */
+export async function loadRoutineHistory(userId: string, from: string, before: string, signal: AbortSignal) {
+  const { data, error, count } = await requireClient()
+    .from("routine_completions")
+    .select("id,routine_item_id,completion_date", {count:"exact"})
+    .eq("user_id", userId)
+    .gte("completion_date", from)
+    .lt("completion_date", before)
+    .order("completion_date", {ascending:false})
+    .order("id")
+    .limit(1000)
+    .abortSignal(signal);
+  if (error) throw error;
+  const rows = (data ?? []) as RoutineCompletion[];
+  return {rows, partial:count === null || count > rows.length};
+}
