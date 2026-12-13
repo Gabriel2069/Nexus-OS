@@ -3,6 +3,9 @@ import { PageLoading } from "../components/PageLoading";
 import { WorkspaceFeedback } from "../components/WorkspaceFeedback";
 import {
   CalendarRange,
+  ChevronLeft,
+  ChevronRight,
+  Search,
   CircleDollarSign,
   Landmark,
   PiggyBank,
@@ -17,6 +20,8 @@ import { SurfaceCard } from "../components/SurfaceCard";
 import { useNexus } from "../context/NexusContext";
 import { dateKey, civilDate, shiftDate, APP_TIMEZONE } from "../lib/dates";
 import { isDemoMode } from "../lib/supabase";
+import { financeReport, amountCents } from "../lib/finance-report";
+import { normalizeSearch } from "../lib/navigation-state";
 import { supabase } from "../lib/supabase";
 
 type FinanceSnapshot = {
@@ -73,6 +78,12 @@ export function FinancePage() {
   const [category, setCategory] = useState("Pessoal");
   const [status, setStatus] = useState<"planned" | "realized">("realized");
   const [entryDate, setEntryDate] = useState(today());
+  const [reportMonth, setReportMonth] = useState(() => today().slice(0,7));
+  const [query, setQuery] = useState("");
+  const [ledgerKind, setLedgerKind] = useState<"all" | "income" | "expense">("all");
+  const [ledgerStatus, setLedgerStatus] = useState<"all" | "planned" | "realized">("all");
+  const [visibleLimit, setVisibleLimit] = useState(15);
+  const [confirmRemove, setConfirmRemove] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     if (!userId) {
@@ -136,15 +147,25 @@ export function FinancePage() {
     [snapshot],
   );
   const monthKey = today().slice(0, 7);
-  const current = entries.filter((item) =>
-    item.entry_date.startsWith(monthKey),
-  );
-  const realizedExpense = current
-    .filter((item) => item.kind === "expense" && item.status === "realized")
-    .reduce((sum, item) => sum + number(item.amount), 0);
-  const realizedIncome = current
-    .filter((item) => item.kind === "income" && item.status === "realized")
-    .reduce((sum, item) => sum + number(item.amount), 0);
+  const currentReport = useMemo(() => financeReport(entries, monthKey), [entries, monthKey]);
+  const selectedReport = useMemo(() => financeReport(entries, reportMonth), [entries, reportMonth]);
+  const realizedExpense = currentReport.totals.expense / 100;
+  const realizedIncome = currentReport.totals.income / 100;
+  const visibleEntries = useMemo(() => {
+    const terms = normalizeSearch(query).split(/\s+/).filter(Boolean);
+    return entries.filter(item => item.entry_date.startsWith(reportMonth) &&
+      (ledgerKind === "all" || item.kind === ledgerKind) &&
+      (ledgerStatus === "all" || item.status === ledgerStatus) &&
+      terms.every(term => normalizeSearch(item.title + " " + item.category + " " + (item.note ?? "")).includes(term)));
+  }, [entries, reportMonth, ledgerKind, ledgerStatus, query]);
+  const reportLabel = new Intl.DateTimeFormat("pt-BR", { month: "long", year: "numeric", timeZone: APP_TIMEZONE }).format(civilDate(reportMonth + "-01"));
+  function shiftReportMonth(delta: number) {
+    const date = civilDate(reportMonth + "-01");
+    date.setUTCMonth(date.getUTCMonth() + delta);
+    setReportMonth(dateKey(date).slice(0, 7));
+    setVisibleLimit(15);
+    setConfirmRemove(null);
+  }
   const remainingPlan = spending - realizedExpense;
   const futurePlanned = (days: number) => {
     const start = dateKey();
@@ -168,8 +189,7 @@ export function FinancePage() {
     if (
       writeLock.current ||
       !title.trim() ||
-      !Number.isFinite(Number(amount)) ||
-      Number(amount) <= 0 ||
+      amountCents(amount) === null || amountCents(amount) === 0 ||
       !entryDate
     )
       return;
@@ -188,7 +208,7 @@ export function FinancePage() {
         title: title.trim(),
         kind,
         category,
-        amount: Number(amount),
+        amount: amountCents(amount)! / 100,
         entry_date: entryDate,
         status,
       });
@@ -209,8 +229,9 @@ export function FinancePage() {
     }
   }
   async function removeEntry(id: string) {
-    if (writeLock.current || !userId) return;
+    if (writeLock.current || !userId || confirmRemove !== id) return;
     writeLock.current = true;
+    setConfirmRemove(null);
     setRemoving(id);
     setActionError(null);
     try {
@@ -457,8 +478,7 @@ export function FinancePage() {
                 !userId ||
                 adding ||
                 !title.trim() ||
-                !Number.isFinite(Number(amount)) ||
-                Number(amount) <= 0 ||
+                amountCents(amount) === null || amountCents(amount) === 0 ||
                 !entryDate
               }
               onClick={() => void addEntry()}
@@ -494,17 +514,30 @@ export function FinancePage() {
         ))}
       </section>
 
+      <SurfaceCard tone="slate" eyebrow="Análise de movimentações" title="Fluxo por categoria" className="finance-report">
+        <div className="finance-report__period"><button className="icon-button" aria-label="Mês anterior" onClick={() => shiftReportMonth(-1)}><ChevronLeft size={18}/></button><strong>{reportLabel}</strong><button className="icon-button" aria-label="Próximo mês" onClick={() => shiftReportMonth(1)}><ChevronRight size={18}/></button><button className="secondary-button" onClick={() => {setReportMonth(monthKey);setVisibleLimit(15);setConfirmRemove(null);}}>Mês atual</button></div>
+        <div className="finance-report__totals">
+          <div><span>Entradas realizadas</span><strong className="income">{brl.format(selectedReport.totals.income / 100)}</strong></div>
+          <div><span>Saídas realizadas</span><strong className="expense">{brl.format(selectedReport.totals.expense / 100)}</strong></div>
+          <div><span>Saldo dos registros</span><strong>{brl.format(selectedReport.net / 100)}</strong></div>
+        </div>
+        <div className="finance-report__categories">
+          {selectedReport.categories.filter(c => c.expense > 0 || c.plannedExpense > 0).map(c => <div key={c.name}><header><strong>{c.name}</strong><span>{brl.format(c.expense / 100)}</span></header><div className="finance-report__bar"><span style={{ width: (selectedReport.totals.expense ? c.expense / selectedReport.totals.expense * 100 : 0) + "%" }}/></div><small>{c.plannedExpense ? brl.format(c.plannedExpense / 100) + " em saídas planejadas" : "Sem saída planejada"}</small></div>)}
+          {!selectedReport.categories.some(c => c.expense > 0 || c.plannedExpense > 0) && <p className="muted">Nenhuma saída deste mês nos registros carregados.</p>}
+        </div>
+        <p className="muted">Saídas planejadas não são despesas realizadas. Saldo dos registros não é saldo bancário. Consulta parcial de até 120 lançamentos; {selectedReport.count} registros válidos no mês selecionado.{selectedReport.invalid ? " " + selectedReport.invalid + " registros inválidos não somados." : ""}</p>
+      </SurfaceCard>
       <SurfaceCard
         tone="slate"
         eyebrow="Movimentações"
-        title={entries.length ? "Últimos registros" : "Nenhum registro ainda"}
+        title={"Registros · " + reportLabel}
       >
         <p className="panel-copy">
-          Consulta limitada aos 120 últimos lançamentos; 10 exibidos abaixo.
-          Totais e projeções consideram apenas esses dados carregados.
+          Consulta limitada aos 120 últimos lançamentos. Use os filtros para consultar o mês selecionado. Totais e projeções consideram apenas dados carregados.
         </p>
+        <div className="finance-ledger-filters"><label><Search size={16}/><input aria-label="Buscar movimentações" placeholder="Descrição ou categoria" value={query} onChange={e => {setQuery(e.target.value);setVisibleLimit(15);setConfirmRemove(null);}} /></label><select aria-label="Tipo de movimentação" value={ledgerKind} onChange={e=>{setLedgerKind(e.target.value as typeof ledgerKind);setVisibleLimit(15);setConfirmRemove(null);}}><option value="all">Todos os tipos</option><option value="income">Entradas</option><option value="expense">Saídas</option></select><select aria-label="Estado da movimentação" value={ledgerStatus} onChange={e=>{setLedgerStatus(e.target.value as typeof ledgerStatus);setVisibleLimit(15);setConfirmRemove(null);}}><option value="all">Todos os estados</option><option value="realized">Realizado</option><option value="planned">Planejado</option></select><small role="status">{Math.min(visibleLimit, visibleEntries.length)} de {visibleEntries.length}</small></div>
         <div className="finance-entry-list">
-          {entries.slice(0, 10).map((item) => (
+          {visibleEntries.slice(0, visibleLimit).map((item) => (
             <article key={item.id}>
               <span className={`finance-entry-kind ${item.kind}`}>
                 {item.kind === "expense" ? "−" : "+"}
@@ -528,19 +561,21 @@ export function FinancePage() {
               <button
                 className="icon-button"
                 disabled={adding || removing !== null}
-                onClick={() => void removeEntry(item.id)}
+                onClick={() => setConfirmRemove(item.id)}
                 aria-label={`Excluir ${item.title}`}
               >
                 <Trash2 size={14} />
               </button>
+              {confirmRemove === item.id && <div className="finance-remove-confirm"><span>Excluir este lançamento permanentemente?</span><button className="secondary-button" disabled={!!removing} onClick={() => void removeEntry(item.id)}>Confirmar exclusão</button><button className="secondary-button" onClick={() => setConfirmRemove(null)}>Cancelar</button></div>}
             </article>
           ))}
-          {!entries.length && (
+          {!visibleEntries.length && (
             <div className="empty-compact">
               <ReceiptText size={17} />
-              Quando você registrar uma movimentação, ela aparece aqui.
+              Nenhuma movimentação corresponde ao mês e aos filtros selecionados.
             </div>
           )}
+          {visibleEntries.length > visibleLimit && <button className="secondary-button" onClick={() => setVisibleLimit(n => n + 15)}>Mostrar mais registros</button>}
         </div>
       </SurfaceCard>
     </div>

@@ -8487,3 +8487,25 @@ html[data-atmosphere="paused"] .nex-orbital-sphere__light {
     display: none;
   }
 }
+
+/* A13: readouts use the same material and typed action surfaces as the cockpit. */
+.nex-readout-summary { display:flex; gap:10px; align-items:flex-start; padding:12px; border-radius:12px; border:1px solid var(--hairline); background:var(--nx-glass-bg); }
+.nex-readout-summary svg { flex:none; color:var(--nx-photon); }
+.nex-readout-summary p { margin:0; line-height:1.5; }
+.nex-readout-sector { display:grid; gap:8px; }
+.nex-readout-sector > header { display:flex; gap:8px; align-items:center; min-width:0; padding:8px 2px; color:var(--text); }
+.nex-readout-sector > header svg { color:var(--nx-photon); flex:none; }
+.nex-readout-sector > header h3 { flex:1; margin:0; font:500 15px var(--nx-heading); }
+.nex-readout-sector > header small { font-size:10px; color:var(--muted); }
+.nex-readout-record__header { display:flex; flex-wrap:wrap; gap:6px; justify-content:space-between; align-items:flex-start; }
+.nex-readout-record__header > strong { flex:1; min-width:0; overflow-wrap:anywhere; }
+.nex-readout-status { padding:4px 7px; border:1px solid var(--hairline); border-radius:7px; font-size:10px; color:var(--muted); background:var(--nx-glass-bg); }
+.nex-readout-status[data-status="Bloqueada"] { color:var(--amber); }
+.nex-readout-status[data-status="Feita"], .nex-readout-status[data-status="Concluído"] { color:var(--green); }
+.nex-readout-meta { display:flex; flex-wrap:wrap; gap:6px; }
+.nex-readout-meta span { display:inline-flex; align-items:center; gap:4px; font-size:11px; padding:4px 7px; background:var(--nx-glass-bg); border-radius:6px; color:var(--muted); }
+.nex-readout-progress { display:grid; gap:6px; }
+.nex-readout-progress > div:first-child { display:flex; justify-content:space-between; gap:8px; font-size:11px; color:var(--muted); }
+.nex-readout-progress > div[role="progressbar"] { height:7px; border-radius:6px; background:var(--panel2); overflow:hidden; }
+.nex-readout-progress > div[role="progressbar"] > span { display:block; height:100%; background:linear-gradient(90deg,var(--violet),var(--nx-photon)); border-radius:6px; }
+.nex-readout-due { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--muted); }
