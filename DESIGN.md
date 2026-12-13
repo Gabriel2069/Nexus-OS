@@ -93,3 +93,11 @@ Crivo A17 inicial: 47 capturas + teste de navegação renderizados, sem falhas/o
 Preserva A16–A17 e remove excesso de tratamento lúdico: paleta de grafite, titânio e ciano dessaturado, Inter para hierarquia editorial, monoespaçada para dados técnicos. Horizontes astronômicos escuros e recortados, órbitas finas, destaque sem saturação, bordas estruturais e reflexos contidos. Núcleo N.E.X com graduação angular de 3 graus e base de projeção em duas camadas; marcas representam geometria, não medições inventadas. Sem novas dependências ou loops. Tema claro, acessibilidade e controles existentes preservados.
 
 A18 revisão: especialização de materiais em Agora, Hoje, Projetos, Missões, RPG, Foco e Finanças; graduação da bússola em quartos de hora. Os dois seletores de títulos apontados pelo primeiro CI foram movidos para seus proprietários, sem alterar foundations.
+
+## A19 · Assinatura cinética
+
+Evolução da estrela de quatro pontas para uma abertura óptica lapidada, com ícone vetorial de placa e glifo independente. A abertura calibra os anéis e revela a marca enquanto a sessão real é consultada, sem porcentagens fictícias. O conteúdo é montado assim que a sessão termina, com dissolução sobreposta de 260ms; movimento reduzido dispensa a saída. Uma entrada curta por estação, transições de mensagem e seleção sem saltos, desfoque animado ou rolagem longa ao navegar. Sem dependências ou novos loops JS. A preferência de tema é aplicada antes da montagem. Verificar abertura e navegação em navegador.
+
+A19: símbolo também no núcleo N.E.X. Evidência adicional para movimento normal, navegação direta ao topo, e inicialização da build sem demo, sessão vazia, tema claro e movimento reduzido. Nenhuma API externa é chamada no teste. A validação de login autenticado continua separada.
+
+A19 adaptação: automático por padrão, seguindo prefers-color-scheme em tempo real, com controle manual em ciclo sistema/claro/escuro. A preferência antiga é substituída pelo novo modo automático na primeira abertura; escolhas manuais posteriores são persistidas. Paleta orbital diurna própria, mesma geometria, sem duplicar SVG nem animar filtros. Teste anterior: 49 renderizações e navegação aprovadas, captura de fallback travou por script bloqueado; substituída por assert de DOM e cor, sem remover teste de abertura.

@@ -48,7 +48,7 @@ try {
       serviceWorkers: "block",
     });
     await context.addInitScript(({ theme }) => {
-      localStorage.setItem("nexus-theme", theme);
+      localStorage.setItem("nexos-theme-mode", theme);
       localStorage.setItem("nexos-atmosphere", "paused");
       localStorage.setItem("nexos-atlas-sidebar", "open");
       localStorage.setItem("nexos-atlas-mobile-dock", "open");
@@ -107,6 +107,34 @@ try {
     }
     await context.close();
   }
+  // Normal motion: verify the actual route animation contract, no scroll-through or stale shell.
+  const animated = await browser.newContext({viewport:{width:1440,height:1000},reducedMotion:"no-preference",serviceWorkers:"block"});
+  try {
+    await animated.route("**/*",r=>r.request().url().startsWith(origin+"/")?r.continue():r.abort());
+    const page=await animated.newPage();
+    await page.goto(origin+"/",{waitUntil:"domcontentloaded"});
+    await page.locator(".observatory-scene").waitFor({state:"visible"});
+    assert.equal(await page.locator(".page-content > .page-stack").evaluate(el=>getComputedStyle(el).animationName),"nexus-route-enter");
+    await page.evaluate(()=>window.scrollTo({top:document.body.scrollHeight,behavior:"instant"}));
+    await page.getByRole("button",{name:"N.E.X, central de inteligência"}).click();
+    await page.locator(".nex-stage-assembly").waitFor({state:"visible"});
+    assert.ok(page.url().endsWith("/nex"));
+    assert.ok(await page.evaluate(()=>scrollY)<5,"station navigation returns directly to top");
+    await page.screenshot({path:out+"/motion-nex.jpg",type:"jpeg",quality:85,animations:"disabled"});
+    await page.emulateMedia({colorScheme:"light"});
+    await page.waitForFunction(()=>document.documentElement.dataset.theme==="light");
+    assert.equal(await page.locator("html").getAttribute("data-theme-mode"),"system");
+    await page.emulateMedia({colorScheme:"dark"});
+    await page.waitForFunction(()=>document.documentElement.dataset.theme==="dark");
+    await page.getByRole("button",{name:"Preferências de aparência",exact:true}).click();
+    await page.getByRole("button",{name:/Aparência automática.*Alternar aparência/}).click();
+    await page.waitForFunction(()=>document.documentElement.dataset.themeMode==="light");
+    await page.emulateMedia({colorScheme:"dark"});
+    assert.equal(await page.locator("html").getAttribute("data-theme"),"light");
+    results.push({variant:"adaptive-theme",path:"system/manual",status:"rendered",overflow:0});
+    results.push({variant:"normal-motion",path:"navigation",status:"rendered",overflow:0});
+  } catch(error) { failures.push({variant:"normal-motion",path:"navigation",error:String(error)}); }
+  finally { await animated.close(); }
 } finally {
   await browser.close();
   await writeFile(out + "/report.json", JSON.stringify({ results, failures }, null, 2));

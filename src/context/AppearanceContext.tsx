@@ -6,7 +6,9 @@ import {
   type PropsWithChildren,
 } from "react";
 
+type ThemeMode = "system" | "light" | "dark";
 type Appearance = {
+  themeMode: ThemeMode;
   dark: boolean;
   toggleTheme: () => void;
   atmosphere: boolean;
@@ -31,7 +33,19 @@ function save(key: string, value: string) {
 
 /** One preference owner for login, shell and portal surfaces. */
 export function AppearanceProvider({ children }: PropsWithChildren) {
-  const [dark, setDark] = useState(() => saved("nexus-theme") !== "light");
+  const [themeMode, setThemeMode] = useState<ThemeMode>(() => {
+    const mode = saved("nexos-theme-mode");
+    return mode === "light" || mode === "dark" ? mode : "system";
+  });
+  const [systemDark, setSystemDark] = useState(() => matchMedia("(prefers-color-scheme: dark)").matches);
+  const dark = themeMode === "system" ? systemDark : themeMode === "dark";
+  useEffect(() => {
+    const media = matchMedia("(prefers-color-scheme: dark)");
+    const update = () => setSystemDark(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
   const [requested, setRequested] = useState(
     () => saved("nexos-atmosphere") !== "paused",
   );
@@ -49,8 +63,11 @@ export function AppearanceProvider({ children }: PropsWithChildren) {
     document
       .querySelector('meta[name="theme-color"]')
       ?.setAttribute("content", dark ? "#080b10" : "#eef3fb");
+    document.documentElement.dataset.themeMode = themeMode;
+    document.querySelector('meta[name="color-scheme"]')?.setAttribute("content", dark ? "dark" : "light");
+    save("nexos-theme-mode", themeMode);
     save("nexus-theme", dark ? "dark" : "light");
-  }, [dark]);
+  }, [dark, themeMode]);
   useEffect(() => {
     const root = document.documentElement;
     const update = () => {
@@ -66,7 +83,8 @@ export function AppearanceProvider({ children }: PropsWithChildren) {
     <Context.Provider
       value={{
         dark,
-        toggleTheme: () => setDark((v) => !v),
+        themeMode,
+        toggleTheme: () => setThemeMode((mode) => mode === "system" ? (dark ? "light" : "dark") : mode === "light" ? "dark" : "system"),
         atmosphere: requested && !reduced,
         reduced,
         toggleAtmosphere: () => setRequested((v) => !v),

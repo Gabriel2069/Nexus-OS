@@ -22,7 +22,7 @@ export function Sidebar({ pathname, collapsed, onToggle }: SidebarProps) {
         {!collapsed && <button className="atlas-collapse-small" onClick={onToggle} aria-label="Recolher menu lateral"><ChevronsLeft size={17}/></button>}
       </div>
       <button className="atlas-nex-entry" onClick={()=>navigate("/nex")} aria-current={nexActive?"page":undefined} aria-label="N.E.X, central de inteligência">
-        <span className="atlas-nex-emblem" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" strokeDasharray="1 4"/><ellipse cx="32" cy="32" rx="26" ry="12" transform="rotate(-32 32 32)" fill="none" stroke="currentColor" strokeOpacity=".55"/><path d="M32 13L36 28L51 32L36 36L32 51L28 36L13 32L28 28Z" fill="currentColor"/></svg></span>
+        <span className="atlas-nex-emblem" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" strokeDasharray="1 4"/><ellipse cx="32" cy="32" rx="26" ry="12" transform="rotate(-32 32 32)" fill="none" stroke="currentColor" strokeOpacity=".55"/><path d="M32 8C34 21 43 30 56 32C43 34 34 43 32 56C30 43 21 34 8 32C21 30 30 21 32 8Z M32 26a6 6 0 1 0 0 12a6 6 0 1 0 0-12Z" fill="currentColor" fillRule="evenodd"/><circle cx="32" cy="32" r="3" fill="currentColor"/></svg></span>
         {!collapsed && <span className="atlas-nex-copy"><small>INTELIGÊNCIA</small><strong>N.E.X</strong><span>Central de comando</span></span>}
         {!collapsed && <ArrowUpRight className="atlas-nex-arrow" size={15}/>}
       </button>
@@ -35,7 +35,7 @@ export function Sidebar({ pathname, collapsed, onToggle }: SidebarProps) {
             return <button key={g.label} aria-pressed={g.label===group} aria-label={names[g.label]??g.label} title={names[g.label]??g.label} onClick={()=>{setGroup(g.label);if(collapsed)onToggle();}}><span className="atlas-group-number">{String(index+1).padStart(2,"0")}</span><Icon size={18}/>{!collapsed&&<span>{names[g.label]??g.label}</span>}{!collapsed&&<ArrowDownRight size={12} className="atlas-group-arrow"/>}</button>;
           })}
         </div>
-        {!collapsed&&<div className="atlas-destinations"><div className="atlas-nav-label"><span>{names[selected.label]??selected.label}</span><span>{selected.items.filter(i=>i.path!=="/nex").length}</span></div>
+        {!collapsed&&<div key={selected.label} data-station={selected.label} className="atlas-destinations"><div className="atlas-nav-label"><span>{names[selected.label]??selected.label}</span><span>{selected.items.filter(i=>i.path!=="/nex").length}</span></div>
           {selected.items.filter(i=>i.path!=="/nex").map(item=>{
             const active=isCurrentDestination(item.path,pathname),Icon=item.icon;
             return <button key={item.path} className={`nav-item ${active?"nav-item--active":""}`} onClick={()=>navigate(item.path)} aria-current={active?"page":undefined}><span className={`nav-item__icon tone-${item.tone}`}><Icon size={18}/></span><span className="atlas-destination-copy"><strong>{item.label}</strong><small>{flightSector(item.path)[1]}</small></span><span className="atlas-destination-id" aria-hidden="true">{flightSector(item.path)[0]}</span></button>

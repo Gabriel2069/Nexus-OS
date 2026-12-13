@@ -8781,3 +8781,12 @@ html[data-atmosphere="paused"] .nex-cinematic .nex-hud-ring-outer,html[data-atmo
 .nex-cinematic .nex-message{border-left-width:1px;}
 .nex-cinematic .nex-phase-label{font-weight:500;font-size:17px;}
 html[data-theme="light"] .nex-cinematic{--hud-line:color-mix(in srgb,var(--blue) 30%,var(--hairline));}
+
+/* A19: one restrained entrance per route, without nested page-scale motion. */
+.atlas-shell .page-content > .page-stack,.atlas-shell .page-content > section,.atlas-shell .page-content > main{animation:nexus-route-enter 320ms cubic-bezier(.16,1,.3,1) both;animation-delay:0ms;}
+.atlas-shell .page-content > .page-stack > *{animation:none;}
+.atlas-shell .page-content > .page-stack > .orbital-heading{animation:signature-caption 250ms var(--nx-ease-standard) both;}
+.nex-cinematic .nex-messages .nex-message{animation:signature-transmission 200ms var(--nx-ease-standard) both;}
+.nex-cinematic .nex-view-switch button,.nex-command-bay .nex-flight-deck__grid button{transition:background-color 160ms ease,color 160ms ease,border-color 160ms ease;}
+.nex-command-bay .nex-flight-deck__grid button:hover:not(:disabled) svg{transform:translateY(-1px);}
+@media(prefers-reduced-motion:reduce){.atlas-shell .page-content > .page-stack,.atlas-shell .page-content > section,.atlas-shell .page-content > main,.atlas-shell .page-content > .page-stack > .orbital-heading,.nex-cinematic .nex-messages .nex-message{animation:none;}}

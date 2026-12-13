@@ -77,9 +77,11 @@ export function NexOrbitalCore({
         <div className="nex-orbital-sphere__light">
           <svg viewBox="0 0 100 100">
             <path
-              d="M50 7 59 41 93 50 59 59 50 93 41 59 7 50 41 41Z"
+              d="M50 8C54 30 70 46 92 50C70 54 54 70 50 92C46 70 30 54 8 50C30 46 46 30 50 8Z M50 39a11 11 0 1 0 0 22a11 11 0 1 0 0-22Z"
+              fillRule="evenodd"
               fill="currentColor"
             />
+            <circle cx="50" cy="50" r="6" fill="currentColor"/>
           </svg>
         </div>
       </div>
