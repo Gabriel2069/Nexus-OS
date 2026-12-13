@@ -30,8 +30,8 @@
   min-height: 66px;
   padding: 8px 4px;
   border: 1px solid var(--hairline);
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--panel2) 60%, transparent);
+  border-radius: 8px;
+  background: transparent;
   color: var(--text);
   transition:
     border-color var(--nx-motion-ui),

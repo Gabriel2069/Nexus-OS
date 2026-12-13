@@ -13,9 +13,10 @@
   grid-template-columns: 38px minmax(0, 1fr);
   gap: 16px;
   padding: 14px;
-  border: 1px solid var(--hairline);
-  border-radius: 15px;
-  background: var(--nx-glass-bg);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  border-top: 1px solid var(--hairline);
 }
 .tutorial-step__icon {
   width: 38px;

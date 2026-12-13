@@ -65,3 +65,5 @@ Menu móvel separa captura e recolhimento, com presença interrompível e estado
 ## A14 · Flight Deck / observatório cinematográfico
 
 Direção autorizada para substituir a repetição de cards: vazio grafite-azulado, metal óptico, tipografia editorial, luz seletiva. N.E.X passa a uma arquitetura palco/transmissão/linha de contexto; nove instrumentos locais em cinturão funcional, com grade em telas estreitas. Órbitas e núcleo reagem a estados reais; delta temporal suavizado, cadência ociosa reduzida. Mantidos estrela, relógio de Foco, dados, controles, navegação, permissões e fallback de transparência. Não equivale a aprovação estética nem a QA em navegador.
+
+A14 continuidade: seis famílias de setores para 21 destinos; materiais de leitura mais silenciosos, faixas de métricas e listas contínuas em execução, estudo, revisão, finanças e triagem. As coordenadas identificam destinos, não são telemetria. Foco mantém o mostrador aprovado. A cobertura dos owners não certifica individualmente as telas.

@@ -18,13 +18,18 @@
 .review-pulse-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  gap: 0;
+  border: 1px solid var(--deck-hairline);
+  border-radius: 18px;
 }
 .review-pulse-grid > .surface-card {
   display: grid;
   gap: 10px;
   align-content: start;
   min-width: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
 }
 .review-pulse-grid strong {
   font: 500 30px/1.2 var(--nx-heading);

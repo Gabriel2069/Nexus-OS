@@ -124,7 +124,7 @@
   width: 100%;
   padding: 16px;
   border: 1px solid var(--hairline);
-  border-radius: 14px;
+  border-radius: 0;
   background: var(--nx-glass-bg);
   color: var(--text);
   text-align: left;

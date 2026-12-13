@@ -9,6 +9,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 24px;
+  border-left: 2px solid var(--deck-accent);
+  padding-inline-start: 20px;
 }
 .routine-now-signal h2 {
   font: 500 27px/1.3 var(--nx-heading);
