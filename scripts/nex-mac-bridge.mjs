@@ -65,6 +65,23 @@ async function openMacApp(app) {
   await exec("/usr/bin/open", ["-a", app], { timeout: 5000, maxBuffer: 4096 });
 }
 
+// PhoneBox Unix/AudioControl.cs (MIT): fixed AppleScript volume commands,
+// with readback. N.E.X uses explicit on-demand reads, never a polling osascript loop.
+export function parseAudio(value) {
+  const m=/^(\d{1,3})\s*,\s*(true|false)$/i.exec(String(value).trim());
+  return m&&Number(m[1])<=100?{level:Number(m[1]),muted:m[2].toLowerCase()==="true"}:null;
+}
+async function macAudio(action) {
+  if(platform()!=="darwin")throw Error("Disponível apenas no macOS");
+  const read=async()=>parseAudio((await exec("/usr/bin/osascript",["-e","get output volume of (get volume settings) & \", \" & output muted of (get volume settings)"],{timeout:1800,maxBuffer:4096})).stdout);
+  if(action.kind==="volume"){
+    if(!Number.isInteger(action.level)||action.level<0||action.level>100)throw Error("Volume inválido");
+    await exec("/usr/bin/osascript",["-e","set volume output volume "+action.level+" without output muted"],{timeout:1800,maxBuffer:4096});
+  }else if(action.kind==="mute"){
+    await exec("/usr/bin/osascript",["-e",action.muted?"set volume with output muted":"set volume without output muted"],{timeout:1800,maxBuffer:4096});
+  }
+  return read();
+}
 function authorized(value, token) {
   if (typeof value !== "string" || !value.startsWith("Bearer ")) return false;
   const a = Buffer.from(value.slice(7)), b = Buffer.from(token);
@@ -76,6 +93,8 @@ export function createBridge({
   origin = DEFAULT_ORIGIN,
   token = randomBytes(32).toString("hex"),
   allowOpen = false,
+  allowAudio = false,
+  audio = macAudio,
   snapshot = deviceSnapshot,
   openApp = openMacApp,
 } = {}) {
@@ -108,7 +127,10 @@ export function createBridge({
     const route = req.url ?? "";
     const status = route === "/v1/status";
     const appMatch = /^\/v1\/open\/([a-z]+)$/.exec(route);
-    if (!status && !appMatch) return respond(404, { error: "Rota inexistente." });
+    const audioRead=route==="/v1/audio";
+    const level=/^\/v1\/audio\/volume\/(\d{1,3})$/.exec(route);
+    const mute=/^\/v1\/audio\/mute\/(true|false)$/.exec(route);
+    if (!status && !appMatch && !audioRead && !level && !mute) return respond(404, { error: "Rota inexistente." });
     if (req.method === "OPTIONS") { res.writeHead(204); return res.end(); }
     if (!authorized(req.headers.authorization, token)) {
       return respond(401, { error: "Pareamento inválido." });
@@ -121,7 +143,20 @@ export function createBridge({
         batteryRead ??= readBattery().then((value) => { battery = value; batteryAt = Date.now(); }).finally(() => { batteryRead = null; });
         await batteryRead;
       }
-      return respond(200, { version: 1, ...snapshot(), cpuPercent, battery, allowOpen });
+      return respond(200, { version: 1, ...snapshot(), cpuPercent, battery, allowOpen, allowAudio });
+    }
+    if ((audioRead&&req.method==="GET")||((level||mute)&&req.method==="POST")){
+      if(!audioRead&&!allowAudio)return respond(403,{error:"Controle de áudio desativado."});
+      if(level&&Number(level[1])>100)return respond(400,{error:"Volume fora do intervalo."});
+      if(opening)return respond(429,{error:"Outra operação em andamento."});
+      opening=true;
+      try {
+        const action=audioRead?{kind:"audio"}:level?{kind:"volume",level:Number(level[1])}:{kind:"mute",muted:mute[1]==="true"};
+        const result=await audio(action);
+        if(!result||!Number.isInteger(result.level)||result.level<0||result.level>100||typeof result.muted!=="boolean")return respond(503,{error:"Áudio indisponível nesta saída."});
+        return respond(200,{...result,observedAt:new Date().toISOString()});
+      }catch{return respond(503,{error:"Não foi possível verificar o áudio do macOS."});}
+      finally{opening=false;}
     }
     if (appMatch && req.method === "POST") {
       if (!allowOpen) return respond(403, { error: "Abertura de apps desativada." });
@@ -153,6 +188,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const { server, token } = createBridge({
       origin: process.env.NEX_BRIDGE_ORIGIN || DEFAULT_ORIGIN,
       allowOpen: process.argv.includes("--allow-open"),
+      allowAudio: process.argv.includes("--allow-audio"),
     });
     server.on("error", (error) => {
       console.error("Não foi possível iniciar a ponte:", error.message);

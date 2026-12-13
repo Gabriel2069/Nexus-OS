@@ -61,3 +61,16 @@ test("CPU deltas and macOS battery parsing report real values or unavailable", (
   assert.deepEqual(parseBattery("Now drawing from 'Battery Power'\n -InternalBattery-0  42%; discharging; 1:20 remaining"), { percent: 42, externalPower: false, charging: false });
   assert.equal(parseBattery("No battery"), null);
 });
+
+test("audio tools use opt-in, bounded values, and actual readback",async t=>{
+ const denied=await fixture(t,{audio:async()=>({level:40,muted:false})});
+ assert.equal((await denied("/v1/audio/volume/50",{method:"POST"})).status,403);
+ const actions=[];
+ const call=await fixture(t,{allowAudio:true,audio:async a=>{actions.push(a);return {level:37,muted:false}}});
+ assert.equal((await call("/v1/audio/volume/101",{method:"POST"})).status,400);
+ assert.equal((await call("/v1/audio/volume/50",{method:"POST",headers:{Authorization:"Bearer wrong"}})).status,401);
+ const data=await (await call("/v1/audio/volume/50",{method:"POST"})).json();
+ assert.equal(data.level,37);
+ assert.deepEqual(actions,[{kind:"volume",level:50}]);
+ assert.equal((await call("/v1/audio/volume/50")).status,405);
+});

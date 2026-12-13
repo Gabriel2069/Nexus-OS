@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Monitor, RefreshCw, Lock, ArrowUpRight } from "lucide-react";
+import { useOverlay } from "../lib/use-overlay";
+import { ModalSurface } from "./ModalSurface";
 import { useNex } from "../context/NexContext";
-import { macApps, type MacApp, type MacTool } from "../lib/nex-mac-command";
+import { macApps, type MacApp, type MacTool, type MacIntent } from "../lib/nex-mac-command";
 
 const endpoint = "http://127.0.0.1:41789";
 const apps = Object.entries(macApps) as [MacApp, string][];
@@ -17,6 +19,7 @@ type Snapshot = {
   uptimeSeconds: number;
   observedAt: string;
   allowOpen: boolean;
+  allowAudio?: boolean;
   cpuPercent?: number | null;
   battery?: { percent: number; externalPower: boolean; charging: boolean } | null;
 };
@@ -37,7 +40,7 @@ function valid(value: unknown): value is Snapshot {
 
 export function NexMacBridge() {
   const { registerMacTool } = useNex();
-  const details = useRef<HTMLDetailsElement>(null);
+  const overlay = useOverlay("nexMac");
   const tool = useRef<MacTool>(async () => "Ferramenta Mac indisponível.");
   const [draft, setDraft] = useState("");
   const secret = useRef("");
@@ -46,6 +49,9 @@ export function NexMacBridge() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [pending, setPending] = useState<AppId | null>(null);
+  const [pendingAudio,setPendingAudio]=useState<Extract<MacIntent,{kind:"volume"|"mute"}>|null>(null);
+  const [audio,setAudio]=useState<{level:number;muted:boolean}|null>(null);
+  const [level,setLevel]=useState(50);
   const [live, setLive] = useState(false);
   const refreshRef = useRef<() => void>(() => {});
   useEffect(() => () => {
@@ -57,10 +63,10 @@ export function NexMacBridge() {
 
   useEffect(() => {
     if (!live) return;
-    const tick = () => { if (!document.hidden && details.current?.open && secret.current && !request.current) refreshRef.current(); };
+    const tick = () => { if (!document.hidden && overlay.open && secret.current && !request.current) refreshRef.current(); };
     const timer = window.setInterval(tick, 10000);
     return () => window.clearInterval(timer);
-  }, [live]);
+  }, [live,overlay.open]);
 
   async function call(path: string, method: "GET" | "POST", key: string, signal?: AbortSignal) {
     if (signal?.aborted) return null;
@@ -90,7 +96,7 @@ export function NexMacBridge() {
         setMessage(error instanceof Error && error.message.startsWith("Ponte recusou")
           ? error.message
           : "Ponte indisponível. Confira o Terminal, a origem e a permissão de rede local do navegador.");
-        if (method === "GET") {
+        if (path === "/v1/status" && method === "GET") {
           secret.current = "";
           setSnapshot(null);
           setLive(false);
@@ -138,8 +144,10 @@ export function NexMacBridge() {
     setSnapshot(null);
     setLive(false);
     setPending(null);
+    setPendingAudio(null);
+    setAudio(null);
     setBusy(false);
-    setMessage("Desconectado desta página. Encerre o Terminal para invalidar a chave.");
+    setMessage("Desconectado da sessão. Encerre a ponte para invalidar a chave.");
   }
 
   async function open(id: AppId) {
@@ -150,15 +158,27 @@ export function NexMacBridge() {
     }
   }
 
+  async function readAudio(action:Extract<MacIntent,{kind:"audio"|"volume"|"mute"}>,signal?:AbortSignal){
+    const route=action.kind==="audio"?"/v1/audio":action.kind==="volume"?"/v1/audio/volume/"+action.level:"/v1/audio/mute/"+action.muted;
+    const result=await call(route,action.kind==="audio"?"GET":"POST",secret.current,signal);
+    if(!result||typeof result!=="object")return null;
+    const value=result as {level?:unknown;muted?:unknown};
+    if(typeof value.level!=="number"||!Number.isInteger(value.level)||value.level<0||value.level>100||typeof value.muted!=="boolean")return null;
+    const next={level:value.level,muted:value.muted};setAudio(next);setLevel(next.level);setMessage("Áudio verificado: "+next.level+"%"+(next.muted?", silenciado":"")+".");return next;
+  }
   refreshRef.current = () => { if (secret.current && !request.current) void connect(secret.current); };
   tool.current = async (intent, signal) => {
-    if (details.current) {
-      details.current.open = true;
-      details.current.scrollIntoView({ block: "nearest" });
-    }
+    overlay.show();
     if (signal.aborted) return "Consulta cancelada.";
     if (!secret.current) return "Pareie o Mac no instrumento local. Não consultei o computador.";
     if (busy || request.current) return "A ponte já está realizando uma consulta. Tente novamente ao terminar.";
+    if (intent.kind==="audio"){
+      const state=await readAudio(intent,signal);return state?"Áudio do Mac: "+state.level+"%"+(state.muted?", silenciado":"")+".":"Áudio não confirmado. A saída pode não oferecer controle de volume.";
+    }
+    if(intent.kind==="volume"||intent.kind==="mute"){
+      if(!snapshot?.allowAudio)return "Controle de áudio desativado na ponte local. Não alterei o dispositivo.";
+      setPendingAudio(intent);return "Preparei o ajuste de áudio. Confirme no instrumento Mac; nenhuma alteração foi feita.";
+    }
     if (intent.kind === "open") {
       if (!snapshot?.allowOpen) return "A abertura de apps está desativada na ponte. A conexão continua somente leitura.";
       setPending(intent.app);
@@ -169,13 +189,16 @@ export function NexMacBridge() {
     return "Mac conectado. " + data.logicalCores + " núcleos lógicos disponíveis, " + gb(data.totalMemory) + " GiB de memória total e " + gb(data.freeMemory) + " GiB livres conforme o sistema." + (data.battery ? " Bateria em " + data.battery.percent + "%." : "") + (data.cpuPercent == null ? "" : " CPU em " + data.cpuPercent + "% no intervalo medido.") + " Os detalhes estão no instrumento Mac.";
   };
 
+  if(!overlay.open)return null;
   return (
-    <details ref={details} className="nex-mac-bridge">
-      <summary>
+    <ModalSurface className="overlay" label="Controle local do Mac" onClose={()=>{setPending(null);setPendingAudio(null);overlay.close();}}>
+    <section className="shell-preferences nex-mac-bridge">
+      <header>
         <Monitor size={19} aria-hidden="true" />
         <span>Mac · Ponte local</span>
         <small>{snapshot ? "Pareado" : "Desconectado"}</small>
-      </summary>
+        <button className="icon-button" aria-label="Fechar controle Mac" onClick={()=>{setPending(null);setPendingAudio(null);overlay.close();}}>×</button>
+      </header>
       <div className="nex-mac-bridge__content">
         <p className="muted">Pareamento desta sessão. A chave não é armazenada nem enviada à IA ou ao servidor NexOS. Somente o computador que executa a ponte pode ser consultado. Diga ou escreva “estado do Mac”, “abra a Calculadora” ou “abra o Finder”. Aberturas precisam de confirmação.</p>
         {snapshot ? (
@@ -195,6 +218,8 @@ export function NexMacBridge() {
               <button className="secondary-button" disabled={busy} onClick={() => void connect(secret.current)}><RefreshCw size={16} /> Atualizar</button>
               <button className="secondary-button" onClick={disconnect}>Desconectar</button>
             </div>
+            <div className="nex-compose__actions"><button className="secondary-button" disabled={busy} onClick={()=>void readAudio({kind:"audio"})}>Consultar áudio</button>{audio&&<span>{audio.level}% · {audio.muted?"Silenciado":"Ativo"}</span>}</div>
+            {snapshot.allowAudio&&<div className="nex-compose"><label>Volume desejado: {level}%<input type="range" min={0} max={100} value={level} onChange={e=>setLevel(Number(e.target.value))}/></label><div className="nex-compose__actions"><button className="secondary-button" onClick={()=>setPendingAudio({kind:"volume",level})}>Revisar volume</button><button className="secondary-button" onClick={()=>setPendingAudio({kind:"mute",muted:true})}>Silenciar</button><button className="secondary-button" onClick={()=>setPendingAudio({kind:"mute",muted:false})}>Reativar áudio</button></div>{pendingAudio&&<div className="nex-compose__actions"><span>{pendingAudio.kind==="volume"?"Ajustar para "+pendingAudio.level+"%?":pendingAudio.muted?"Silenciar o áudio?":"Reativar o áudio?"}</span><button className="primary-button" disabled={busy} onClick={()=>{const action=pendingAudio;setPendingAudio(null);void readAudio(action);}}>Confirmar áudio</button><button className="secondary-button" onClick={()=>setPendingAudio(null)}>Cancelar</button></div>}</div>}
             {snapshot.allowOpen ? (
               <div className="nex-mac-bridge__apps">
                 {apps.map(([id, label]) => (
@@ -221,6 +246,7 @@ export function NexMacBridge() {
         )}
         {message && <p role="status">{message}</p>}
       </div>
-    </details>
+    </section>
+    </ModalSurface>
   );
 }

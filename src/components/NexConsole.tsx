@@ -1,6 +1,7 @@
+import { emitUI } from "../lib/ui-events";
 import { useNexus } from "../context/NexusContext";
 import { NexOrbitalCore } from "./NexOrbitalCore";
-import { NexMacBridge } from "./NexMacBridge";
+
 import { NexFlightDeck } from "./NexFlightDeck";
 import { NexBriefing } from "./NexBriefing";
 import { JarvisProjection } from "./JarvisProjection";
@@ -568,7 +569,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
           <button className="text-button" onClick={() => nex.showWindows(true)}><Minimize2 size={14}/> Restaurar todos</button>
         </section>
       )}
-      {!compact && workspace.userId && <NexMacBridge key={workspace.userId} />}
+      {!compact && workspace.userId && <button className="secondary-button" onClick={()=>emitUI("nexMac")}>Mac · Controle local</button>}
       {settings.open && (
         <NexSettingsSurface inline={compact} onClose={settings.close}>
           <header>
