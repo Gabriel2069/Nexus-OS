@@ -690,3 +690,5 @@
     transform: none;
   }
 }
+
+@keyframes nex-precision-orbit { to { transform:rotate(360deg); } }

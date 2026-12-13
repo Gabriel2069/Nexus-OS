@@ -55,7 +55,7 @@ export function NexHologram({
       const energy = Number(host.style.getPropertyValue("--nex-energy")) || 0;
       const s = Math.sin(angle),
         c = Math.cos(angle),
-        radius = size * 0.34;
+        radius = size * 0.285;
       const points = dots.map((p, i) => {
         const wave =
           Math.sin(i * 0.23 + angle * 2.4) * Math.cos(i * 0.09 - angle);
@@ -156,7 +156,7 @@ export function NexHologram({
       ctx.lineWidth = 0.55;
       // Batch paths by depth instead of issuing one paint call per line or dot.
       for (let band = 0; band < 4; band++) {
-        ctx.globalAlpha = 0.05 + band * 0.05;
+        ctx.globalAlpha = 0.09 + band * 0.065;
         ctx.beginPath();
         for (const [a, b] of edges) {
           const depth = Math.min(3, Math.max(0, Math.floor((points[a].z + points[b].z + 2) * 1)));
@@ -165,7 +165,7 @@ export function NexHologram({
           ctx.lineTo(points[b].x, points[b].y);
         }
         ctx.stroke();
-        ctx.globalAlpha = 0.3 + band * 0.17;
+        ctx.globalAlpha = 0.38 + band * 0.18;
         ctx.beginPath();
         for (const p of points) {
           const depth = Math.min(3, Math.max(0, Math.floor((p.z + 1) * 2)));
@@ -176,6 +176,13 @@ export function NexHologram({
         }
         ctx.fill();
       }
+      const centerLight = ctx.createRadialGradient(center, center, 0, center, center, radius * .48);
+      centerLight.addColorStop(0, "#e5fcff");
+      centerLight.addColorStop(.16, color);
+      centerLight.addColorStop(1, "transparent");
+      ctx.globalAlpha = .27 + Math.min(.22, energy * .22);
+      ctx.fillStyle = centerLight;
+      ctx.fillRect(center - radius * .5, center - radius * .5, radius, radius);
       ctx.globalAlpha = 1;
     };
     const tick = (now: number) => {
