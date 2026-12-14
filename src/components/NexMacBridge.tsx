@@ -178,7 +178,7 @@ export function NexMacBridge() {
   }
   async function readOrbit(signal?:AbortSignal){
     const result=await call("/v1/orbit","GET",secret.current,signal);
-    if(!validOrbitInventory(result)){setOrbit(null);return null;}
+    if(!validOrbitInventory(result)){setOrbit(null);setPendingOrbit(null);return null;}
     setOrbit(result);return result;
   }
   async function launchOrbit(id:OrbitApp){
@@ -207,11 +207,11 @@ export function NexMacBridge() {
     }
     if(intent.kind==="volume"||intent.kind==="mute"){
       if(!snapshot?.allowAudio)return "Controle de áudio desativado na ponte local. Não alterei o dispositivo.";
-      setPendingAudio(intent);return "Preparei o ajuste de áudio. Confirme no instrumento Mac; nenhuma alteração foi feita.";
+      setPending(null);setPendingOrbit(null);setPendingAudio(intent);return "Preparei o ajuste de áudio. Confirme no instrumento Mac; nenhuma alteração foi feita.";
     }
     if (intent.kind === "open") {
       if (!snapshot?.allowOpen) return "A abertura de apps está desativada na ponte. A conexão continua somente leitura.";
-      setPending(intent.app);
+      setPendingAudio(null);setPendingOrbit(null);setPending(intent.app);
       return "Preparei a abertura de " + macApps[intent.app] + ". Confirme no instrumento Mac; ainda não executei a ação.";
     }
     const data = await connect(secret.current, signal);
@@ -249,7 +249,7 @@ export function NexMacBridge() {
               <button className="secondary-button" onClick={disconnect}>Desconectar</button>
             </div>
             <div className="nex-compose__actions"><button className="secondary-button" disabled={busy} onClick={()=>void readAudio({kind:"audio"})}>Consultar áudio</button>{audio&&<span>{audio.level}% · {audio.muted?"Silenciado":"Ativo"}</span>}</div>
-            {snapshot.allowAudio&&<div className="nex-compose"><label>Volume desejado: {level}%<input type="range" min={0} max={100} value={level} onChange={e=>setLevel(Number(e.target.value))}/></label><div className="nex-compose__actions"><button className="secondary-button" onClick={()=>setPendingAudio({kind:"volume",level})}>Revisar volume</button><button className="secondary-button" onClick={()=>setPendingAudio({kind:"mute",muted:true})}>Silenciar</button><button className="secondary-button" onClick={()=>setPendingAudio({kind:"mute",muted:false})}>Reativar áudio</button></div>{pendingAudio&&<div className="nex-compose__actions"><span>{pendingAudio.kind==="volume"?"Ajustar para "+pendingAudio.level+"%?":pendingAudio.muted?"Silenciar o áudio?":"Reativar o áudio?"}</span><button className="primary-button" disabled={busy} onClick={()=>{const action=pendingAudio;setPendingAudio(null);void readAudio(action);}}>Confirmar áudio</button><button className="secondary-button" onClick={()=>setPendingAudio(null)}>Cancelar</button></div>}</div>}
+            {snapshot.allowAudio&&<div className="nex-compose"><label>Volume desejado: {level}%<input type="range" min={0} max={100} value={level} onChange={e=>setLevel(Number(e.target.value))}/></label><div className="nex-compose__actions"><button className="secondary-button" onClick={()=>{setPending(null);setPendingOrbit(null);setPendingAudio({kind:"volume",level});}}>Revisar volume</button><button className="secondary-button" onClick={()=>{setPending(null);setPendingOrbit(null);setPendingAudio({kind:"mute",muted:true});}}>Silenciar</button><button className="secondary-button" onClick={()=>{setPending(null);setPendingOrbit(null);setPendingAudio({kind:"mute",muted:false});}}>Reativar áudio</button></div>{pendingAudio&&<div className="nex-compose__actions"><span>{pendingAudio.kind==="volume"?"Ajustar para "+pendingAudio.level+"%?":pendingAudio.muted?"Silenciar o áudio?":"Reativar o áudio?"}</span><button className="primary-button" disabled={busy} onClick={()=>{const action=pendingAudio;setPendingAudio(null);void readAudio(action);}}>Confirmar áudio</button><button className="secondary-button" onClick={()=>setPendingAudio(null)}>Cancelar</button></div>}</div>}
             <div className="nex-compose">
               <strong>Constelação Orbit</strong>
               <p className="muted">Busca apenas nomes conhecidos em Aplicativos e Aplicativos do usuário. Não verifica assinatura, versão, processo ativo ou origem do binário.</p>
@@ -263,7 +263,7 @@ export function NexMacBridge() {
             {snapshot.allowOpen ? (
               <div className="nex-mac-bridge__apps">
                 {apps.map(([id, label]) => (
-                  <button className="secondary-button" key={id} disabled={busy} onClick={() => setPending(id)}><ArrowUpRight size={16} /> {label}</button>
+                  <button className="secondary-button" key={id} disabled={busy} onClick={() => {setPendingAudio(null);setPendingOrbit(null);setPending(id);}}><ArrowUpRight size={16} /> {label}</button>
                 ))}
                 {pending && (
                   <div className="nex-compose__actions">
