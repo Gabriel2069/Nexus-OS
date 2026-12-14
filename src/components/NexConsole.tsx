@@ -13,6 +13,8 @@ import { useNexVoice } from "../lib/use-nex-voice";
 import {
   ArrowUpRight,
   Activity,
+  Pause,
+  Play,
   MessageSquare,
   SlidersHorizontal,
   Settings2,
@@ -52,6 +54,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
   const [view, setView] = useState<"cockpit" | "conversation" | "stage">("cockpit");
   const [sector,setSector]=useState<"telemetry"|"diagnostics"|"context"|null>(null);
   const [transcript,setTranscript]=useState(false);
+  const [liveMotion,setLiveMotion]=useState(true);
   const previousMessages=useRef(nex.messages.length);
   const immersive=!compact&&view!=="conversation";
   useEffect(()=>{if(nex.messages.length>previousMessages.current)setTranscript(true);previousMessages.current=nex.messages.length;},[nex.messages.length]);
@@ -337,7 +340,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
           verificada abaixo.
         </p>
       )}
-      <div className="nex-workspace" data-sector={immersive?sector??"none":"none"} data-transcript={compact||view==="conversation"||transcript}>
+      <div className="nex-workspace" data-live-motion={liveMotion} data-sector={immersive?sector??"none":"none"} data-transcript={compact||view==="conversation"||transcript}>
         {immersive && (sector==="telemetry"||sector==="diagnostics") && <OrbitHolographicHUD sector={sector} onClose={()=>setSector(null)} minute={Math.floor(time.getTime()/60000)} phase={phase} disabled={locked} run={command=>void nex.send(command)} onSettings={settings.show}/> }
         {!compact && <div className="nex-hud-banner"><span><Radio size={14}/> ORB</span><span><ShieldCheck size={14}/>{nex.useAI ? "IA opcional" : "Processamento local"}</span><span>{nex.share ? "Contexto autorizado" : "Contexto privado"}</span></div>}
         <aside className="nex-command-rail" aria-label="Seu contexto no Orbit" data-revealed={!immersive||sector==="context"}>
@@ -415,7 +418,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
         </aside>
         <section className="nex-core-card" aria-label="Núcleo ORB" data-phase={phase}>
           {!compact && view==="stage" && <div className="orbit-stage-horizon" aria-hidden="true"><i/><i/><i/></div>}
-          {!compact && <div className="nex-reactor-index"><span>Núcleo ORB</span><span className="orbit-core-mode">{nex.useAI?"IA opcional":"Modo local"}</span></div>}
+          {!compact && <div className="nex-reactor-index"><span>Núcleo ORB</span><span className="orbit-core-mode">{nex.useAI?"IA opcional":"Modo local"}</span>{immersive&&<button type="button" className="orbit-motion-toggle" aria-label={liveMotion?"Pausar movimento holográfico":"Retomar movimento holográfico"} aria-pressed={liveMotion} onClick={()=>setLiveMotion(v=>!v)}>{liveMotion?<Pause size={13}/>:<Play size={13}/>}<span>{liveMotion?"Movimento":"Pausado"}</span></button>}</div>}
           <div className="nex-stage-assembly">
           {immersive&&<svg className="orbit-field-geometry" viewBox="0 0 900 460" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><radialGradient id="orb-field-light"><stop stopColor="#7bc7ef" stopOpacity=".12"/><stop offset="1" stopColor="#7bc7ef" stopOpacity="0"/></radialGradient></defs><ellipse cx="450" cy="223" rx="420" ry="211" fill="url(#orb-field-light)"/><g fill="none" stroke="currentColor"><ellipse cx="450" cy="223" rx="339" ry="151" strokeOpacity=".19" transform="rotate(-10 450 223)"/><ellipse cx="450" cy="223" rx="377" ry="186" strokeOpacity=".12" transform="rotate(9 450 223)"/><path d="M20 88H156L242 150M880 88H744L658 150M20 358H156L242 296M880 358H744L658 296" strokeOpacity=".24"/><path d="M450 0V42M450 404V458M0 223H92M808 223H900" strokeOpacity=".38" strokeDasharray="2 6"/><ellipse cx="450" cy="223" rx="275" ry="193" strokeOpacity=".19" strokeDasharray="34 7 2 7"/>{[0,60,120,180,240,300].map(a=><g key={a} transform={"rotate("+a+" 450 223)"}><path d="M450 13V25" strokeOpacity=".55"/><circle cx="450" cy="31" r="2" fill="currentColor" stroke="none" opacity=".45"/></g>)}<path d="M26 34H116L153 71M874 34H784L747 71M26 420H116L153 383M874 420H784L747 383" strokeOpacity=".4"/></g></svg>}
           
@@ -433,6 +436,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
                     : "idle"
             }
             coreRef={coreRef}
+            live={immersive&&liveMotion}
           />
           </div>
           {immersive&&<nav className="orbit-radial-controls" aria-label="Instrumentos holográficos"><button type="button" className="orbit-sector-toggle" aria-expanded={sector==="telemetry"} aria-controls="orb-hud-telemetry" onClick={()=>setSector(v=>v==="telemetry"?null:"telemetry")}><Activity size={18}/><span>Telemetria</span></button><button type="button" className="orbit-sector-toggle" aria-expanded={transcript} onClick={()=>setTranscript(v=>!v)}><MessageSquare size={18}/><span>Transmissão{nex.messages.length>0?" · "+nex.messages.length:""}</span></button><button type="button" className="orbit-sector-toggle" aria-expanded={sector==="diagnostics"} aria-controls="orb-hud-diagnostics" onClick={()=>setSector(v=>v==="diagnostics"?null:"diagnostics")}><Radio size={18}/><span>Diagnóstico</span></button><button type="button" className="orbit-sector-toggle" aria-expanded={sector==="context"} onClick={()=>setSector(v=>v==="context"?null:"context")}><SlidersHorizontal size={18}/><span>Contexto</span></button></nav>}

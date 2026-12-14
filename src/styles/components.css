@@ -9192,3 +9192,37 @@ html[data-theme="light"] .nex-cinematic{--hud-line:color-mix(in srgb,var(--blue)
  .orbit-field-focus-chart{height:26px;}
 }
 @media(prefers-reduced-motion:reduce){.orbit-field-reading{transition:none;}}
+
+/* O18 · Local animated holography: visible core only. */
+.orbit-live-optics{display:none;}
+.orbit-immersive .orbit-live-optics{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;color:var(--orb-hud);}
+.orbit-live-rotor,.orbit-live-counter,.orbit-live-response{transform-origin:210px 145px;transform-box:view-box;}
+.orbit-immersive .orbit-live-rotor{animation:orbit-live-revolve 25s linear infinite;animation-play-state:paused;opacity:.85;}
+.orbit-immersive .orbit-live-counter{animation:orbit-live-revolve 42s linear infinite reverse;animation-play-state:paused;opacity:.64;}
+.orbit-immersive .orbit-optical-core[data-motion="running"] :is(.orbit-live-rotor,.orbit-live-counter){animation-play-state:running;}
+.orbit-immersive .orbit-optical-core[data-state="thinking"] .orbit-live-rotor{animation-duration:6s;}
+.orbit-immersive .orbit-optical-core[data-state="acting"] .orbit-live-rotor{animation-duration:9s;}
+.orbit-immersive .orbit-optical-core[data-state="listening"] .orbit-live-rotor{animation-duration:13s;}
+.orbit-immersive .orbit-optical-core[data-state="speaking"] .orbit-live-rotor{animation-duration:16s;}
+.orbit-immersive .orbit-optical-core[data-state="listening"] .orbit-live-optics{color:#9af5dc;}
+.orbit-immersive .orbit-optical-core[data-state="thinking"] .orbit-live-optics{color:#b6c8ff;}
+.orbit-immersive .orbit-optical-core[data-state="acting"] .orbit-live-optics{color:#edcb99;}
+.orbit-immersive .orbit-optical-core[data-state="speaking"] .orbit-live-optics{color:#c7b6ff;}
+.orbit-live-response{opacity:0;transform:scale(.96);}
+.orbit-immersive .orbit-optical-core[data-motion="running"]:not([data-state="idle"]) .orbit-live-response{animation:orbit-live-accent 1.4s cubic-bezier(.18,.76,.24,1) both;}
+.orbit-immersive .orbit-optical-core[data-motion="running"][data-state="listening"] .orbit-live-response{transform:scale(calc(1 + var(--nex-energy,0)*.13));opacity:calc(.22 + var(--nex-energy,0)*.65);animation:none;}
+.atlas-shell .nex-console.nex-cinematic.orbit-immersive .nex-reactor-index{display:flex;align-items:center;gap:9px;}
+.orbit-motion-toggle{display:inline-flex;align-items:center;gap:5px;padding:4px 7px;border:1px solid #9de8ff30;border-radius:6px;background:#0c1c2a;color:#9de8ff;font-size:10px;min-height:26px;}
+.orbit-motion-toggle:hover{border-color:#9de8ff;}
+.orbit-motion-toggle[aria-pressed="false"]{color:#8aaec4;}
+.atlas-shell .nex-console.nex-cinematic.orbit-immersive .nex-core-card{padding-top:10px;padding-bottom:8px;}
+.atlas-shell .nex-console.nex-cinematic.orbit-immersive .nex-stage-assembly{height:clamp(248px,29cqi,350px);}
+.atlas-shell .nex-console.nex-cinematic.orbit-immersive[data-view="stage"] .nex-stage-assembly{height:clamp(290px,39cqi,490px);}
+.atlas-shell .nex-console.nex-cinematic.orbit-immersive .nex-core-identity h2{font-size:20px;}
+.atlas-shell .nex-console.nex-cinematic.orbit-immersive .nex-core-identity{gap:1px;}
+.atlas-shell .nex-console.nex-cinematic.orbit-immersive .nex-command-bay__composer .nex-compose textarea{min-height:42px;}
+.atlas-shell .nex-console.nex-cinematic.orbit-immersive .nex-command-bay__composer .nex-compose{gap:6px;}
+.orbit-immersive .nex-workspace[data-live-motion="false"] :is(.orbit-core-calibration,.orbit-hud-reticle,.orbit-live-response){animation:none;}
+.orbit-immersive .nex-workspace[data-live-motion="false"] .orbit-live-response{opacity:0;}
+@container(max-width:740px){.atlas-shell .nex-console.nex-cinematic.orbit-immersive:is([data-view="cockpit"],[data-view="stage"]) .nex-stage-assembly{height:auto;}}
+@media(prefers-reduced-motion:reduce){.orbit-immersive .orbit-live-optics :is(.orbit-live-rotor,.orbit-live-counter,.orbit-live-response){animation:none;}.orbit-immersive .orbit-optical-core[data-motion="running"][data-state="listening"] .orbit-live-response{opacity:0;transform:none;animation:none;}.orbit-motion-toggle{display:none;}}

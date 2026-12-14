@@ -197,7 +197,17 @@ try {
     await page.locator(".nex-stage-assembly").waitFor({state:"visible"});
     assert.ok(page.url().endsWith("/nex"));
     assert.ok(await page.evaluate(()=>scrollY)<5,"station navigation returns directly to top");
-    await page.screenshot({path:out+"/motion-nex.jpg",type:"jpeg",quality:85,animations:"disabled"});
+    const rotor=page.locator(".orbit-immersive .orbit-live-rotor");
+    await page.waitForFunction(()=>document.querySelector(".orbit-immersive .orbit-optical-core")?.getAttribute("data-motion")==="running");
+    assert.equal(await rotor.evaluate(el=>getComputedStyle(el).animationPlayState),"running");
+    await page.getByRole("button",{name:"Pausar movimento holográfico"}).click();
+    assert.equal(await rotor.evaluate(el=>getComputedStyle(el).animationPlayState),"paused");
+    await page.getByRole("button",{name:"Retomar movimento holográfico"}).click();
+    await page.waitForFunction(()=>document.querySelector(".orbit-immersive .orbit-optical-core")?.getAttribute("data-motion")==="running");
+    await page.screenshot({path:out+"/motion-nex.jpg",type:"jpeg",quality:85,animations:"allow"});
+    await page.emulateMedia({reducedMotion:"reduce"});
+    assert.equal(await rotor.evaluate(el=>getComputedStyle(el).animationName),"none");
+    await page.emulateMedia({reducedMotion:"no-preference"});
     assert.ok((await page.locator('link[rel="icon"]').getAttribute("href")).endsWith("/nexos-favicon.svg"));
     const manifest=await (await page.request.get(origin+"/manifest.webmanifest")).json();
     assert.equal(manifest.icons[0].src,"/nexos-app-icon.svg");
