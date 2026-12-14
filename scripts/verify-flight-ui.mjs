@@ -219,8 +219,9 @@ try {
     await page.emulateMedia({colorScheme:"dark"});
     await page.waitForFunction(()=>document.querySelector('link[rel="apple-touch-icon"]').href.endsWith("/apple-touch-dark.png"));
     await page.waitForFunction(()=>document.documentElement.dataset.theme==="dark");
-    await page.getByRole("button",{name:"Ajustes do Orbit",exact:true}).click();
+    await page.getByRole("button",{name:"Atualizar Orbit",exact:true}).click();
     const settings=page.getByRole("dialog",{name:"Ajustes do Orbit"});
+    await settings.getByRole("link",{name:"Versões"}).waitFor({state:"visible"});
     await settings.getByRole("button",{name:"Aparência",exact:true}).click();
     await settings.getByRole("button",{name:"Clara",exact:true}).click();
     await settings.getByRole("button",{name:"Atualizações",exact:true}).click();

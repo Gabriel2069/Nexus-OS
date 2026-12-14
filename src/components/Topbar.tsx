@@ -5,6 +5,7 @@ import {
   Bell,
   Command,
   Settings2,
+  RefreshCw,
   Plus,
   Search,
 } from "lucide-react";
@@ -25,6 +26,11 @@ type TopbarProps = { pathname: string; railOpen?:boolean; onToggleRail?:()=>void
 export function Topbar({ pathname, railOpen, onToggleRail }: TopbarProps) {
   const { workspace, notifications } = useNexus();
   const preferences = useOverlay("shellPreferences");
+  const [settingsSection, setSettingsSection] = useState<"general" | "updates">("general");
+  function openSettings(section: "general" | "updates") {
+    setSettingsSection(section);
+    preferences.show();
+  }
   const [installPrompt, setInstallPrompt] = useState<InstallPromptEvent | null>(
     null,
   );
@@ -105,7 +111,7 @@ export function Topbar({ pathname, railOpen, onToggleRail }: TopbarProps) {
         )}
         <button
           className="icon-button"
-          onClick={preferences.show}
+          onClick={() => openSettings("general")}
           aria-label="Ajustes do Orbit"
           title="Ajustes do Orbit"
           data-orbit-settings-trigger
@@ -133,7 +139,12 @@ export function Topbar({ pathname, railOpen, onToggleRail }: TopbarProps) {
         </button>
       </div>
       <div className="orbit-toolbar-secondary"><WorkspaceRail pathname={pathname} /></div>
-      {preferences.open && <OrbitSettings onClose={preferences.close} onInstall={installPrompt ? install : undefined} />}
+      <div className="orbit-update-entry">
+        <button className="secondary-button orbit-update-button" onClick={() => openSettings("updates")} aria-label="Atualizar Orbit" aria-haspopup="dialog">
+          <RefreshCw size={14} aria-hidden="true" /><span>Atualizar Orbit</span>
+        </button>
+      </div>
+      {preferences.open && <OrbitSettings initialSection={settingsSection} onClose={preferences.close} onInstall={installPrompt ? install : undefined} />}
     </header>
   );
 }

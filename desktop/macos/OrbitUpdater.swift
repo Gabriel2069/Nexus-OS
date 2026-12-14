@@ -5,7 +5,7 @@ import CryptoKit
 @MainActor
 final class OrbitUpdater {
     static let shared = OrbitUpdater()
-    private let endpoint = URL(string: "https://api.github.com/repos/Gabriel2069/Nexus-OS/releases/latest")!
+    private let endpoint = URL(string: "https://api.github.com/repos/Gabriel2069/Orbit/releases/latest")!
     private let preference = "orbitAutomaticUpdateChecks"
     private var busy = false
     private var timer: Timer?
@@ -56,7 +56,10 @@ final class OrbitUpdater {
     }
 
     func check(manual: Bool) {
-        guard !busy else { return }
+        guard !busy else {
+            if manual { inform("Atualização em andamento", "O Orbit já está verificando ou preparando uma atualização.") }
+            return
+        }
         if !manual {
             guard UserDefaults.standard.bool(forKey: preference) else { return }
             let previous = UserDefaults.standard.double(forKey: "orbitLastUpdateCheck")
@@ -91,7 +94,7 @@ final class OrbitUpdater {
                 }
                 let expected = "Orbit-\(next).zip"
                 guard let asset = release.assets.first(where: { $0.name == expected }),
-                      asset.browser_download_url.absoluteString == "https://github.com/Gabriel2069/Nexus-OS/releases/download/v\(next)/\(expected)",
+                      asset.browser_download_url.absoluteString == "https://github.com/Gabriel2069/Orbit/releases/download/v\(next)/\(expected)",
                       asset.state == nil || asset.state == "uploaded",
                       asset.size > 0, asset.size <= 150_000_000 else { throw Failure.missingPackage }
                 let digest = try await verifiedDigest(for: asset, release: release, version: next)
@@ -126,7 +129,7 @@ final class OrbitUpdater {
         // if its own digest is present in the authenticated GitHub API response.
         let name = "SHA256SUMS.txt"
         guard let manifest = release.assets.first(where: { $0.name == name }),
-              manifest.browser_download_url.absoluteString == "https://github.com/Gabriel2069/Nexus-OS/releases/download/v\(version)/\(name)",
+              manifest.browser_download_url.absoluteString == "https://github.com/Gabriel2069/Orbit/releases/download/v\(version)/\(name)",
               manifest.state == nil || manifest.state == "uploaded",
               manifest.size > 0, manifest.size <= 16_384,
               let manifestDigest = manifest.digest.flatMap({ Self.sha256($0) }) else { throw Failure.missingChecksum }
@@ -215,7 +218,7 @@ final class OrbitUpdater {
         alert.addButton(withTitle: "Abrir versões oficiais")
         NSApp.activate(ignoringOtherApps: true)
         if alert.runModal() == .alertSecondButtonReturn,
-           let url = URL(string: "https://github.com/Gabriel2069/Nexus-OS/releases/latest") {
+           let url = URL(string: "https://github.com/Gabriel2069/Orbit/releases/latest") {
             NSWorkspace.shared.open(url)
         }
     }

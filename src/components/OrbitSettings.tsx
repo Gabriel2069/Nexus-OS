@@ -24,8 +24,9 @@ function SettingRow({title,description,children}:{title:string;description?:stri
 function Toggle({label,checked,disabled,onChange}:{label:string;checked:boolean;disabled?:boolean;onChange:()=>void}){
  return <button type="button" className="orbit-settings-toggle" role="switch" aria-label={label} aria-checked={checked} disabled={disabled} onClick={onChange}><i/></button>;
 }
-export function OrbitSettings({onClose,onInstall}:{onClose:()=>void;onInstall?:()=>void}){
- const [section,setSection]=useState<Section>("general");
+export function OrbitSettings({onClose,onInstall,initialSection="general"}:{onClose:()=>void;onInstall?:()=>void;initialSection?:Section}){
+ const [section,setSection]=useState<Section>(initialSection);
+ useEffect(()=>setSection(initialSection),[initialSection]);
  const [native,setNative]=useState<NativeState|null>(null);
  const appearance=useAppearance(),{workspace,userId}=useNexus(),nex=useNex();
  const isNative=!!nativePort();
@@ -41,7 +42,7 @@ export function OrbitSettings({onClose,onInstall}:{onClose:()=>void;onInstall?:(
    return()=>window.removeEventListener("orbit:native-preferences",receive);
  },[]);
  const selected=sections.find(s=>s.id===section)!;
- const releaseURL="https://github.com/Gabriel2069/Nexus-OS/releases/latest";
+ const releaseURL="https://github.com/Gabriel2069/Orbit/releases/latest";
  function orbSettings(){onClose();navigate("/nex");nex.setSettingsRequested(true);}
  return <ModalSurface label="Ajustes do Orbit" onClose={onClose} className="overlay orbit-settings-overlay">
    <section className="orbit-settings-window">
@@ -64,7 +65,7 @@ export function OrbitSettings({onClose,onInstall}:{onClose:()=>void;onInstall?:(
            <section className="orbit-settings-group"><h4>Integrações</h4><SettingRow title="Google e provedores" description="Conexões, permissões, memória e voz nos ajustes próprios do ORB."><button className="secondary-button" onClick={orbSettings}>Abrir ORB <ArrowUpRight size={14}/></button></SettingRow>{userId&&<SettingRow title="Controle local do Mac" description="Pareamento e permissões da ponte local."><button className="secondary-button" onClick={()=>emitUI("nexMac")}><Radio size={15}/> Abrir</button></SettingRow>}</section>
          </>}
          {section==="updates"&&<>
-           <section className="orbit-settings-group"><h4>Aplicativo</h4><SettingRow title="Versão instalada" description={isNative?"Cliente nativo macOS.":"Interface web."}><strong>{native?.version??(isNative?"Consultando…":"Web")}</strong></SettingRow>{native&&<SettingRow title="Buscar atualizações automaticamente" description="Consulta periódica enquanto o aplicativo estiver aberto."><Toggle label="Buscar atualizações automaticamente" checked={native.automatic} onChange={()=>nativePort()?.postMessage(native.automatic?"disable":"enable")}/></SettingRow>}{isNative?<SettingRow title="Verificar agora" description="Usa o atualizador integrado e mantém a confirmação de instalação."><button className="primary-button" onClick={()=>nativePort()?.postMessage("check")}><RefreshCw size={15}/> Buscar</button></SettingRow>:<SettingRow title="Cliente macOS" description="No app instalado, use Orbit → Buscar atualizações."><a className="secondary-button" href={releaseURL} target="_blank" rel="noreferrer">Versões <ArrowUpRight size={14}/></a></SettingRow>}</section>
+           <section className="orbit-settings-group"><h4>Aplicativo</h4><SettingRow title="Versão instalada" description={isNative?"Cliente nativo macOS.":"Interface web."}><strong>{native?.version??(isNative?"Consultando…":"Web")}</strong></SettingRow>{native&&<SettingRow title="Buscar atualizações automaticamente" description="Consulta periódica enquanto o aplicativo estiver aberto."><Toggle label="Buscar atualizações automaticamente" checked={native.automatic} onChange={()=>nativePort()?.postMessage(native.automatic?"disable":"enable")}/></SettingRow>}{isNative?<SettingRow title="Verificar agora" description="Usa o atualizador integrado e mantém a confirmação de instalação."><button className="primary-button" onClick={()=>nativePort()?.postMessage("check")}><RefreshCw size={15}/> Buscar atualizações</button></SettingRow>:<SettingRow title="Atualizador nativo indisponível" description="Esta janela não tem acesso ao atualizador do Mac. Abra a versão nativa compatível; a interface web pode ser atualizada abaixo."><a className="secondary-button" href={releaseURL} target="_blank" rel="noreferrer">Versões <ArrowUpRight size={14}/></a></SettingRow>}</section>
            <section className="orbit-settings-group"><h4>Interface e dados</h4><SettingRow title="Interface web" description="Recarrega a página para receber a versão publicada."><button className="secondary-button" onClick={()=>window.location.reload()}><RefreshCw size={14}/> Recarregar</button></SettingRow><p className="orbit-settings-note">Atualizações não exigem apagar a conta nem reinstalar o aplicativo.</p></section>
          </>}
          {section==="about"&&<><div className="orbit-settings-about"><img src="/nexos-app-icon.svg" alt=""/><h3>Orbit</h3><span>Midnight</span><p>{native?"Versão "+native.version:"Interface web"} · Sistema operacional pessoal</p></div><section className="orbit-settings-group"><SettingRow title="Projeto e versões" description="Repositório oficial."><a className="secondary-button" href={releaseURL} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={14}/></a></SettingRow><SettingRow title="Privacidade" description="As preferências de aparência ficam no dispositivo. As conexões do ORB mantêm seus próprios controles de autorização."><ShieldCheck size={19}/></SettingRow></section></>}

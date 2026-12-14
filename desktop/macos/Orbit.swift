@@ -3,7 +3,7 @@ import WebKit
 
 // Orbit uses the existing HTTPS origin; no local server, credentials or privileged bridge.
 @MainActor
-final class OrbitDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDelegate, NSMenuDelegate, WKScriptMessageHandler {
+final class OrbitDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDelegate, NSMenuDelegate, WKScriptMessageHandler, NSToolbarDelegate {
     private let home = URL(string: "https://nexos.gtadeusz.workers.dev/")!
     private var window: NSWindow!
     private var web: WKWebView!
@@ -61,11 +61,38 @@ final class OrbitDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate
             loading.topAnchor.constraint(equalTo: root.topAnchor, constant: 12)
         ])
         window.contentView = root
+        let toolbar = NSToolbar(identifier: "OrbitControls")
+        toolbar.delegate = self
+        toolbar.displayMode = .iconAndLabel
+        toolbar.allowsUserCustomization = false
+        window.toolbar = toolbar
+        window.toolbarStyle = .unifiedCompact
         installMenu()
         window.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
         reloadHome()
         OrbitUpdater.shared.start()
+    }
+
+    private let updateToolbarID = NSToolbarItem.Identifier("OrbitUpdate")
+    private let settingsToolbarID = NSToolbarItem.Identifier("OrbitSettings")
+    func toolbarAllowedItemIdentifiers(_ toolbar: NSToolbar) -> [NSToolbarItem.Identifier] {
+        [.flexibleSpace, settingsToolbarID, updateToolbarID]
+    }
+    func toolbarDefaultItemIdentifiers(_ toolbar: NSToolbar) -> [NSToolbarItem.Identifier] {
+        [.flexibleSpace, settingsToolbarID, updateToolbarID]
+    }
+    func toolbar(_ toolbar: NSToolbar, itemForItemIdentifier identifier: NSToolbarItem.Identifier, willBeInsertedIntoToolbar flag: Bool) -> NSToolbarItem? {
+        guard identifier == updateToolbarID || identifier == settingsToolbarID else { return nil }
+        let item = NSToolbarItem(itemIdentifier: identifier)
+        let isUpdate = identifier == updateToolbarID
+        item.label = isUpdate ? "Atualizar" : "Ajustes"
+        item.paletteLabel = item.label
+        item.toolTip = isUpdate ? "Buscar atualizações do Orbit" : "Abrir ajustes do Orbit"
+        item.image = NSImage(systemSymbolName: isUpdate ? "arrow.triangle.2.circlepath" : "gearshape", accessibilityDescription: item.label)
+        item.target = self
+        item.action = isUpdate ? #selector(checkUpdates) : #selector(openSettings)
+        return item
     }
 
     private func installMenu() {

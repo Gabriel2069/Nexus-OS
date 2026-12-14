@@ -1244,3 +1244,8 @@ html.nexus-standalone .topbar {
 /* O12 · Deck-inspired compact mobile navigation */
 @media(max-width:920px){.atlas-shell .mobile-dock{border:1px solid transparent;border-radius:22px;background:var(--orbit-major-face) padding-box,var(--orbit-optical-rim) border-box;box-shadow:var(--orbit-optical-shadow);}.atlas-shell .mobile-dock button{border-radius:14px;transition:background 160ms ease,transform 100ms ease;}.atlas-shell .mobile-dock button.active{background:var(--orbit-selection);box-shadow:inset 0 1px var(--nx-glass-highlight);}.atlas-shell .mobile-dock button:active{transform:scale(.985);}.atlas-shell .mobile-dock-toggle{border-color:var(--orbit-edge);background:var(--orbit-face);}}
 @media(prefers-reduced-motion:reduce){.atlas-shell .mobile-dock button{transition:none;}.atlas-shell .mobile-dock button:active{transform:none;}}
+
+/* Direct update entry: independent of the gear and native menu. */
+.atlas-shell .orbit-update-entry{display:flex;justify-content:flex-end;grid-column:1/-1;min-width:0;padding-top:3px;}
+.atlas-shell .orbit-update-entry .orbit-update-button{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:5px 11px;border-radius:9px;color:var(--blue);font-size:11px;white-space:nowrap;}
+@media(max-width:920px){.atlas-shell .orbit-update-entry{flex:1 0 100%;padding:2px 0;justify-content:flex-end;}.atlas-shell .orbit-update-entry .orbit-update-button{min-height:32px;}}
