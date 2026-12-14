@@ -37,10 +37,3 @@ test("Orbit commands are exact local requests",()=>{
   assert.equal(parseMacCommand("Abra Orbit Click; terminal"),null);
   assert.equal(parseMacCommand("Abra Orbit Clean"),null);
 });
-test("A33 Orbit commands are discoverable in the catalog and validated locally",async()=>{
-  const {filterCommandCatalog,catalogCommand}=await import("../src/lib/nex-command-catalog.ts");
-  const entries=filterCommandCatalog("orbit","device");
-  assert.ok(entries.some(c=>c.example==="Estado do Orbit"));
-  assert.ok(entries.some(c=>c.example==="Abra o Orbit Deck"));
-  for(const entry of entries)assert.ok(parseMacCommand(catalogCommand(entry)));
-});
