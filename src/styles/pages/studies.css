@@ -450,3 +450,11 @@
 .recall-library{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
 .recall-studio .nex-compose{margin-block:12px}
 @media(max-width:560px){.recall-grades{grid-template-columns:repeat(2,minmax(0,1fr))}.recall-card{padding:14px}}
+
+/* O03: local Midnight instrument treatment. */
+.recall-card{border-radius:23px;padding:clamp(18px,3vw,30px);background:radial-gradient(ellipse at 95% 0%,color-mix(in srgb,var(--violet) 13%,transparent),transparent 62%),var(--orbit-glass);border-color:var(--orbit-edge);box-shadow:var(--orbit-reflex);}
+.recall-card h3{font-weight:620;letter-spacing:-.025em;}
+.recall-answer{padding-top:20px;}
+.recall-grades button{border-radius:13px;min-height:44px;transition:background 160ms ease,transform 100ms ease;}
+.recall-grades button:active{transform:scale(.985);}
+@media(prefers-reduced-motion:reduce){.recall-grades button{transition:none;transform:none;}}

@@ -455,3 +455,11 @@
 .atlas-shell .trajectory-desk__main .today-now-card{border-radius:0 12px 12px 0;background:linear-gradient(115deg,color-mix(in srgb,var(--cyan) 5%,var(--panel)),var(--material));}
 .atlas-shell .trajectory-desk__side .checkin-card{border-radius:12px;border-top-width:1px;}
 .today-energy-gauge>div strong{font-weight:450;letter-spacing:-.04em;}
+
+/* O03: local Midnight instrument treatment. */
+.atlas-shell .trajectory-desk__main .today-now-card{border-radius:23px;background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--blue) 16%,transparent),transparent 68%),var(--orbit-glass);border:1px solid var(--orbit-edge);box-shadow:var(--orbit-reflex);}
+.atlas-shell .trajectory-desk__side .checkin-card{border-radius:20px;background:var(--orbit-glass);border-color:var(--orbit-edge);}
+.today-energy-gauge{background:radial-gradient(ellipse at 50% 80%,color-mix(in srgb,var(--amber) 10%,transparent),transparent 75%);}
+.today-energy-gauge>div strong{font-weight:620;font-variant-numeric:tabular-nums;}
+.atlas-shell .today-header h1{font-weight:620;}
+.trajectory-desk{gap:16px;}

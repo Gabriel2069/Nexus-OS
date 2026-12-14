@@ -288,3 +288,10 @@
 .rhythm-history-cell span {font-size:11px;overflow-wrap:anywhere;}
 .rhythm-history-cell .rhythm-history-caption {font-size:9px;}
 @media(max-width:480px){.rhythm-history-grid{grid-template-columns:repeat(4,minmax(0,1fr));}.rhythm-history-cell{padding:7px 3px;}}
+
+/* O03: local Midnight instrument treatment. */
+.rhythm-history-grid{gap:8px;}
+.rhythm-history-cell{border-radius:12px;background:var(--panel);border-color:var(--orbit-edge);padding:12px 4px;}
+.rhythm-history-cell[data-active="true"]{background:linear-gradient(165deg,color-mix(in srgb,var(--green) var(--rhythm-intensity),var(--panel)),var(--panel));box-shadow:var(--orbit-reflex);}
+.rhythm-history-cell strong{font-weight:620;}
+.rhythm-history-cell .rhythm-history-caption{font-size:10px;}

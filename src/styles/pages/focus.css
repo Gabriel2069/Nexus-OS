@@ -813,3 +813,9 @@
 
 .atlas-shell .concentration-chamber .focus-console{border-radius:20px;background:radial-gradient(ellipse at 50% 43%,color-mix(in srgb,var(--cyan) 8%,transparent),transparent 52%),linear-gradient(160deg,var(--material),color-mix(in srgb,var(--bg) 80%,transparent));}
 .atlas-shell .concentration-lens__axis{opacity:.6;}
+
+/* O03: local Midnight instrument treatment. */
+.atlas-shell .concentration-chamber .focus-console{border-radius:30px;background:radial-gradient(ellipse at 50% 43%,color-mix(in srgb,var(--blue) 19%,transparent),transparent 52%),radial-gradient(ellipse at 80% 12%,color-mix(in srgb,var(--violet) 12%,transparent),transparent 60%),var(--orbit-glass);box-shadow:var(--orbit-reflex),0 12px 35px #0002;border-color:var(--orbit-edge);}
+.atlas-shell .concentration-lens__axis{opacity:.72;}
+.concentration-chamber .focus-clock__ring{border-color:var(--orbit-edge);}
+.concentration-chamber .focus-console .primary-button{border-radius:99px;}
