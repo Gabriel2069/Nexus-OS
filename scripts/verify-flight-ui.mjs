@@ -113,6 +113,44 @@ try {
         assert.equal(await workflow.getByRole("button",{name:"Revisar proposta",exact:true}).count(),2);
         assert.equal(await workflow.getByRole("button",{name:"Confirmar operação",exact:true}).count(),0);
         results.push({variant:"desktop",path:"navigation",status:"rendered",overflow:0});
+
+        // The explicit demo build uses separate local-only collections. No remote writes.
+        await page.goto(origin+"/estudos",{waitUntil:"domcontentloaded"});
+        const recall=page.locator(".recall-studio");
+        await recall.getByRole("button",{name:"Criar",exact:true}).click();
+        await recall.getByLabel("Disciplina",{exact:true}).fill("Teste local");
+        await recall.getByLabel("Pergunta",{exact:true}).fill("Qual é a pergunta?");
+        await recall.getByLabel("Resposta",{exact:true}).fill("Esta é a resposta.");
+        await recall.getByRole("button",{name:"Salvar cartão",exact:true}).click();
+        await recall.getByRole("button",{name:"Revisar",exact:true}).click();
+        await recall.getByRole("button",{name:"Revelar resposta",exact:true}).click();
+        await recall.getByText("Esta é a resposta.",{exact:true}).waitFor();
+        await recall.getByRole("button",{name:"Bom",exact:true}).click();
+        await recall.getByText(/Nenhum cartão disponível/).waitFor();
+        await page.reload({waitUntil:"domcontentloaded"});
+        await recall.getByRole("button",{name:"Acervo",exact:true}).click();
+        await recall.getByText(/1 revisões/).waitFor();
+        results.push({variant:"desktop",path:"recall-local-review",status:"rendered",overflow:0});
+
+        await page.goto(origin+"/conhecimento",{waitUntil:"domcontentloaded"});
+        const knowledge=page.locator(".knowledge-studio");
+        await knowledge.getByRole("button",{name:"Nova nota",exact:true}).click();
+        await knowledge.getByLabel("Título",{exact:true}).fill("Fonte de teste");
+        await knowledge.getByLabel("Conteúdo",{exact:true}).fill("Conteúdo local");
+        await knowledge.getByLabel("Referência HTTPS opcional",{exact:true}).fill("https://example.org/");
+        await knowledge.getByRole("button",{name:"Salvar nota",exact:true}).click();
+        await knowledge.getByRole("heading",{name:"Fonte de teste",exact:true}).waitFor();
+        await knowledge.getByRole("button",{name:"Nova nota",exact:true}).click();
+        await knowledge.getByLabel("Título",{exact:true}).fill("Nota conectada");
+        await knowledge.getByRole("checkbox",{name:"Fonte de teste",exact:true}).check();
+        await knowledge.getByRole("button",{name:"Salvar nota",exact:true}).click();
+        await knowledge.locator(".knowledge-relations").getByRole("button",{name:"Fonte de teste",exact:true}).click();
+        await knowledge.locator(".knowledge-relations").getByRole("button",{name:"Nota conectada",exact:true}).waitFor();
+        await page.goto(origin+"/biblioteca",{waitUntil:"domcontentloaded"});
+        await knowledge.getByRole("button",{name:/Fonte de teste/}).first().waitFor();
+        assert.equal(await knowledge.locator(".knowledge-list").getByRole("button",{name:/Nota conectada/}).count(),0);
+        results.push({variant:"desktop",path:"knowledge-local-backlinks",status:"rendered",overflow:0});
+
       } catch(error) { failures.push({variant:"desktop",path:"navigation",error:String(error)}); }
     }
     await context.close();
