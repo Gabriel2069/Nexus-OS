@@ -527,3 +527,9 @@
 .atlas-shell .calendar-chart-column .calendar-card,.atlas-shell .calendar-page .day-inspector-card{border-radius:22px;background:var(--orbit-face) padding-box,var(--orbit-optical-rim) border-box;border:1px solid transparent;}
 .atlas-shell .calendar-page .calendar-day--button.selected{background:var(--orbit-selection);border-color:var(--blue);}
 @container(max-width:390px){.orbit-week-heading{flex-wrap:wrap;}.orbit-week-grid{grid-template-columns:48px repeat(7,minmax(0,1fr));gap:3px;}.orbit-week-row>span small{display:none;}.orbit-heat-cell strong{font-size:9px;}.orbit-heat-cell{min-height:38px;}.orbit-week-day small{font-size:9px;}}
+
+/* Match the atlas legend to the actual cell intensity, with height as a second encoding. */
+.orbit-heat-cell[data-load="1"] .orbit-heat-fill{background:color-mix(in srgb,var(--blue) 20%,var(--panel));}
+.orbit-heat-cell[data-load="2"] .orbit-heat-fill{background:color-mix(in srgb,var(--blue) 40%,var(--panel));}
+.orbit-heat-cell[data-load="3"] .orbit-heat-fill{background:color-mix(in srgb,var(--blue) 60%,var(--panel));}
+.orbit-heat-cell[data-load="4"] .orbit-heat-fill{background:color-mix(in srgb,var(--blue) 80%,var(--panel));}

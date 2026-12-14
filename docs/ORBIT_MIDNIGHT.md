@@ -49,3 +49,5 @@ Base O08 c352ce4, verificação geral e visual aprovadas. Implementados fluxo fi
 ## O10 · Atlas temporal e contexto ORB
 
 Base O09 d907e37: verificação geral, visual e macOS concluídas com sucesso. O10 adiciona atlas de ocupação da semana selecionada com três períodos, seleção vinculada ao inspetor de dia e navegação semanal; cálculo reutiliza calendarCapacity e exclui opcionais/eventos longos, sem somar sobreposições. ORB ganha instrumento de contexto local com as quatro leituras existentes, ações em cápsulas ópticas e palco com geometria estática própria. Preservados comandos, consentimentos, temporizadores e contratos. Nenhuma pontuação de pressão inventada; porcentagens são tempo ocupado nos períodos explicitados. Sem novas consultas externas, permissões ou serviços. O10 requer verificação e inspeção renderizada; publicação web continua pendente.
+
+Complemento O10: legenda de intensidade correspondente à codificação real de cada célula; smoke test integrado à prova visual existente verifica 21 células, seleção, data na URL e retorno à leitura do dia. Execução pendente.

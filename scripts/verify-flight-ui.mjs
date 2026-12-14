@@ -113,6 +113,21 @@ try {
         assert.equal(await workflow.getByRole("button",{name:"Confirmar operação",exact:true}).count(),0);
         results.push({variant:"desktop",path:"navigation",status:"rendered",overflow:0});
 
+        // Atlas: day selection must remain connected to the original calendar inspector.
+        await page.goto(origin+"/calendario",{waitUntil:"domcontentloaded"});
+        const atlas=page.locator(".orbit-week-atlas");
+        await atlas.waitFor({state:"visible"});
+        assert.equal(await atlas.locator(".orbit-heat-cell").count(),21);
+        const heat=atlas.locator(".orbit-heat-cell").first();
+        const date=(await heat.getAttribute("aria-label")).split(",")[0];
+        await heat.click();
+        assert.equal(await heat.getAttribute("aria-pressed"),"true");
+        assert.equal(new URL(page.url()).searchParams.get("date"),date);
+        await atlas.getByRole("button",{name:/Ver dia inteiro/}).click();
+        assert.equal(await heat.getAttribute("aria-pressed"),"false");
+        await page.locator(".calendar-day-inspector").waitFor({state:"visible"});
+        results.push({variant:"desktop",path:"calendar-atlas-selection",status:"rendered",overflow:0});
+
         // The explicit demo build uses separate local-only collections. No remote writes.
         await page.goto(origin+"/estudos",{waitUntil:"domcontentloaded"});
         const recall=page.locator(".recall-studio");
