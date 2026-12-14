@@ -7,7 +7,7 @@ permissions:
   contents: read
 concurrency:
   group: orbit-macos-candidate
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   web-check:
     if: github.event.repository.private == false

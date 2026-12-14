@@ -8850,3 +8850,14 @@ html[data-theme="light"] .nex-cinematic{--hud-line:color-mix(in srgb,var(--blue)
 .nex-cinematic .nex-command-rail,.nex-cinematic .nex-command-bay,.nex-cinematic .nex-workspace .nex-dialogue { border-radius:20px; }
 @media(prefers-reduced-motion:reduce){.atlas-shell :is(.primary-button,.secondary-button,.icon-button,.quick-add-top){transition:none;}.atlas-shell :is(.primary-button,.secondary-button,.icon-button,.quick-add-top):active:not(:disabled){transform:none;}}
 @media(prefers-reduced-transparency:reduce){.atlas-shell .surface-card,.nex-cinematic .nex-core-card{background:var(--panel);border-color:var(--orbit-edge);}}
+
+/* O06: material hierarchy for inspectors and dialogs; no extra animation loop. */
+.atlas-shell .surface-card:is(.execution-workbench,.nex-dialogue,.inbox-capture-card,.today-now-card,.focus-console,.entity-inspector) { background:var(--orbit-major-face) padding-box,var(--orbit-optical-rim) border-box;box-shadow:var(--orbit-optical-shadow); }
+.atlas-shell .surface-card__header { padding-bottom:12px;border-bottom:1px solid color-mix(in srgb,var(--blue) 13%,transparent); }
+.atlas-shell .surface-card__header h3 { margin-top:4px; }
+.atlas-shell .surface-card__header .eyebrow { color:var(--muted); }
+.atlas-shell .surface-card > .visor-texture::after { background:radial-gradient(260px circle at var(--refraction-x,50%) var(--refraction-y,0%),color-mix(in srgb,var(--blue) 17%,transparent),transparent 72%); }
+.atlas-shell .surface-card[data-refraction="active"] > .visor-texture::after { opacity:.45; }
+.atlas-shell .nex-cinematic .nex-command-bay { background:var(--orbit-major-face) padding-box,var(--orbit-optical-rim) border-box;border:1px solid transparent;box-shadow:var(--orbit-optical-shadow); }
+.atlas-shell .nex-cinematic .nex-workspace .nex-dialogue { background:var(--orbit-face) padding-box,var(--orbit-optical-rim) border-box;border:1px solid transparent; }
+@media(prefers-reduced-transparency:reduce){.atlas-shell .surface-card:is(.execution-workbench,.nex-dialogue,.inbox-capture-card,.today-now-card,.focus-console,.entity-inspector){background:var(--panel);}}

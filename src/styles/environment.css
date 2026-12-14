@@ -297,3 +297,8 @@ html[data-theme="light"] .atlas-environment[data-sky="knowledge"]{--sky-light:#7
 html[data-theme="light"] .atlas-environment[data-sky="time"]{--sky-light:#749ca2;}
 html[data-theme="light"] .atlas-sky{opacity:.68;}
 html[data-theme="light"] .atlas-sky-vignette{background:linear-gradient(90deg,#f3f5f8aa,transparent 95%),linear-gradient(0deg,#f3f5f8bb,transparent 60%);}
+
+/* O06 · static optical atmosphere: orbit arcs from the Deck grammar, without live filters. */
+.atlas-environment { background:radial-gradient(ellipse at 92% 0%,color-mix(in srgb,var(--sky-depth) 70%,transparent),transparent 53%),radial-gradient(ellipse at 8% 100%,color-mix(in srgb,var(--sky-depth) 36%,transparent),transparent 60%),var(--bg); }
+.atlas-sky-vignette { background:linear-gradient(90deg,#0c101b66,transparent 85%),linear-gradient(0deg,#0c101bc0,transparent 63%); }
+html[data-theme="light"] .atlas-sky-vignette { background:linear-gradient(90deg,#f0f5fa99,transparent 95%),linear-gradient(0deg,#f0f5fa99,transparent 70%); }

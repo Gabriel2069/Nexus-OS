@@ -1,5 +1,5 @@
 import {
-  Brain,
+  Orbit,
   Compass,
   PanelRight,
   Bell,
@@ -17,7 +17,6 @@ import { useNexus } from "../context/NexusContext";
 import { isCurrentDestination, navigation } from "../data/navigation";
 import { AppearanceControls } from "./AppearanceControls";
 import { emitUI } from "../lib/ui-events";
-import { flightSector } from "../lib/flight-sectors";
 
 type InstallPromptEvent = Event & {
   prompt: () => Promise<void>;
@@ -104,7 +103,7 @@ export function Topbar({ pathname, railOpen, onToggleRail }: TopbarProps) {
             onClick={() => emitUI("nex")}
             aria-label="Abrir ORB"
           >
-            <Brain size={18} />
+            <Orbit size={20} strokeWidth={1.7} />
           </button>
         )}
         <button

@@ -9,7 +9,7 @@ export function Sidebar({ pathname, collapsed, onToggle }: SidebarProps) {
     <aside className={"sidebar atlas-sidebar orbit-sidebar" + (collapsed ? " sidebar--collapsed" : "")} data-motion-shell="sidebar">
       <div className="atlas-brand">
         <button className="brand-mark" onClick={() => navigate("/")} aria-label="Ir para o início"><img src="/nexos-mark.svg" alt="" /></button>
-        {!collapsed && <div><strong>Orbit</strong><small>MIDNIGHT</small></div>}
+        {!collapsed && <div><strong>Orbit</strong><small>SISTEMA PESSOAL</small></div>}
         {!collapsed && <button className="atlas-collapse-small" onClick={onToggle} aria-label="Recolher menu lateral"><ChevronsLeft size={17} /></button>}
       </div>
       <button className="sidebar-explore atlas-search" onClick={() => emitUI("command")} aria-label="Encontrar e abrir áreas"><Search size={16} />{!collapsed && <><span>Buscar no Orbit</span><kbd>⌘ K</kbd></>}</button>

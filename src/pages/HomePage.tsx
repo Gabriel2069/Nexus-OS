@@ -218,11 +218,14 @@ export function HomePage() {
         </footer>
       </section>
       <OrbitDayMap now={now} events={timedToday} />
-      <div className="observatory-readout" aria-label="Resumo dos dados carregados">
-        <button onClick={()=>navigate("/missoes")}><ListChecks size={18}/><strong>{openMissions.length}</strong><span>Missões abertas</span></button>
-        <button onClick={()=>navigate("/inbox")}><Inbox size={18}/><strong>{inboxCount}</strong><span>Para decidir</span></button>
-        <button onClick={()=>navigate("/foco")}><Clock3 size={18}/><strong>{todayFocus}<small> min</small></strong><span>Foco hoje</span></button>
-      </div>
+      <section className="observatory-readout orbit-command-deck" aria-label="Resumo dos dados carregados">
+        <div className="orbit-command-deck__heading"><h2>Operações de hoje</h2><button className="text-button" onClick={()=>navigate("/hoje")}>Planejar dia <ArrowRight size={14}/></button></div>
+        <div className="orbit-command-deck__modules">
+          <button className="orbit-readout-module" data-tone="blue" onClick={()=>navigate("/missoes")}><span className="orbit-readout-glyph"><ListChecks size={23} strokeWidth={1.6}/></span><strong>{openMissions.length}</strong><span>Missões abertas</span><small>{openMissions.length ? "Ver fila de execução" : "Nenhuma pendente"}</small><ArrowRight className="orbit-readout-arrow" size={14}/></button>
+          <button className="orbit-readout-module" data-tone="amber" onClick={()=>navigate("/inbox")}><span className="orbit-readout-glyph"><Inbox size={23} strokeWidth={1.6}/></span><strong>{inboxCount}</strong><span>Para decidir</span><small>{inboxCount ? "Organizar entradas" : "Inbox em dia"}</small><ArrowRight className="orbit-readout-arrow" size={14}/></button>
+          <button className="orbit-readout-module" data-tone="violet" onClick={()=>navigate("/foco")}><span className="orbit-readout-glyph"><Clock3 size={23} strokeWidth={1.6}/></span><strong>{todayFocus}<small> min</small></strong><span>Foco hoje</span><small>Abrir concentração</small><ArrowRight className="orbit-readout-arrow" size={14}/></button>
+        </div>
+      </section>
       <SurfaceCard
         className="now-essentials"
         title="Ritual diário"
@@ -338,7 +341,7 @@ export function HomePage() {
       </section>
       </aside>
       </div>
-      <div className="observatory-section-title"><span>02 / OPERAÇÕES</span><h2>Em movimento</h2></div>
+      <div className="observatory-section-title"><h2>Em andamento</h2><span>Missões e projetos</span></div>
       <section className="now-workbench" aria-label="Trabalho em andamento">
         <SurfaceCard
           tone="rose"
@@ -396,13 +399,14 @@ export function HomePage() {
                 key={p.id}
                 onClick={() => navigate(entityPath("project", p.id))}
               >
-                <BriefcaseBusiness size={18} />
+                <span className="orbit-project-mini-ring" aria-hidden="true"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="var(--hairline)" strokeWidth="2"/><circle cx="22" cy="22" r="18" fill="none" stroke="var(--blue)" strokeWidth="2.5" pathLength="100" strokeDasharray={`${Math.max(0,Math.min(100,p.progress))} 100`} transform="rotate(-90 22 22)" strokeLinecap="round"/></svg><BriefcaseBusiness size={15}/></span>
                 <span>
                   <strong>{p.name}</strong>
                   <small>
-                    {p.next_action || "Definir a próxima ação"} · {p.progress}%
+                    {p.next_action || "Definir a próxima ação"}
                   </small>
                 </span>
+                <span className="orbit-project-mini-progress">{p.progress}%</span>
                 <ArrowRight size={14} />
               </button>
             ))}
@@ -414,13 +418,13 @@ export function HomePage() {
           )}
         </SurfaceCard>
       </section>
-      <div className="observatory-section-title"><span>03 / NAVEGAÇÃO</span><h2>Seu espaço</h2></div>
+      <div className="observatory-section-title"><h2>Seu espaço</h2><span>Áreas fixadas e recentes</span></div>
       <section className="now-launchpad" aria-label="Acessos e continuidade">
         <SurfaceCard
           tone="cyan"
           className="now-shortcuts"
           eyebrow="Seu espaço"
-          title="Abra o que importa"
+          title="Áreas favoritas"
           action={
             <button className="text-button" onClick={() => emitUI("command")}>
               <Compass size={16} />
@@ -472,7 +476,7 @@ export function HomePage() {
           tone="violet"
           className="now-resume"
           eyebrow="Continuidade"
-          title="Retome de onde faz sentido"
+          title="Continue de onde parou"
         >
           <div className="now-resume-list">
             {recent

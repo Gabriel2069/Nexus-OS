@@ -30,7 +30,7 @@ type IOSNavigator = Navigator & { standalone?: boolean };
 export function AppShell({ pathname, children }: AppShellProps) {
   const nexOverlay = useOverlay("nex");
   const nex = useNex();
-  const [railOpen,setRailOpen]=useState(true);
+  const [railOpen,setRailOpen]=useState(()=>typeof window!=="undefined" && window.matchMedia("(min-width: 1450px)").matches);
   const hasRail=["/","/hoje","/projetos"].includes(pathname);
   const {userId}=useNexus();
   const [collapsed, setCollapsed] = useState(() => {
