@@ -19,6 +19,7 @@ import { ProfileModal } from "./ProfileModal";
 import { QuickCaptureModal } from "./QuickCaptureModal";
 import { Sidebar } from "./Sidebar";
 import { Topbar } from "./Topbar";
+import { OrbitContextRail } from "./OrbitContextRail";
 import { CosmicEnvironment } from "./CosmicEnvironment";
 import { emitUI } from "../lib/ui-events";
 import { flightSector } from "../lib/flight-sectors";
@@ -84,6 +85,7 @@ export function AppShell({ pathname, children }: AppShellProps) {
       />
       <div className="app-shell__content">
         <Topbar pathname={pathname} />
+        <div className={"orbit-workspace" + (["/", "/hoje", "/projetos"].includes(pathname) ? " orbit-workspace--context" : "")}>
         <main
           id="nexos-content"
           tabIndex={-1}
@@ -95,10 +97,12 @@ export function AppShell({ pathname, children }: AppShellProps) {
           {children}
           <RelatedAreas pathname={pathname} />
         </main>
+        {["/", "/hoje", "/projetos"].includes(pathname) && <OrbitContextRail pathname={pathname} />}
+        </div>
       </div>
       <MobileDock pathname={pathname} />
       {pathname !== "/nex" && nexOverlay.open && (
-        <Suspense fallback={<p role="status">Abrindo N.E.X…</p>}>
+        <Suspense fallback={<p role="status">Abrindo ORB…</p>}>
           <NexOverlay onClose={nexOverlay.close} />
         </Suspense>
       )}

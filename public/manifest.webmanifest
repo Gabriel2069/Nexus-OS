@@ -1,11 +1,11 @@
 {
-  "name": "NexOS",
-  "short_name": "NexOS",
+  "name": "Orbit",
+  "short_name": "Orbit",
   "description": "Sistema operacional pessoal para rotina, foco, projetos, conhecimento e evolução.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#080b10",
-  "theme_color": "#080b10",
+  "background_color": "#0c101b",
+  "theme_color": "#0c101b",
   "orientation": "portrait-primary",
   "icons": [
     {

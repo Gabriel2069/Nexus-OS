@@ -76,7 +76,7 @@ export function AuthGate({ children }: AuthGateProps) {
           try {
             await ensureProfile(data.user);
           } catch (profileError) {
-            console.error("Could not ensure NexOS profile", profileError);
+            console.error("Could not ensure Orbit profile", profileError);
           }
         }
         if (alive) {
@@ -88,7 +88,7 @@ export function AuthGate({ children }: AuthGateProps) {
       })
       .catch((authError) => {
         console.warn(
-          "Initial NexOS auth lookup failed; showing login",
+          "Initial Orbit auth lookup failed; showing login",
           authError,
         );
         finishBoot(null);
@@ -104,7 +104,7 @@ export function AuthGate({ children }: AuthGateProps) {
           window.setTimeout(() => {
             if (alive)
               void ensureProfile(session.user).catch((profileError) =>
-                console.error("Could not ensure NexOS profile", profileError),
+                console.error("Could not ensure Orbit profile", profileError),
               );
           }, 0);
         }
@@ -182,9 +182,9 @@ export function AuthGate({ children }: AuthGateProps) {
       setUser(data.user);
       await ensureProfile(data.user);
     } catch (loginError) {
-      console.error("NexOS unlock failed", loginError);
+      console.error("Orbit unlock failed", loginError);
       setPin("");
-      setError("Não foi possível abrir o NexOS. Tente novamente.");
+      setError("Não foi possível abrir o Orbit. Tente novamente.");
       window.setTimeout(() => inputRef.current?.focus(), 40);
     } finally {
       setSubmitting(false);
@@ -197,7 +197,7 @@ export function AuthGate({ children }: AuthGateProps) {
         className={`nexos-boot-screen${!loading ? " is-exiting" : ""}`}
         role="status"
         aria-live="polite"
-        aria-label="Abrindo NexOS"
+        aria-label="Abrindo Orbit"
       >
         <div className="nexos-boot-stars" aria-hidden="true" />
         <div className="nexos-boot-glow" aria-hidden="true" />
@@ -218,7 +218,7 @@ export function AuthGate({ children }: AuthGateProps) {
               </g>
             </svg>
           </div>
-          <div className="nexos-boot-wordmark">NexOS</div>
+          <div className="nexos-boot-wordmark">Orbit</div>
           <div className="nexos-boot-status">
             <i aria-hidden="true" />
             <span>{copy.status}</span>
@@ -242,9 +242,9 @@ export function AuthGate({ children }: AuthGateProps) {
     <main className="auth-screen nexus-lock-screen">
       <CosmicEnvironment />
       <header className="auth-topbar">
-        <a className="auth-brand" href="/" aria-label="NexOS, início">
+        <a className="auth-brand" href="/" aria-label="Orbit, início">
           <img src="/nexos-mark.svg" alt="" />
-          <span>NexOS</span>
+          <span>Orbit</span>
         </a>
         <AppearanceControls />
       </header>

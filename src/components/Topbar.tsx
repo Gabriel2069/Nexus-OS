@@ -36,7 +36,7 @@ export function Topbar({ pathname }: TopbarProps) {
       );
       if (item) return { group: group.label, label: item.label };
     }
-    return { group: "NexOS", label: "Sistema" };
+    return { group: "Orbit", label: "Sistema" };
   }, [pathname]);
   useEffect(() => {
     const handler = (event: Event) => {
@@ -79,7 +79,7 @@ export function Topbar({ pathname }: TopbarProps) {
           data-motion="command-trigger"
         >
           <Search size={16} />
-          <span>Áreas, missões, projetos…</span>
+          <span>Buscar, criar ou perguntar ao ORB…</span>
           <span className="key-hint">
             <Command size={12} />K
           </span>
@@ -99,7 +99,7 @@ export function Topbar({ pathname }: TopbarProps) {
           <button
             className="icon-button"
             onClick={() => emitUI("nex")}
-            aria-label="Abrir N.E.X"
+            aria-label="Abrir ORB"
           >
             <Brain size={18} />
           </button>
@@ -156,7 +156,7 @@ export function Topbar({ pathname }: TopbarProps) {
             {installPrompt && (
               <button className="secondary-button" onClick={install}>
                 <Download size={17} />
-                Instalar NexOS
+                Instalar Orbit
               </button>
             )}
           </section>

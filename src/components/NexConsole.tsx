@@ -4,7 +4,6 @@ import { NexOrbitalCore } from "./NexOrbitalCore";
 
 import { NexFlightDeck } from "./NexFlightDeck";
 import { NexBriefing } from "./NexBriefing";
-import { JarvisProjection } from "./JarvisProjection";
 import { NexOperationCard } from "./NexInstruments";
 import { nexAreas } from "../lib/nex-tools";
 import { useEffect, useRef, useState } from "react";
@@ -219,7 +218,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
                   void submit();
                 }
               }}
-              placeholder="Fale com N.E.X…"
+              placeholder="Fale com ORB…"
               rows={2}
             />
             {nex.googleContext&&<div className="nex-compose__actions" role="status"><span>Contexto Google autorizado para a próxima mensagem com IA · {nex.googleContext.service}{nex.googleContext.range?" · "+nex.googleContext.range:""}</span><button type="button" className="secondary-button" onClick={()=>nex.setGoogleContext(null)}>Remover contexto</button></div>}
@@ -284,8 +283,8 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
     <div className={`nex-console ${compact ? "nex-console--compact" : "nex-cinematic"}`} data-view={compact ? "cockpit" : view}>
       <header className="nex-heading">
         <div className="nex-heading__title">
-          <span className="eyebrow">NexOS / interface neural</span>
-          <h1>N.E.X <span className="nex-title-sub">Inteligência operacional</span></h1>
+          <span className="eyebrow">Orbit / interface neural</span>
+          <h1>ORB <span className="nex-title-sub">Centro de comando</span></h1>
         </div>
         <div className="nex-flight-clock">
           <time dateTime={time.toISOString()}>
@@ -329,8 +328,8 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
         </p>
       )}
       <div className="nex-workspace">
-        {!compact && <div className="nex-hud-banner"><span><Radio size={14}/> CANAL / N.E.X</span><span><ShieldCheck size={14}/>{nex.useAI ? "IA opcional" : "Processamento local"}</span><span>{nex.share ? "Contexto autorizado" : "Contexto privado"}</span></div>}
-        <aside className="nex-command-rail" aria-label="Seu contexto no NexOS">
+        {!compact && <div className="nex-hud-banner"><span><Radio size={14}/> CANAL / ORB</span><span><ShieldCheck size={14}/>{nex.useAI ? "IA opcional" : "Processamento local"}</span><span>{nex.share ? "Contexto autorizado" : "Contexto privado"}</span></div>}
+        <aside className="nex-command-rail" aria-label="Seu contexto no Orbit">
           {!compact && <NexBriefing disabled={locked} run={(command) => void nex.send(command)} />}
           <section className="nex-live-block">
             <span className="eyebrow">Sessão / instrumentos</span>
@@ -372,7 +371,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
                 disabled={nex.busy || voice.active || listening}
                 onChange={(e) => nex.setShare(e.target.checked)}
               />
-              Usar contexto do NexOS
+              Usar contexto do Orbit
             </label>
             <p className="muted">
               {nex.share
@@ -402,10 +401,10 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
             </button>
           </section>
         </aside>
-        <section className="nex-core-card" aria-label="Núcleo N.E.X" data-phase={phase}>
+        <section className="nex-core-card" aria-label="Núcleo ORB" data-phase={phase}>
           {!compact && <div className="nex-reactor-index"><span>01 / NÚCLEO</span><span>ESTADO · {state}</span></div>}
           <div className="nex-stage-assembly">
-          {!compact && <JarvisProjection />}
+          
           <NexOrbitalCore
             state={
               listening
@@ -422,8 +421,8 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
           />
           </div>
           <div className="nex-core-identity">
-            <span className="eyebrow">{compact ? "Inteligência pessoal" : "N.E.X / INTERFACE NEURAL"}</span>
-            {compact && <h2>N.E.X</h2>}
+            <span className="eyebrow">{compact ? "Inteligência pessoal" : "ORB / INTERFACE NEURAL"}</span>
+            {compact && <h2>ORB</h2>}
             <p className="nex-phase-label" role="status"><i aria-hidden="true" />{state}</p>
           </div>
 
@@ -458,7 +457,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
             ref={messagesRef}
             className="nex-messages"
             role="log"
-            aria-label="Conversa com N.E.X"
+            aria-label="Conversa com ORB"
             aria-live="polite"
           >
             {!nex.messages.length && (
@@ -482,7 +481,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
             {nex.messages.map((m, i) => (
               <article className={`nex-message nex-message--${m.role}`} key={i}>
                 <span className="eyebrow">
-                  {m.role === "user" ? "Você" : `N.E.X · ${m.provider}`}
+                  {m.role === "user" ? "Você" : `ORB · ${m.provider}`}
                 </span>
                 <p>{m.content}</p>
                 {m.role === "assistant" && (
@@ -573,12 +572,12 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
         <NexSettingsSurface inline={compact} onClose={settings.close}>
           <header>
             <div>
-              <span className="eyebrow">N.E.X</span>
+              <span className="eyebrow">ORB</span>
               <h2>Conexões e ajustes</h2>
             </div>
             <button
               className="icon-button"
-              aria-label="Fechar ajustes N.E.X"
+              aria-label="Fechar ajustes ORB"
               onClick={settings.close}
             >
               <X size={18} />
@@ -688,7 +687,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
                 >
                   {nex.status?.google
                     ? "Ampliar conexão Google"
-                    : "Conectar Google ao N.E.X"}
+                    : "Conectar Google ao ORB"}
                 </button>
                 <p className="muted">
                   Uma autorização para agenda, tarefas e arquivos do app. O
@@ -837,7 +836,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
                 tone="cyan"
               >
                 <p>
-                  Salve apenas o que quer que N.E.X lembre. A conversa não é
+                  Salve apenas o que quer que ORB lembre. A conversa não é
                   gravada automaticamente. Memória atual: {labels[nex.module]}.
                 </p>
                 <label className="nex-field">
@@ -978,7 +977,7 @@ function NexSettingsSurface({
   ) : (
     <ModalSurface
       className="overlay"
-      label="Conexões e ajustes N.E.X"
+      label="Conexões e ajustes ORB"
       onClose={onClose}
     >
       {body}
@@ -990,13 +989,13 @@ export function NexOverlay({ onClose }: { onClose: () => void }) {
   return (
     <ModalSurface
       className="overlay"
-      label="N.E.X Intelligence"
+      label="ORB Intelligence"
       onClose={onClose}
     >
       <section className="nex-overlay">
         <button
           className="secondary-button nex-overlay__close"
-          aria-label="Fechar N.E.X"
+          aria-label="Fechar ORB"
           onClick={onClose}
         >
           <X />
