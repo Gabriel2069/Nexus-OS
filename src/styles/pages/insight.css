@@ -190,3 +190,31 @@
 
 .analysis-station__charts .split-grid--wide{border-radius:12px;}
 .analysis-station__heading h2{letter-spacing:-.035em;}
+
+/* A31 · period comparison, common chart scales and explicit coverage. */
+.observation-studio{min-width:0}
+.observation-periods,.observation-legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-block:12px}
+.observation-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.observation-metrics article,.observation-panel{display:grid;gap:8px;padding:16px;min-width:0;border:1px solid var(--hairline);border-radius:12px;background:var(--material);overflow-wrap:anywhere}
+.observation-metrics strong{font:500 26px var(--nx-heading);font-variant-numeric:tabular-nums}
+.observation-metrics small,.observation-metrics article>span:last-child{font-size:12px;color:var(--muted)}
+.observation-panel{margin-top:12px}
+.observation-panel h3{display:flex;align-items:center;gap:8px;font:500 18px var(--nx-heading);margin:4px 0}
+.observation-panel p{margin:0;font-size:13px;line-height:1.6}
+.observation-plot{display:flex;gap:4px;min-width:0;height:150px;padding:10px 0 0;background:repeating-linear-gradient(to top,transparent 0,transparent 29px,var(--hairline) 30px)}
+.observation-day{flex:1;min-width:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:4px;text-align:center}
+.observation-bars{display:flex;align-items:flex-end;justify-content:center;gap:2px;min-height:0}
+.observation-bars span{display:block;width:40%;max-width:16px;border-radius:3px 3px 0 0}
+.observation-bars [data-period="current"]{background:var(--cyan)}
+.observation-bars [data-period="previous"]{background:var(--violet);opacity:.68}
+.observation-day small{font-size:9px;color:var(--muted)}
+.observation-legend span:before{content:"";display:inline-block;width:9px;height:9px;margin-right:5px;border-radius:2px;background:var(--cyan)}
+.observation-legend span[data-period="previous"]:before{background:var(--violet)}
+.observation-detail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.observation-group{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;font-size:13px}
+.observation-track{grid-column:1/-1;background:var(--panel2);height:5px;border-radius:10px;overflow:hidden}
+.observation-track i{display:block;height:100%;background:var(--cyan)}
+.observation-group small{grid-column:1/-1;color:var(--muted)}
+.observation-day-table{display:grid;gap:6px;margin-top:8px}
+.observation-day-table>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:12px}
+@media(max-width:760px){.observation-detail{grid-template-columns:1fr}.observation-plot{gap:2px}.observation-day small{font-size:8px}}
