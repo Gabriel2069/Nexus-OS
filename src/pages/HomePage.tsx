@@ -27,6 +27,7 @@ import { SurfaceCard } from "../components/SurfaceCard";
 import { PageLoading } from "../components/PageLoading";
 import { WorkspaceFeedback } from "../components/WorkspaceFeedback";
 import { DayCompass } from "../components/DayCompass";
+import { OrbitDayMap } from "../components/OrbitDayMap";
 import { useNexus } from "../context/NexusContext";
 import { dateKey } from "../lib/dates";
 import { navigate } from "../lib/router";
@@ -216,6 +217,7 @@ export function HomePage() {
           </span>
         </footer>
       </section>
+      <OrbitDayMap now={now} events={timedToday} />
       <div className="observatory-readout" aria-label="Resumo dos dados carregados">
         <button onClick={()=>navigate("/missoes")}><ListChecks size={18}/><strong>{openMissions.length}</strong><span>Missões abertas</span></button>
         <button onClick={()=>navigate("/inbox")}><Inbox size={18}/><strong>{inboxCount}</strong><span>Para decidir</span></button>
@@ -223,8 +225,8 @@ export function HomePage() {
       </div>
       <SurfaceCard
         className="now-essentials"
-        title="O essencial, no seu ritmo"
-        eyebrow="Seu dia"
+        title="Ritual diário"
+        eyebrow="Ritmo pessoal"
       >
         <div className="essential-loop">
           <button
@@ -283,7 +285,7 @@ export function HomePage() {
           tone="blue"
           className="now-agenda"
           eyebrow="Trajetória do dia"
-          title="O que está no caminho"
+          title="Próximos compromissos"
           action={
             <button
               className="text-button"

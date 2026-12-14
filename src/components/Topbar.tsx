@@ -1,5 +1,6 @@
 import {
   Brain,
+  PanelRight,
   Bell,
   Command,
   Download,
@@ -21,9 +22,9 @@ type InstallPromptEvent = Event & {
   prompt: () => Promise<void>;
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 };
-type TopbarProps = { pathname: string };
+type TopbarProps = { pathname: string; railOpen?:boolean; onToggleRail?:()=>void };
 
-export function Topbar({ pathname }: TopbarProps) {
+export function Topbar({ pathname, railOpen, onToggleRail }: TopbarProps) {
   const { workspace, notifications } = useNexus();
   const preferences = useOverlay("shellPreferences");
   const [installPrompt, setInstallPrompt] = useState<InstallPromptEvent | null>(
@@ -87,6 +88,7 @@ export function Topbar({ pathname }: TopbarProps) {
       </div>
       <WorkspaceRail pathname={pathname} />
       <div className="topbar__actions">
+        {onToggleRail && <button className="icon-button orbit-rail-toggle" onClick={onToggleRail} aria-pressed={railOpen} aria-label="Painel contextual do ORB"><PanelRight size={17}/></button>}
         <button
           className="quick-add-top"
           onClick={() => emitUI("quickAdd")}

@@ -18,7 +18,7 @@ try {
     await navigation;
     await page.locator("#nexos-startup-fallback").waitFor({state:"visible"});
     assert.equal(await page.locator("html").getAttribute("data-theme"),"light");
-    assert.equal(await page.locator("#nexos-startup-fallback").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(238, 243, 251)");
+    assert.equal(await page.locator("#nexos-startup-fallback").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(240, 245, 250)");
   }finally{unblock();}
   await page.locator("#nexus-pin").waitFor({state:"visible",timeout:10000});
   await page.locator(".nexos-boot-screen").waitFor({state:"detached",timeout:5000});

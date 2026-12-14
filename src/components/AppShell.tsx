@@ -30,6 +30,8 @@ type IOSNavigator = Navigator & { standalone?: boolean };
 export function AppShell({ pathname, children }: AppShellProps) {
   const nexOverlay = useOverlay("nex");
   const nex = useNex();
+  const [railOpen,setRailOpen]=useState(true);
+  const hasRail=["/","/hoje","/projetos"].includes(pathname);
   const {userId}=useNexus();
   const [collapsed, setCollapsed] = useState(() => {
     try {
@@ -84,8 +86,8 @@ export function AppShell({ pathname, children }: AppShellProps) {
         onToggle={() => setCollapsed((value) => !value)}
       />
       <div className="app-shell__content">
-        <Topbar pathname={pathname} />
-        <div className={"orbit-workspace" + (["/", "/hoje", "/projetos"].includes(pathname) ? " orbit-workspace--context" : "")}>
+        <Topbar pathname={pathname} railOpen={hasRail&&railOpen} onToggleRail={hasRail?()=>setRailOpen(v=>!v):undefined} />
+        <div className={"orbit-workspace" + (hasRail && railOpen ? " orbit-workspace--context" : "")}>
         <main
           id="nexos-content"
           tabIndex={-1}
@@ -97,7 +99,7 @@ export function AppShell({ pathname, children }: AppShellProps) {
           {children}
           <RelatedAreas pathname={pathname} />
         </main>
-        {["/", "/hoje", "/projetos"].includes(pathname) && <OrbitContextRail pathname={pathname} />}
+        {hasRail && railOpen && <OrbitContextRail pathname={pathname} onClose={()=>setRailOpen(false)} />}
         </div>
       </div>
       <MobileDock pathname={pathname} />

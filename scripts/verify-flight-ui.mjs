@@ -88,11 +88,10 @@ try {
       try {
         await page.goto(origin + "/", { waitUntil:"domcontentloaded" });
         await page.locator(".atlas-sidebar").waitFor({state:"visible"});
-        await page.getByRole("button",{name:"Estações",exact:true}).click();
-        await page.locator(".atlas-destinations").getByRole("button",{name:/Finanças/}).click();
+        await page.locator(".orbit-nav").getByRole("button",{name:"Finanças",exact:true}).click();
         await page.locator(".finance-vault").waitFor({state:"visible"});
         assert.ok(page.url().endsWith("/financas"));
-        await page.getByRole("button",{name:"N.E.X, central de inteligência"}).click();
+        await page.getByRole("button",{name:"ORB, central de inteligência"}).click();
         await page.locator(".nex-stage-assembly").waitFor({state:"visible"});
         assert.ok(page.url().endsWith("/nex"));
         await page.locator(".nex-command-bay").waitFor({state:"visible"});
@@ -162,9 +161,9 @@ try {
     const page=await animated.newPage();
     await page.goto(origin+"/",{waitUntil:"domcontentloaded"});
     await page.locator(".observatory-scene").waitFor({state:"visible"});
-    assert.equal(await page.locator(".page-content > .page-stack").evaluate(el=>getComputedStyle(el).animationName),"nexus-route-enter");
+    assert.equal(await page.locator(".page-content > .page-stack").evaluate(el=>getComputedStyle(el).animationName),"orbit-page-arrive");
     await page.evaluate(()=>window.scrollTo({top:document.body.scrollHeight,behavior:"instant"}));
-    await page.getByRole("button",{name:"N.E.X, central de inteligência"}).click();
+    await page.getByRole("button",{name:"ORB, central de inteligência"}).click();
     await page.locator(".nex-stage-assembly").waitFor({state:"visible"});
     assert.ok(page.url().endsWith("/nex"));
     assert.ok(await page.evaluate(()=>scrollY)<5,"station navigation returns directly to top");

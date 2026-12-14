@@ -40,6 +40,7 @@ export function ProjectsPage() {
   const nex = useNex(),
     location = useLocation();
   const [query, setQuery] = useState("");
+  const [portfolioView, setPortfolioView] = useState<"list" | "orbit">("orbit");
   const [portfolioStatus, setPortfolioStatus] = useState("open");
   const [missingDirection, setMissingDirection] = useState(
     () => new URLSearchParams(location.search).get("direction") === "missing",
@@ -319,7 +320,7 @@ export function ProjectsPage() {
       </SurfaceCard>
 
       </div>
-      <section className="portfolio-filter-frame" aria-label="Pesquisar no portfólio"><div className="portfolio-filter-title"><span className="eyebrow">Atlas / catálogo</span><h2>Portfólio de projetos</h2></div>
+      <section className="portfolio-filter-frame" aria-label="Pesquisar no portfólio"><div className="portfolio-filter-title"><span className="eyebrow">Atlas / catálogo</span><h2>Portfólio de projetos</h2><div className="orbit-portfolio-switch" role="group" aria-label="Visualização do portfólio"><button type="button" aria-pressed={portfolioView==="orbit"} onClick={()=>setPortfolioView("orbit")}>Órbitas</button><button type="button" aria-pressed={portfolioView==="list"} onClick={()=>setPortfolioView("list")}>Lista</button></div></div>
       <section className="execution-filters" aria-label="Recorte dos projetos">
         <label>
           Buscar projeto
@@ -374,7 +375,7 @@ export function ProjectsPage() {
       <section
         className={`project-workspace ${selected ? "has-inspector" : ""}`}
       >
-        <div className="project-portfolio-grid project-portfolio-grid--interactive">
+        <div className={"project-portfolio-grid project-portfolio-grid--interactive"+(portfolioView==="orbit"?" orbit-portfolio-grid":"")}>
           {portfolio.length ? (
             portfolio.map((project, index) => {
               const linked = workspace.missions.filter(
@@ -398,7 +399,7 @@ export function ProjectsPage() {
                     >
                       {project.priority}
                     </span>
-                    <span>Nv. {project.level}</span>
+                    <span>{project.status}</span><span>Nv. {project.level}</span>
                   </div>
                   <div className="portfolio-project-copy"><h3>{project.name}</h3>
                   <p>

@@ -1,5 +1,11 @@
+import { useId } from "react";
 export function NexOrbitalCore({ state, coreRef }: { state: string; coreRef: React.RefObject<HTMLDivElement | null> }) {
+  const id=useId().replaceAll(":","");
   return <div ref={coreRef} className="nex-orbital-core orbit-optical-core" data-state={state} aria-hidden="true">
+    <svg className="orbit-core-instrument" viewBox="0 0 420 320"><defs><linearGradient id={id} x1="0" y1="0" x2="1" y2="1"><stop stopColor="currentColor" stopOpacity=".7"/><stop offset=".5" stopColor="currentColor" stopOpacity=".08"/><stop offset="1" stopColor="currentColor" stopOpacity=".45"/></linearGradient></defs>
+    <g fill="none" stroke={"url(#"+id+")"}><circle cx="210" cy="145" r="137" strokeDasharray="1 6"/><circle cx="210" cy="145" r="122" strokeDasharray="64 14 4 14"/><path d="M18 145H64M356 145H402M210 3V24M210 266V310"/></g>
+    <g className="orbit-core-calibration" fill="none" stroke="currentColor" opacity=".36">{Array.from({length:36},(_,i)=><path key={i} d={i%3===0?"M210 8v9":"M210 11v4"} transform={"rotate("+i*10+" 210 145)"}/>)}</g>
+    <g fill="currentColor" opacity=".7" fontSize="8" fontFamily="monospace"><text x="12" y="138">00</text><text x="389" y="138">180</text></g></svg>
     <img className="orbit-optical-art" src="/orb-optical.svg" alt="" draggable="false" />
     <span className="orbit-optical-signal" />
   </div>;
