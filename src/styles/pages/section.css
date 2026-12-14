@@ -219,3 +219,24 @@
 
 .context-atlas__signal .context-signal-card,.contextual-section-page[data-context-atlas="archive"] .context-atlas__records{border-radius:12px;}
 .contextual-section-page[data-context-atlas="knowledge"] .context-atlas__signal .context-signal-card{background:linear-gradient(145deg,color-mix(in srgb,var(--cyan) 5%,var(--panel)),var(--material));}
+
+/* A30 · shared knowledge and reference workspace. */
+.knowledge-studio{min-width:0}
+.knowledge-workspace{display:grid;grid-template-columns:minmax(180px,.42fr) minmax(0,1fr);gap:18px;margin-top:14px;align-items:start}
+.knowledge-list{max-height:540px;overflow:auto;min-width:0}
+.knowledge-note-button{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:12px;border:1px solid var(--hairline);border-radius:10px;background:var(--material);color:var(--text)}
+.knowledge-note-button[aria-pressed="true"]{border-color:var(--violet)}
+.knowledge-note-button svg{flex-shrink:0;color:var(--violet)}
+.knowledge-note-button span{display:grid;gap:5px;overflow-wrap:anywhere;min-width:0}
+.knowledge-note-button small{color:var(--muted)}
+.knowledge-inspector{min-width:0}
+.knowledge-reading{display:grid;gap:14px;padding:18px;background:var(--material);border:1px solid var(--hairline);border-radius:12px;overflow-wrap:anywhere}
+.knowledge-reading h3{font:500 24px/1.3 var(--nx-heading);margin:0}
+.knowledge-body{white-space:pre-wrap;line-height:1.75;margin:0}
+.knowledge-relations{display:grid;gap:8px;border-top:1px solid var(--hairline);padding-top:12px}
+.knowledge-relations h4{margin:6px 0;color:var(--muted);font-size:13px}
+.knowledge-relations .text-button{justify-content:flex-start;text-align:left;overflow-wrap:anywhere}
+.knowledge-link-picker{display:grid;gap:8px;max-height:190px;overflow:auto;min-width:0;border:1px solid var(--hairline);border-radius:8px;padding:12px}
+.knowledge-link-picker label{display:flex;gap:8px;align-items:center;overflow-wrap:anywhere}
+.knowledge-link-picker input[type="checkbox"]{width:auto;min-height:0;flex-shrink:0}
+@media(max-width:760px){.knowledge-workspace{grid-template-columns:minmax(0,1fr)}.knowledge-list{max-height:260px}}

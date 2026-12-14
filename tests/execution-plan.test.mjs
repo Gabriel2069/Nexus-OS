@@ -526,3 +526,22 @@ test("A29 Recall schedules bounded intervals and imports without replacing exist
   assert.deepEqual(mergeDeck([card],[{...card,front:"Outro"},{...card,id:"b"}]),{cards:[card,{...card,id:"b"}],added:1,skipped:1});
   assert.equal(card.reviews,0);
 });
+test("A30 knowledge notes preserve stable links, backlinks, validation and non-destructive imports", async()=>{
+  const {noteDraft,searchNotes,noteConnections,parseNotes,serializeNotes,mergeNotes,removeNote,safeReference}=await import("../src/lib/knowledge-notes.ts");
+  const now=new Date("2026-12-14T12:00:00Z");
+  const a=noteDraft("a"," Anatomia ","Nó sinoatrial","Coração, coracao, Medicina",["b","b"],"https://example.org/ref",now);
+  const b=noteDraft("b","Fisiologia","Potencial de ação","Medicina",[],"",now);
+  assert.deepEqual(a.tags,["coracao","Medicina"]);
+  assert.deepEqual(a.links,["b"]);
+  assert.equal(noteDraft("x","X","","",["x"],"",now),null);
+  assert.equal(noteDraft("x","X","","",[],"javascript:alert(1)",now),null);
+  assert.equal(safeReference("https://user:pass@example.org"),null);
+  assert.equal(safeReference("http://example.org"),null);
+  assert.deepEqual(searchNotes([a,b],"no sinoatrial","medicina").map(n=>n.id),["a"]);
+  assert.deepEqual(noteConnections([a,b],"b").incoming.map(n=>n.id),["a"]);
+  assert.deepEqual(noteConnections([a,b],"a").outgoing.map(n=>n.id),["b"]);
+  assert.deepEqual(noteConnections(removeNote([a,b],"b"),"a").missing,["b"]);
+  assert.deepEqual(parseNotes(serializeNotes([a,b])),[a,b]);
+  assert.throws(()=>parseNotes(serializeNotes([a,a])));
+  assert.deepEqual(mergeNotes([a],[{...a,title:"Replacement"},b]),{notes:[a,b],added:1,skipped:1});
+});
