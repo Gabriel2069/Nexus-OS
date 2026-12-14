@@ -662,3 +662,5 @@
 @keyframes orbit-core-query { from { opacity:.36;transform:rotate(0deg); } 60% { opacity:.8; } to { opacity:.55;transform:rotate(20deg); } }
 
 @keyframes orbit-window-enter { from { opacity:0;transform:translateY(7px) scale(.985); } to { opacity:1;transform:none; } }
+
+@keyframes orbit-hud-acquire {from{opacity:.3;transform:translateY(-3px);}to{opacity:.7;transform:none;}}

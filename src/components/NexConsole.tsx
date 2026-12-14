@@ -1,3 +1,4 @@
+import { OrbitHolographicHUD } from "./OrbitHolographicHUD";
 import { emitUI } from "../lib/ui-events";
 import { useNexus } from "../context/NexusContext";
 import { NexOrbitalCore } from "./NexOrbitalCore";
@@ -280,11 +281,11 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
     </>
   );
   return (
-    <div className={`nex-console ${compact ? "nex-console--compact" : "nex-cinematic"}`} data-view={compact ? "cockpit" : view}>
+    <div className={`nex-console ${compact ? "nex-console--compact" : "nex-cinematic orbit-holographic"}`} data-view={compact ? "cockpit" : view}>
       <header className="nex-heading">
         <div className="nex-heading__title">
           <span className="eyebrow">Assistente pessoal</span>
-          <h1>ORB <span className="nex-title-sub">Centro de comando</span></h1>
+          <h1>ORB <span className="nex-title-sub">Central holográfica</span></h1>
         </div>
         <div className="nex-flight-clock">
           <time dateTime={time.toISOString()}>
@@ -328,9 +329,10 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
         </p>
       )}
       <div className="nex-workspace">
+        {!compact && view!=="conversation" && <OrbitHolographicHUD minute={Math.floor(time.getTime()/60000)} phase={phase} disabled={locked} run={command=>void nex.send(command)} onSettings={settings.show}/> }
         {!compact && <div className="nex-hud-banner"><span><Radio size={14}/> ORB</span><span><ShieldCheck size={14}/>{nex.useAI ? "IA opcional" : "Processamento local"}</span><span>{nex.share ? "Contexto autorizado" : "Contexto privado"}</span></div>}
         <aside className="nex-command-rail" aria-label="Seu contexto no Orbit">
-          {!compact && <NexBriefing disabled={locked} run={(command) => void nex.send(command)} />}
+          {!compact && view==="conversation" && <NexBriefing disabled={locked} run={(command) => void nex.send(command)} />}
           <section className="nex-live-block">
             <span className="eyebrow">Instrumentos</span>
             <div className="nex-connection-line">
@@ -405,6 +407,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
           {!compact && view==="stage" && <div className="orbit-stage-horizon" aria-hidden="true"><i/><i/><i/></div>}
           {!compact && <div className="nex-reactor-index"><span>Núcleo ORB</span><span className="orbit-core-mode">{nex.useAI?"IA opcional":"Modo local"}</span></div>}
           <div className="nex-stage-assembly">
+          {!compact&&view!=="conversation"&&<><div className="orbit-hud-quadrant orbit-hud-quadrant--top"><span>ORB</span><small>NÚCLEO ÓPTICO</small></div><div className="orbit-hud-quadrant orbit-hud-quadrant--bottom"><small>{nex.useAI?"IA OPCIONAL":"MOTOR LOCAL"}</small><span>{state}</span></div></>}
           
           <NexOrbitalCore
             state={
@@ -558,7 +561,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
           )}
           {compact && transmissionControls}
         </SurfaceCard>
-        {!compact && <section className="nex-command-bay" aria-label="Comando e transmissão"><div className="nex-command-bay__composer"><div className="nex-bay-label"><span>Comandos e voz</span><span>{voice.active ? "Voz ativa" : "Entrada manual"}</span></div>{transmissionControls}<div className="nex-bay-voice">{voiceControls}</div></div><NexFlightDeck disabled={locked} run={(command) => void nex.send(command)} /></section>}
+        {!compact && <section className="nex-command-bay" aria-label="Comando e transmissão"><div className="nex-command-bay__composer"><div className="nex-bay-label"><span>Canal de comando</span><span>{voice.active ? "Voz ativa" : "Entrada manual"}</span></div>{transmissionControls}<div className="nex-bay-voice">{voiceControls}</div></div><NexFlightDeck disabled={locked} run={(command) => void nex.send(command)} /></section>}
       </div>
       {!compact && nex.windows.length > 0 && (
         <section className="nex-window-shelf" aria-label="Instrumentos abertos nesta sessão">
