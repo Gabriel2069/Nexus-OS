@@ -87,3 +87,7 @@ O17 d753927: checks geral e visual aprovados; captura desktop artifact 167148020
 ## O19 · Fechamento editorial e material
 
 Base O18 75a4671: checks geral, visual e macOS aprovados; prova de movimento/pausa/redução aprovada. Prancha das 21 estações desktop (run 49206332387, artifact 16714387609) revisada: contraste e hierarquia de cabeçalhos, divisórias, estados vazios e referências antigas de marca. Refinados materiais existentes, iluminação cromática por estação, reflexo/sombra das ilustrações, hierarquia de títulos, linhas de separação, seleção e foco da barra de navegação, teclas de atalho. RPG sem atributos passa a usar leitura compacta e informativa; mapa populado permanece intacto. Corrigidas referências textuais antigas em SectionPage e NexReadout, sem renomear dados do usuário, rotas, IDs ou contratos. ORB holográfico e composições aprovadas preservados. Sem novos serviços, timers ou !important. O19 exige verificação geral e prova visual existente; publicação não efetuada nesta rodada.
+
+## O20 · Assinatura final chapada
+
+O19 a11a189: checks geral, visual e macOS aprovados. Usuário aprovou expressamente Orbit-Flat.svg e Orbit-Flat-Simbolo.svg; substituição das assinaturas web com geometria e cores sólidas exatas, derivados Apple Touch e construção equivalente do ICNS. Versão nativa 0.3.2 para distribuição pelo atualizador existente. Sem alteração da esfera ORB, interface, dados, permissões ou serviços. Assets originais permanecem no histórico Git. Verificações do commit O20 ainda pendentes.

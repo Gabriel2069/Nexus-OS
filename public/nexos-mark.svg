@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="o" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#edf6ff"/><stop offset=".38" stop-color="#a7c9f6"/><stop offset=".74" stop-color="#577db3"/><stop offset="1" stop-color="#a7a0db"/></linearGradient></defs><g fill="none" stroke="url(#o)" stroke-width="7" stroke-linecap="round"><path d="M73 17 A39 39 0 1 0 89 49"/><ellipse cx="50" cy="50" rx="44" ry="16" transform="rotate(-36 50 50)" stroke-width="3.5" opacity=".74"/></g><circle cx="81" cy="22" r="6" fill="#c6e2ff"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="Orbit Midnight plano">
+  <title>Orbit Midnight · símbolo plano</title>
+  <ellipse id="orbita" cx="512" cy="512" rx="326" ry="120" transform="rotate(-36 512 512)" fill="none" stroke="#7FA7D8" stroke-width="32"/>
+  <path id="anel" d="M 781.630 497.869 A 270 270 0 1 1 638.757 273.604" fill="none" stroke="#C9DDF8" stroke-width="67" stroke-linecap="round"/>
+  <path id="orbita-frente" d="M 838.000 512.000 A 326 120 0 0 1 186.000 512.000" transform="rotate(-36 512 512)" fill="none" stroke="#7FA7D8" stroke-width="32" stroke-linecap="round"/>
+  <circle id="satelite" cx="775.740" cy="320.382" r="44" fill="#C9DDF8"/>
+</svg>
