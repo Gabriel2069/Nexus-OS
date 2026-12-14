@@ -1,3 +1,4 @@
+import { OrbitFieldReadouts } from "./OrbitFieldReadouts";
 import { OrbitHolographicHUD } from "./OrbitHolographicHUD";
 import { emitUI } from "../lib/ui-events";
 import { useNexus } from "../context/NexusContext";
@@ -416,8 +417,9 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
           {!compact && view==="stage" && <div className="orbit-stage-horizon" aria-hidden="true"><i/><i/><i/></div>}
           {!compact && <div className="nex-reactor-index"><span>Núcleo ORB</span><span className="orbit-core-mode">{nex.useAI?"IA opcional":"Modo local"}</span></div>}
           <div className="nex-stage-assembly">
-          {immersive&&<svg className="orbit-field-geometry" viewBox="0 0 900 460" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><radialGradient id="orb-field-light"><stop stopColor="#7bc7ef" stopOpacity=".12"/><stop offset="1" stopColor="#7bc7ef" stopOpacity="0"/></radialGradient></defs><ellipse cx="450" cy="223" rx="420" ry="211" fill="url(#orb-field-light)"/><g fill="none" stroke="currentColor"><ellipse cx="450" cy="223" rx="339" ry="151" strokeOpacity=".19" transform="rotate(-10 450 223)"/><ellipse cx="450" cy="223" rx="377" ry="186" strokeOpacity=".12" transform="rotate(9 450 223)"/><path d="M20 88H156L242 150M880 88H744L658 150M20 358H156L242 296M880 358H744L658 296" strokeOpacity=".24"/><path d="M450 0V42M450 404V458M0 223H92M808 223H900" strokeOpacity=".2" strokeDasharray="2 6"/></g></svg>}
+          {immersive&&<svg className="orbit-field-geometry" viewBox="0 0 900 460" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><radialGradient id="orb-field-light"><stop stopColor="#7bc7ef" stopOpacity=".12"/><stop offset="1" stopColor="#7bc7ef" stopOpacity="0"/></radialGradient></defs><ellipse cx="450" cy="223" rx="420" ry="211" fill="url(#orb-field-light)"/><g fill="none" stroke="currentColor"><ellipse cx="450" cy="223" rx="339" ry="151" strokeOpacity=".19" transform="rotate(-10 450 223)"/><ellipse cx="450" cy="223" rx="377" ry="186" strokeOpacity=".12" transform="rotate(9 450 223)"/><path d="M20 88H156L242 150M880 88H744L658 150M20 358H156L242 296M880 358H744L658 296" strokeOpacity=".24"/><path d="M450 0V42M450 404V458M0 223H92M808 223H900" strokeOpacity=".38" strokeDasharray="2 6"/><ellipse cx="450" cy="223" rx="275" ry="193" strokeOpacity=".19" strokeDasharray="34 7 2 7"/>{[0,60,120,180,240,300].map(a=><g key={a} transform={"rotate("+a+" 450 223)"}><path d="M450 13V25" strokeOpacity=".55"/><circle cx="450" cy="31" r="2" fill="currentColor" stroke="none" opacity=".45"/></g>)}<path d="M26 34H116L153 71M874 34H784L747 71M26 420H116L153 383M874 420H784L747 383" strokeOpacity=".4"/></g></svg>}
           
+          {immersive&&<OrbitFieldReadouts minute={Math.floor(time.getTime()/60000)} onOpen={setSector}/>}
           <NexOrbitalCore
             state={
               listening

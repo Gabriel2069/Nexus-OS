@@ -97,6 +97,11 @@ try {
         await page.locator(".nex-command-bay").waitFor({state:"visible"});
         const orbitField=page.locator(".orbit-immersive");
         assert.equal(await orbitField.locator(".orbit-hud-bank").count(),0);
+        const fieldBounds=await orbitField.locator(".nex-workspace").boundingBox();
+        const nucleusBounds=await orbitField.locator(".nex-stage-assembly .orbit-optical-core").boundingBox();
+        assert.ok(fieldBounds&&nucleusBounds);
+        assert.ok(Math.abs((fieldBounds.x+fieldBounds.width/2)-(nucleusBounds.x+nucleusBounds.width/2))<3,"ORB nucleus must be centered in the available workspace");
+        assert.equal(await orbitField.locator(".orbit-field-reading").count(),4);
         await orbitField.getByRole("button",{name:"Telemetria",exact:true}).click();
         await orbitField.locator("#orb-hud-telemetry").waitFor({state:"visible"});
         await orbitField.getByRole("button",{name:"Recolher telemetria"}).click();
