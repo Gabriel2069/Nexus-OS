@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { BookOpen, Download, Layers, Plus, Upload } from "lucide-react";
+import { isDemoMode } from "../lib/supabase";
 import { useNexus } from "../context/NexusContext";
 import { SurfaceCard } from "./SurfaceCard";
 import { dueCards, makeCard, MAX_CARDS, mergeDeck, parseDeck, reviewCard, serializeDeck, type Card, type Grade } from "../lib/recall";
@@ -7,7 +8,8 @@ const grades:{key:Grade;label:string}[]=[{key:"again",label:"De novo"},{key:"har
 const fmt=(iso:string)=>new Date(iso).toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo",dateStyle:"short",timeStyle:"short"});
 export function RecallStudio(){
   const {userId}=useNexus();
-  return userId?<RecallOwner key={userId} owner={userId}/>:<SurfaceCard title="Recall · Flashcards" eyebrow="Revisão espaçada"><p>Entre na sua conta para criar um acervo local neste navegador.</p></SurfaceCard>;
+  const owner = userId ?? (isDemoMode ? "demo" : null);
+  return owner?<RecallOwner key={owner} owner={owner}/>:<SurfaceCard title="Recall · Flashcards" eyebrow="Revisão espaçada"><p>Entre na sua conta para criar um acervo local neste navegador.</p></SurfaceCard>;
 }
 function RecallOwner({owner}:{owner:string}){
   const storageKey="nexos:recall:v1:"+owner;
@@ -80,6 +82,7 @@ function RecallOwner({owner}:{owner:string}){
     finally{if(file.current)file.current.value="";}
   }
   return <SurfaceCard eyebrow="Aprendizagem ativa" title="Recall · Flashcards" tone="violet" className="recall-studio">
+    {owner==="demo"&&<p role="status">Demonstração local isolada. Não é seu acervo real.</p>}
     <p className="muted">Acervo local por conta e navegador, sem sincronização ou criptografia própria. Não guarde dados sensíveis. Exporte cópias para evitar perdas. Algoritmo de intervalos v1, não FSRS.</p>
     {error&&<p role="alert">{error}</p>}{notice&&<p role="status">{notice}</p>}
     {cards===null?<button className="secondary-button" onClick={reload}>Tentar carregar</button>:<>
