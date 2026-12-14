@@ -91,3 +91,7 @@ Base O18 75a4671: checks geral, visual e macOS aprovados; prova de movimento/pau
 ## O20 · Assinatura final chapada
 
 O19 a11a189: checks geral, visual e macOS aprovados. Usuário aprovou expressamente Orbit-Flat.svg e Orbit-Flat-Simbolo.svg; substituição das assinaturas web com geometria e cores sólidas exatas, derivados Apple Touch e construção equivalente do ICNS. Versão nativa 0.3.2 para distribuição pelo atualizador existente. Sem alteração da esfera ORB, interface, dados, permissões ou serviços. Assets originais permanecem no histórico Git. Verificações do commit O20 ainda pendentes.
+
+## O21 · Ajustes gerais
+
+Base O20 e61426a: três checks aprovados. Pedido: botão de ajustes do aplicativo. Central única com Geral, Aparência, ORB e conexões, Atualizações e Sobre; usa ModalSurface/useOverlay, preferências reais, atalhos existentes, perfil e conexões originais. Tema direto e movimento holográfico persistente no AppearanceProvider, sem duplicar controles. Cliente nativo 0.3.3 acrescenta menu Ajustes (Cmd+,) e canal restrito à origem HTTPS principal para consultar versão/preferência e acionar o atualizador existente; nenhuma execução genérica, credenciais ou permissões novas. Browser oferece versão web e link oficial. Verificação visual existente cobre seleção de tema, navegação, movimento e captura da janela. Publicação web e validação física no Mac permanecem pendentes.

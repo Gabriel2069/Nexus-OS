@@ -4,18 +4,16 @@ import {
   PanelRight,
   Bell,
   Command,
-  Download,
   Settings2,
   Plus,
   Search,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { WorkspaceRail } from "./WorkspaceRail";
-import { ModalSurface } from "./ModalSurface";
+import { OrbitSettings } from "./OrbitSettings";
 import { useOverlay } from "../lib/use-overlay";
 import { useNexus } from "../context/NexusContext";
 import { isCurrentDestination, navigation } from "../data/navigation";
-import { AppearanceControls } from "./AppearanceControls";
 import { emitUI } from "../lib/ui-events";
 
 type InstallPromptEvent = Event & {
@@ -108,7 +106,10 @@ export function Topbar({ pathname, railOpen, onToggleRail }: TopbarProps) {
         <button
           className="icon-button"
           onClick={preferences.show}
-          aria-label="Preferências de aparência"
+          aria-label="Ajustes do Orbit"
+          title="Ajustes do Orbit"
+          data-orbit-settings-trigger
+          aria-haspopup="dialog"
         >
           <Settings2 size={17} />
         </button>
@@ -132,38 +133,7 @@ export function Topbar({ pathname, railOpen, onToggleRail }: TopbarProps) {
         </button>
       </div>
       <div className="orbit-toolbar-secondary"><WorkspaceRail pathname={pathname} /></div>
-      {preferences.open && (
-        <ModalSurface
-          label="Seu ambiente"
-          onClose={preferences.close}
-          className="overlay"
-        >
-          <section className="shell-preferences">
-            <header>
-              <h2 id="shell-preferences-title">Seu ambiente</h2>
-              <button
-                className="icon-button"
-                onClick={preferences.close}
-                aria-label="Fechar preferências"
-              >
-                ×
-              </button>
-            </header>
-            <p>Tema e movimento</p>
-            <AppearanceControls />
-            <p>
-              Nível {workspace.profile?.level ?? 1} ·{" "}
-              {workspace.profile?.streak_current ?? 0} dias de sequência
-            </p>
-            {installPrompt && (
-              <button className="secondary-button" onClick={install}>
-                <Download size={17} />
-                Instalar Orbit
-              </button>
-            )}
-          </section>
-        </ModalSurface>
-      )}
+      {preferences.open && <OrbitSettings onClose={preferences.close} onInstall={installPrompt ? install : undefined} />}
     </header>
   );
 }

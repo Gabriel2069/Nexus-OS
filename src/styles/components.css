@@ -9261,3 +9261,62 @@ html[data-theme="light"] .nex-cinematic{--hud-line:color-mix(in srgb,var(--blue)
 .orbit-immersive .nex-workspace[data-live-motion="false"] .orbit-live-response{opacity:0;}
 @container(max-width:740px){.atlas-shell .nex-console.nex-cinematic.orbit-immersive:is([data-view="cockpit"],[data-view="stage"]) .nex-stage-assembly{height:auto;}}
 @media(prefers-reduced-motion:reduce){.orbit-immersive .orbit-live-optics :is(.orbit-live-rotor,.orbit-live-counter,.orbit-live-response){animation:none;}.orbit-immersive .orbit-optical-core[data-motion="running"][data-state="listening"] .orbit-live-response{opacity:0;transform:none;animation:none;}.orbit-motion-toggle{display:none;}}
+
+/* Orbit Settings · one native-inspired preference surface, existing modal owner. */
+.orbit-settings-window{width:min(880px,calc(100vw - 28px));max-height:calc(100dvh - 38px);display:flex;flex-direction:column;overflow:hidden;border:1px solid transparent;border-radius:24px;background:var(--orbit-major-face) padding-box,var(--orbit-optical-rim) border-box;box-shadow:var(--orbit-optical-shadow),0 24px 80px #0005;color:var(--text);animation:orbit-window-enter 260ms var(--orbit-ease) both;}
+.orbit-settings-titlebar{display:flex;align-items:center;gap:13px;padding:16px 20px;border-bottom:1px solid var(--orbit-edge);}
+.orbit-settings-titlebar>img{width:44px;height:44px;}
+.orbit-settings-titlebar>div{flex:1;min-width:0;}
+.orbit-settings-titlebar h2{margin:2px 0 0;font:630 24px/1.1 var(--nx-heading);letter-spacing:-.04em;}
+.orbit-settings-titlebar .eyebrow{font-size:10px;}
+.orbit-settings-layout{display:grid;grid-template-columns:198px minmax(0,1fr);min-height:0;min-block-size:min(450px,58dvh);overflow:hidden;}
+.orbit-settings-navigation{display:flex;flex-direction:column;gap:5px;min-width:0;padding:12px 9px;border-right:1px solid var(--orbit-edge);background:color-mix(in srgb,var(--bg) 30%,transparent);}
+.orbit-settings-navigation>button{display:flex;align-items:center;gap:9px;text-align:left;padding:7px;border:1px solid transparent;border-radius:10px;color:var(--muted);font-size:12px;font-weight:570;background:transparent;min-height:42px;transition:background 160ms ease,border-color 160ms ease;}
+.orbit-settings-navigation>button>span{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:8px;border:1px solid var(--orbit-edge);color:var(--blue);background:var(--orbit-face);}
+.orbit-settings-navigation>button[aria-current="page"]{color:var(--text);background:var(--orbit-selection);border-color:var(--orbit-edge);}
+.orbit-settings-navigation>button:hover{color:var(--text);background:var(--orbit-hover-gloss);}
+.orbit-settings-nav-foot{margin-top:auto;display:flex;align-items:center;gap:6px;color:var(--muted);padding:7px;}
+.orbit-settings-nav-foot img{width:25px;height:25px;}
+.orbit-settings-nav-foot small{font-size:10px;}
+.orbit-settings-content{min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:19px 21px;display:flex;flex-direction:column;gap:15px;animation:orbit-window-enter 180ms var(--orbit-ease) both;}
+.orbit-settings-heading{display:flex;align-items:center;gap:12px;}
+.orbit-settings-emblem{display:grid;place-items:center;width:49px;height:49px;flex:none;border:1px solid transparent;border-radius:15px;color:var(--blue);background:var(--orbit-major-face) padding-box,var(--orbit-optical-rim) border-box;box-shadow:var(--orbit-optical-shadow);}
+.orbit-settings-heading h3{margin:0;font-size:21px;font-weight:620;letter-spacing:-.035em;}
+.orbit-settings-heading p{margin:3px 0 0;font-size:12px;color:var(--muted);}
+.orbit-settings-group{border:1px solid var(--orbit-edge);border-radius:15px;background:var(--orbit-face);padding:12px 14px;min-width:0;}
+.orbit-settings-group h4{margin:0 0 6px;font-size:11px;font-weight:650;color:var(--muted);}
+.orbit-settings-row{display:flex;justify-content:space-between;align-items:center;gap:13px;padding:12px 0;min-width:0;border-bottom:1px solid var(--hairline);}
+.orbit-settings-row:last-child{border-bottom:0;}
+.orbit-settings-row>div:first-child{flex:1;min-width:0;}
+.orbit-settings-row strong{font-size:13px;font-weight:600;overflow-wrap:anywhere;}
+.orbit-settings-row p,.orbit-settings-note{font-size:11px;line-height:1.5;margin:4px 0 0;color:var(--muted);}
+.orbit-settings-row__control{display:flex;align-items:center;justify-content:flex-end;flex:none;color:var(--blue);}
+.orbit-settings-row__control :is(button,a){font-size:11px;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:33px;padding:6px 9px;text-decoration:none;white-space:nowrap;}
+.orbit-settings-row__control kbd{display:flex;align-items:center;gap:4px;}
+.orbit-settings-row__control .orbit-settings-toggle{padding:3px;width:42px;height:24px;min-height:24px;border:1px solid var(--orbit-edge);border-radius:99px;background:var(--panel2);justify-content:flex-start;transition:background 160ms ease;}
+.orbit-settings-toggle i{display:block;border-radius:50%;width:17px;height:17px;background:var(--text);box-shadow:0 1px 3px #0004;transition:transform 160ms var(--orbit-ease);}
+.orbit-settings-toggle[aria-checked="true"]{background:var(--blue);}
+.orbit-settings-toggle[aria-checked="true"] i{transform:translateX(17px);background:var(--on-primary);}
+.orbit-settings-toggle:disabled{opacity:.5;}
+.orbit-theme-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px;}
+.orbit-theme-option{display:grid;gap:7px;padding:7px;border:1px solid var(--orbit-edge);border-radius:11px;background:var(--panel);color:var(--text);font-size:11px;min-width:0;text-align:center;}
+.orbit-theme-option[aria-pressed="true"]{border-color:var(--blue);background:var(--orbit-selection);box-shadow:0 0 0 1px var(--blue);}
+.orbit-theme-option>span:last-child{display:flex;align-items:center;justify-content:center;gap:4px;}
+.orbit-theme-preview{height:57px;display:grid;grid-template-columns:27% 1fr;grid-template-rows:1fr 1fr;gap:4px;padding:5px;border-radius:6px;overflow:hidden;background:#0c101b;border:1px solid #7a94b44d;}
+.orbit-theme-preview i{background:#25374e;border-radius:3px;border:1px solid #8fa9c42d;}
+.orbit-theme-preview i:first-child{grid-row:1/3;background:#1b293e;}
+.orbit-theme-option[data-preview="light"] .orbit-theme-preview{background:#e7eef6;}
+.orbit-theme-option[data-preview="light"] .orbit-theme-preview i{background:#fff;border-color:#aeb9c9;}
+.orbit-theme-option[data-preview="system"] .orbit-theme-preview{background:linear-gradient(125deg,#dce5ef 49%,#101826 51%);}
+.orbit-theme-option[data-preview="system"] .orbit-theme-preview i:first-child{background:#fff;}
+.orbit-settings-status{display:flex;align-items:center;gap:6px;color:var(--green);font-size:11px;}
+.orbit-settings-status i{width:6px;height:6px;border-radius:50%;background:currentColor;}
+.orbit-settings-about{text-align:center;display:grid;justify-items:center;gap:5px;padding:12px 0;}
+.orbit-settings-about img{width:92px;height:92px;}
+.orbit-settings-about h3{margin:0;font-size:31px;letter-spacing:-.055em;}
+.orbit-settings-about>span{font-size:13px;color:var(--blue);}
+.orbit-settings-about p{font-size:12px;color:var(--muted);margin:3px;}
+.orbit-settings-footer{display:flex;justify-content:space-between;align-items:center;padding:10px 18px;border-top:1px solid var(--orbit-edge);font-size:11px;color:var(--muted);gap:8px;}
+@media(max-width:650px){.orbit-settings-window{max-height:calc(100dvh - 24px);width:calc(100vw - 16px);border-radius:18px;}.orbit-settings-layout{display:flex;flex-direction:column;min-block-size:0;}.orbit-settings-navigation{flex-direction:row;overflow-x:auto;flex:none;border-right:0;border-bottom:1px solid var(--orbit-edge);padding:7px;scrollbar-width:thin;}.orbit-settings-navigation>button{flex:none;white-space:nowrap;font-size:11px;min-height:34px;gap:5px;}.orbit-settings-navigation>button>span{width:23px;height:23px;}.orbit-settings-nav-foot{display:none;}.orbit-settings-content{padding:13px;gap:10px;}.orbit-settings-titlebar{padding:11px 13px;}.orbit-settings-row{gap:8px;}.orbit-settings-group{padding:9px 11px;}.orbit-settings-row__control :is(button,a){white-space:normal;}.orbit-settings-footer{padding:9px 12px;}}
+@media(prefers-reduced-motion:reduce){.orbit-settings-window,.orbit-settings-content{animation:none;}.orbit-settings-toggle i,.orbit-settings-navigation>button{transition:none;}}
+@media(prefers-reduced-transparency:reduce){.orbit-settings-window{background:var(--panel);border-color:var(--orbit-edge);}}

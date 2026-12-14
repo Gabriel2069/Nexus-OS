@@ -3,7 +3,7 @@ import WebKit
 
 // Orbit uses the existing HTTPS origin; no local server, credentials or privileged bridge.
 @MainActor
-final class OrbitDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDelegate, NSMenuDelegate {
+final class OrbitDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDelegate, NSMenuDelegate, WKScriptMessageHandler {
     private let home = URL(string: "https://nexos.gtadeusz.workers.dev/")!
     private var window: NSWindow!
     private var web: WKWebView!
@@ -16,6 +16,7 @@ final class OrbitDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate
         let config = WKWebViewConfiguration()
         config.websiteDataStore = .default()
         config.preferences.javaScriptCanOpenWindowsAutomatically = false
+        config.userContentController.add(self, name: "orbitPreferences")
         web = WKWebView(frame: .zero, configuration: config)
         web.navigationDelegate = self
         web.uiDelegate = self
@@ -76,6 +77,9 @@ final class OrbitDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate
         app.delegate = self
         app.addItem(withTitle: "Sobre o Orbit", action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
         app.addItem(.separator())
+        let preferences = app.addItem(withTitle: "Ajustes…", action: #selector(openSettings), keyEquivalent: ",")
+        preferences.target = self
+        preferences.image = NSImage(systemSymbolName: "gearshape", accessibilityDescription: nil)
         let update = app.addItem(withTitle: "Buscar atualizações…", action: #selector(checkUpdates), keyEquivalent: "")
         update.target = self
         update.image = NSImage(systemSymbolName: "arrow.triangle.2.circlepath", accessibilityDescription: nil)
@@ -102,8 +106,52 @@ final class OrbitDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate
     func menuNeedsUpdate(_ menu: NSMenu) {
         menu.item(withTag: 803)?.state = OrbitUpdater.shared.automatic ? .on : .off
     }
+    @objc private func openSettings() {
+        guard let url = web.url, trusted(url), !web.isHidden else {
+            let alert = NSAlert()
+            alert.messageText = "Ajustes do Orbit"
+            alert.informativeText = "Abra o Orbit para acessar os ajustes. As atualizações continuam disponíveis no menu Orbit."
+            alert.runModal()
+            return
+        }
+        web.evaluateJavaScript("(()=>{const button=document.querySelector('[data-orbit-settings-trigger]');if(!button)return false;button.click();return true;})()") { result, _ in
+            if (result as? Bool) != true {
+                let alert = NSAlert()
+                alert.messageText = "Ajustes indisponíveis"
+                alert.informativeText = "A interface atual ainda não oferece a central de ajustes. Você pode buscar atualizações pelo menu Orbit."
+                alert.runModal()
+            }
+        }
+    }
+
+    // The trusted main frame can only request updater state and explicit updater actions.
+    // No paths, shell commands, URLs, credentials or arbitrary JavaScript are accepted.
+    func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+        guard message.name == "orbitPreferences", message.webView === web,
+              message.frameInfo.isMainFrame,
+              message.frameInfo.securityOrigin.protocol == "https",
+              message.frameInfo.securityOrigin.host == home.host,
+              [0, 443].contains(message.frameInfo.securityOrigin.port),
+              let url = web.url, trusted(url), let action = message.body as? String else { return }
+        switch action {
+        case "status": break
+        case "check": OrbitUpdater.shared.check(manual: true)
+        case "enable": if !OrbitUpdater.shared.automatic { OrbitUpdater.shared.toggleAutomatic() }
+        case "disable": if OrbitUpdater.shared.automatic { OrbitUpdater.shared.toggleAutomatic() }
+        default: return
+        }
+        publishPreferences()
+    }
+
+    private func publishPreferences() {
+        guard let url = web.url, trusted(url) else { return }
+        let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0.0.0"
+        guard let data = try? JSONSerialization.data(withJSONObject: ["version": version, "automatic": OrbitUpdater.shared.automatic]),
+              let json = String(data: data, encoding: .utf8) else { return }
+        web.evaluateJavaScript("window.dispatchEvent(new CustomEvent('orbit:native-preferences',{detail:" + json + "}))", completionHandler: nil)
+    }
     @objc private func checkUpdates() { OrbitUpdater.shared.check(manual: true) }
-    @objc private func toggleUpdates() { OrbitUpdater.shared.toggleAutomatic() }
+    @objc private func toggleUpdates() { OrbitUpdater.shared.toggleAutomatic(); publishPreferences() }
 
     @objc private func reloadHome() { showLoading(); web.load(URLRequest(url: home)) }
     @objc private func reloadPage() { if web.url == nil { reloadHome() } else { showLoading(); web.reload() } }

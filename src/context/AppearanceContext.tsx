@@ -11,6 +11,9 @@ type Appearance = {
   themeMode: ThemeMode;
   dark: boolean;
   toggleTheme: () => void;
+  setThemeMode: (mode: ThemeMode) => void;
+  orbMotion: boolean;
+  setOrbMotion: (enabled: boolean) => void;
   atmosphere: boolean;
   reduced: boolean;
   toggleAtmosphere: () => void;
@@ -37,6 +40,8 @@ export function AppearanceProvider({ children }: PropsWithChildren) {
     const mode = saved("nexos-theme-mode");
     return mode === "light" || mode === "dark" ? mode : "system";
   });
+  const [orbMotion,setOrbMotion] = useState(() => saved("orbit-holographic-motion") !== "paused");
+  useEffect(() => { save("orbit-holographic-motion",orbMotion ? "running" : "paused"); },[orbMotion]);
   const [systemDark, setSystemDark] = useState(() => matchMedia("(prefers-color-scheme: dark)").matches);
   const dark = themeMode === "system" ? systemDark : themeMode === "dark";
   useEffect(() => {
@@ -84,6 +89,9 @@ export function AppearanceProvider({ children }: PropsWithChildren) {
       value={{
         dark,
         themeMode,
+        setThemeMode,
+        orbMotion,
+        setOrbMotion,
         toggleTheme: () => setThemeMode((mode) => mode === "system" ? (dark ? "light" : "dark") : mode === "light" ? "dark" : "system"),
         atmosphere: requested && !reduced,
         reduced,
