@@ -8983,3 +8983,13 @@ html[data-theme="light"] .nex-cinematic{--hud-line:color-mix(in srgb,var(--blue)
 .atlas-shell .empty-compact{border-radius:13px;border:1px dashed var(--orbit-edge);background:color-mix(in srgb,var(--panel) 76%,var(--bg));padding:13px;color:var(--muted);}
 @media(prefers-reduced-motion:reduce){.orbit-modal-scope :is(.command-palette,.quick-modal,.profile-modal,.notification-drawer,.nex-overlay),.orbit-state-spinner{animation:none;}.orbit-modal-scope :is(.primary-button,.secondary-button,.icon-button,.navigator-actions button){transition:none;}.orbit-modal-scope :is(.primary-button,.secondary-button,.icon-button,.navigator-actions button):active:not(:disabled){transform:none;}}
 @media(prefers-reduced-transparency:reduce){.orbit-modal-scope{background:var(--bg);}.orbit-modal-scope :is(.command-palette,.quick-modal,.profile-modal,.notification-drawer,.nex-overlay){background:var(--panel);border-color:var(--orbit-edge);backdrop-filter:none;}}
+
+/* O13 · compact authored station entrances, coordinated color, responsive controls. */
+.atlas-shell .orbit-station-heading{grid-template-columns:minmax(84px,clamp(98px,12vw,160px)) minmax(0,1fr) auto;min-height:126px;gap:16px;}
+.atlas-shell .orbit-station-heading .orbit-station-art{width:100%;max-width:160px;}
+.atlas-shell .orbit-station-heading[data-station="studies"] .eyebrow,.atlas-shell .orbit-station-heading[data-station="review"] .eyebrow,.atlas-shell .orbit-station-heading[data-station="horizon"] .eyebrow{color:var(--violet);}
+.atlas-shell .orbit-station-heading[data-station="routines"] .eyebrow,.atlas-shell .orbit-station-heading[data-station="wellbeing"] .eyebrow,.atlas-shell .orbit-station-heading[data-station="archive"] .eyebrow{color:var(--green);}
+.atlas-shell .orbit-station-heading[data-station="history"] .eyebrow{color:var(--amber);}
+.atlas-shell .orbit-station-heading :is(.academic-hero__summary,.page-hero__badge){border:1px solid var(--orbit-edge);border-radius:13px;background:var(--orbit-face);padding:10px 12px;max-width:240px;min-width:0;}
+.atlas-shell .orbit-station-heading .academic-hero__summary strong{overflow-wrap:anywhere;}
+@media(max-width:760px){.atlas-shell .orbit-station-heading{grid-template-columns:74px minmax(0,1fr);min-height:0;gap:9px 12px;}.atlas-shell .orbit-station-heading .orbit-station-art{width:74px;}.atlas-shell .orbit-station-heading>:is(.academic-hero__summary,.page-hero__badge,.view-switcher,.orbital-heading__status){grid-column:2;justify-self:start;max-width:100%;}.atlas-shell .orbit-station-heading>button{white-space:normal;}}

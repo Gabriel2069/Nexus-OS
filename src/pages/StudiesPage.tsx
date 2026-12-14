@@ -1,3 +1,4 @@
+import { OrbitStationArt } from "../components/OrbitStationArt";
 import { StellarSpark } from "../components/CosmicEnvironment";
 import {
   ArrowRight,
@@ -157,7 +158,8 @@ export function StudiesPage() {
 
   return (
     <div className="page-stack studies-page studies-page--consultable">
-      <section className="orbital-heading academic-hero">
+      <section className="orbital-heading academic-hero orbit-station-heading" data-station="studies">
+        <OrbitStationArt station="studies"/>
         <div>
           <span className="eyebrow">Escola e estudos</span>
           <h1>

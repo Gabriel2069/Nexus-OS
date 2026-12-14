@@ -1,3 +1,4 @@
+import { OrbitStationArt } from "../components/OrbitStationArt";
 import { PageLoading } from "../components/PageLoading";
 import { WorkspaceFeedback } from "../components/WorkspaceFeedback";
 import { civilDate, dateKey } from "../lib/dates";
@@ -133,7 +134,8 @@ export function RoutinesPage() {
 
   return (
     <div className="page-stack routines-page routines-page--consultable">
-      <section className="orbital-heading">
+      <section className="orbital-heading orbit-station-heading" data-station="routines">
+        <OrbitStationArt station="routines"/>
         <div>
           <span className="eyebrow">Passos recorrentes</span>
           <h1>

@@ -1,3 +1,4 @@
+import { OrbitStationArt } from "../components/OrbitStationArt";
 import { OrbitInsightTrace } from "../components/OrbitInsightTrace";
 import { StellarSpark } from "../components/CosmicEnvironment";
 import { PageLoading } from "../components/PageLoading";
@@ -176,7 +177,8 @@ export function InsightsPage() {
 
   return (
     <div className="page-stack insights-page insights-page--consultable">
-      <section className="orbital-heading page-hero--cyan">
+      <section className="orbital-heading page-hero--cyan orbit-station-heading" data-station="insights">
+        <OrbitStationArt station="insights"/>
         <div>
           <span className="eyebrow">Seus dados</span>
           <h1>

@@ -59,3 +59,7 @@ Base O10 1106398 com checks geral e visual aprovados. Constelação de atributos
 ## O12 · Acabamento transversal
 
 Base O11 64cef13, checks geral e visual aprovados. Corrige a fronteira dos portais fora de .atlas-shell por classe do proprietário ModalSurface, sem modificar isolamento, foco, Escape ou descarte. Material óptico para busca, captura, perfil, notificações e janela ORB quando usa ModalSurface; cinco ilustrações vetoriais próprias de estado, busca vazia com reset, atalhos visuais, inputs, controles, inspetores e dock mobile. Animação de janela 260ms, pressão 100ms, spinner finito, movimento/transparência reduzidos. Nenhuma alteração de dados, permissões ou backend. Inspeção e CI O12 pendentes; produção web ainda separada.
+
+## O13 · Coesão artística das estações
+
+O12 3ecb700: checks geral, visual e macOS aprovados. Inspeção da prancha de 21 capturas desktop (run 49197669403, artifact 16711196734): entradas de estações sem elementos próprios, contraste de acabamento e nomenclatura antiga no tutorial. O13 estende a coleção de silhuetas ópticas originais a Estudos, Rotinas, Insights, Inbox, Missões, Planejamento, Tutorial, Revisão e cinco áreas contextuais; ilustrações são decorativas, não métricas. Cabeçalhos compactos, controles responsivos e texto de tutorial Orbit. Sem alterar contratos, serviços ou dados. CI e revisão renderizada O13 pendentes; publicação web não efetuada.

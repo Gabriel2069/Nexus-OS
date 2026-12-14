@@ -1,3 +1,4 @@
+import { OrbitStationArt } from "../components/OrbitStationArt";
 import { entityPath } from "../lib/navigation-state";
 import { StellarSpark } from "../components/CosmicEnvironment";
 import { PageLoading } from "../components/PageLoading";
@@ -144,7 +145,8 @@ export function WeeklyReviewPage() {
 
   return (
     <div className="page-stack review-page review-page--consultable">
-      <section className="orbital-heading page-hero--indigo">
+      <section className="orbital-heading page-hero--indigo orbit-station-heading" data-station="review">
+        <OrbitStationArt station="review"/>
         <div>
           <span className="eyebrow">Fim da semana</span>
           <h1>
