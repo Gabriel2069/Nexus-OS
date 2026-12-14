@@ -39,8 +39,11 @@ export function NexWindowFrame({
   const nex = useNex();
   const ref = useRef<HTMLElement>(null),
     move = useRef<HTMLButtonElement>(null);
-  const [bounds, setBounds] = useState(() =>
-    fitWindow(
+  const [bounds, setBounds] = useState(() => {
+    const stage=document.querySelector(".orbit-immersive .nex-stage-assembly")?.getBoundingClientRect();
+    const w=window.innerWidth,h=window.innerHeight;
+    if(stage&&w>=1000){const width=Math.min(380,Math.max(300,Math.floor(w*.25)));return fitWindow({x:index%2===0?16:w-width-16,y:Math.max(74,Math.min(stage.top+22+Math.floor(index/2)*35,h-440)),width,height:Math.min(500,h-160)},w,h);}
+    return fitWindow(
       {
         x:
           index % 3 === 0
@@ -54,12 +57,13 @@ export function NexWindowFrame({
       },
       window.innerWidth,
       window.innerHeight,
-    ),
-  );
+    );
+  });
   const [layout, setLayout] = useState<WindowLayout>("free");
   const freeBounds = useRef(bounds),
     latest = useRef(bounds);
   latest.current = bounds;
+  const firstReveal=useRef(true);
   const animation = useRef<Animation | null>(null),
     before = useRef<DOMRect | null>(null);
   const drag = useRef<{
@@ -150,13 +154,11 @@ export function NexWindowFrame({
       );
     } else {
       node.hidden = false;
-      animate(
-        [
-          { opacity: 0, transform: "translateY(10px) scale(.97)" },
-          { opacity: 1, transform: "none" },
-        ],
-        220,
-      );
+      const stage=firstReveal.current?document.querySelector(".orbit-immersive .nex-stage-assembly")?.getBoundingClientRect():null;
+      const rect=node.getBoundingClientRect();
+      firstReveal.current=false;
+      const from=stage&&window.innerWidth>=1000?`translate(${Math.max(-110,Math.min(110,stage.x+stage.width/2-rect.x-rect.width/2))}px, ${Math.max(-55,Math.min(55,stage.y+stage.height/2-rect.y-rect.height/2))}px) scale(.88)`:"translateY(10px) scale(.97)";
+      animate([{opacity:0,transform:from},{opacity:1,transform:"none"}],stage?320:220);
     }
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     const settle = () => {
@@ -337,7 +339,7 @@ export function NexWindowFrame({
           <Grip size={15} />
           <span>
             <small>
-              N.E.X /{" "}
+              ORB ·{" "}
               {item.body.kind === "operation" || item.body.kind === "proposal"
                 ? "Aprovação"
                 : "Instrumento"}

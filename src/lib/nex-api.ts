@@ -45,10 +45,10 @@ export async function nexRequest<T>(
 ): Promise<T> {
   if (isDemoMode)
     throw Error(
-      "N.E.X precisa de uma sessão real. A demonstração não chama provedores.",
+      "ORB precisa de uma sessão real. A demonstração não chama provedores.",
     );
   const { data, error } = await supabase.auth.getSession();
-  if (error || !data.session) throw Error("Entre no NexOS para usar o N.E.X.");
+  if (error || !data.session) throw Error("Entre no Orbit para usar o ORB.");
   const r = await fetch(`/api/nex/${path}`, {
     method,
     headers: {

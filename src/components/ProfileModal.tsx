@@ -121,7 +121,7 @@ export function ProfileModal() {
         <CosmicTexture />
         <header className="profile-modal__header">
           <div>
-            <span className="eyebrow">Identidade do NexOS</span>
+            <span className="eyebrow">Perfil do Orbit</span>
             <h2>Editar perfil</h2>
           </div>
           <button

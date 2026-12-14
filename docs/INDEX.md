@@ -46,3 +46,7 @@ A [revisão N01](design/N01_REVIEW.md) registra início, central de navegação,
 [A08_REVIEW.md](design/A08_REVIEW.md): planejamento por tempo, missões filtradas, continuidade de projetos/entrada e expansão dos comandos locais.
 
 [A09_REVIEW.md](design/A09_REVIEW.md): acabamento de vidro/menu móvel, comandos pesquisáveis e continuidade das rotinas.
+
+## Orbit · identidade vigente
+
+[ORBIT_MIDNIGHT.md](ORBIT_MIDNIGHT.md): decisão de rebranding, implementação inicial e distribuição macOS.

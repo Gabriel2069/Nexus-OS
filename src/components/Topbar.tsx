@@ -1,29 +1,28 @@
 import {
-  Brain,
+  Orbit,
+  Compass,
+  PanelRight,
   Bell,
   Command,
-  Download,
   Settings2,
   Plus,
   Search,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { WorkspaceRail } from "./WorkspaceRail";
-import { ModalSurface } from "./ModalSurface";
+import { OrbitSettings } from "./OrbitSettings";
 import { useOverlay } from "../lib/use-overlay";
 import { useNexus } from "../context/NexusContext";
 import { isCurrentDestination, navigation } from "../data/navigation";
-import { AppearanceControls } from "./AppearanceControls";
 import { emitUI } from "../lib/ui-events";
-import { flightSector } from "../lib/flight-sectors";
 
 type InstallPromptEvent = Event & {
   prompt: () => Promise<void>;
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 };
-type TopbarProps = { pathname: string };
+type TopbarProps = { pathname: string; railOpen?:boolean; onToggleRail?:()=>void };
 
-export function Topbar({ pathname }: TopbarProps) {
+export function Topbar({ pathname, railOpen, onToggleRail }: TopbarProps) {
   const { workspace, notifications } = useNexus();
   const preferences = useOverlay("shellPreferences");
   const [installPrompt, setInstallPrompt] = useState<InstallPromptEvent | null>(
@@ -34,9 +33,9 @@ export function Topbar({ pathname }: TopbarProps) {
       const item = group.items.find((candidate) =>
         isCurrentDestination(candidate.path, pathname),
       );
-      if (item) return { group: group.label, label: item.label };
+      if (item) return { group: group.label, label: item.label, Icon:item.icon };
     }
-    return { group: "NexOS", label: "Sistema" };
+    return { group: "Orbit", label: "Sistema", Icon:Compass };
   }, [pathname]);
   useEffect(() => {
     const handler = (event: Event) => {
@@ -68,8 +67,8 @@ export function Topbar({ pathname }: TopbarProps) {
           aria-label="Local atual"
           data-motion="route-context"
         >
-          <span className="atlas-route-emblem" aria-hidden="true">{flightSector(pathname)[0]}</span>
-          <div className="atlas-route-copy"><small>{route.group} / {flightSector(pathname)[1]}</small>
+          <span className="atlas-route-emblem" aria-hidden="true"><route.Icon size={21} strokeWidth={1.6}/></span>
+          <div className="atlas-route-copy"><small>{route.group}</small>
           <strong key={route.label} className="route-label-enter">{route.label}</strong></div>
         </div>
         <button
@@ -79,14 +78,14 @@ export function Topbar({ pathname }: TopbarProps) {
           data-motion="command-trigger"
         >
           <Search size={16} />
-          <span>Áreas, missões, projetos…</span>
+          <span>Buscar no Orbit</span>
           <span className="key-hint">
             <Command size={12} />K
           </span>
         </button>
       </div>
-      <WorkspaceRail pathname={pathname} />
       <div className="topbar__actions">
+        {onToggleRail && <button className="icon-button orbit-rail-toggle" onClick={onToggleRail} aria-pressed={railOpen} aria-label="Painel contextual do ORB"><PanelRight size={17}/></button>}
         <button
           className="quick-add-top"
           onClick={() => emitUI("quickAdd")}
@@ -99,15 +98,18 @@ export function Topbar({ pathname }: TopbarProps) {
           <button
             className="icon-button"
             onClick={() => emitUI("nex")}
-            aria-label="Abrir N.E.X"
+            aria-label="Abrir ORB"
           >
-            <Brain size={18} />
+            <Orbit size={20} strokeWidth={1.7} />
           </button>
         )}
         <button
           className="icon-button"
           onClick={preferences.show}
-          aria-label="Preferências de aparência"
+          aria-label="Ajustes do Orbit"
+          title="Ajustes do Orbit"
+          data-orbit-settings-trigger
+          aria-haspopup="dialog"
         >
           <Settings2 size={17} />
         </button>
@@ -130,38 +132,8 @@ export function Topbar({ pathname }: TopbarProps) {
           {avatarUrl ? <img src={avatarUrl} alt="" /> : initials}
         </button>
       </div>
-      {preferences.open && (
-        <ModalSurface
-          label="Seu ambiente"
-          onClose={preferences.close}
-          className="overlay"
-        >
-          <section className="shell-preferences">
-            <header>
-              <h2 id="shell-preferences-title">Seu ambiente</h2>
-              <button
-                className="icon-button"
-                onClick={preferences.close}
-                aria-label="Fechar preferências"
-              >
-                ×
-              </button>
-            </header>
-            <p>Tema e movimento</p>
-            <AppearanceControls />
-            <p>
-              Nível {workspace.profile?.level ?? 1} ·{" "}
-              {workspace.profile?.streak_current ?? 0} dias de sequência
-            </p>
-            {installPrompt && (
-              <button className="secondary-button" onClick={install}>
-                <Download size={17} />
-                Instalar NexOS
-              </button>
-            )}
-          </section>
-        </ModalSurface>
-      )}
+      <div className="orbit-toolbar-secondary"><WorkspaceRail pathname={pathname} /></div>
+      {preferences.open && <OrbitSettings onClose={preferences.close} onInstall={installPrompt ? install : undefined} />}
     </header>
   );
 }

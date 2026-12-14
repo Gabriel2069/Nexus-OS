@@ -1,3 +1,4 @@
+import { OrbitStationArt } from "../components/OrbitStationArt";
 import { entityPath } from "../lib/navigation-state";
 import { StellarSpark } from "../components/CosmicEnvironment";
 import { PageLoading } from "../components/PageLoading";
@@ -104,7 +105,8 @@ export function SectionPage({
 
   return (
     <div className="page-stack contextual-section-page" data-context-atlas={atlas}>
-      <section className={`orbital-heading page-hero--${tone}`}>
+      <section className={`orbital-heading page-hero--${tone} orbit-station-heading`} data-station={atlas}>
+        <OrbitStationArt station={atlas==="general"?"planning":atlas}/>
         <div>
           <span className="eyebrow">{eyebrow}</span>
           <h1>
@@ -157,17 +159,17 @@ export function SectionPage({
 
       </aside>
       <div className="context-atlas__records">
-      {context && <div className="context-atlas__toolbar"><div><span className="eyebrow">Consulta / dados carregados</span><h2>{atlas === "archive" ? "Acervo de referências" : atlas === "history" ? "Registro de acontecimentos" : atlas === "knowledge" ? "Índice de conhecimento" : atlas === "horizon" ? "Direções em curso" : "Registros do cotidiano"}</h2></div><label><span>Filtrar registros</span><input type="search" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Título, detalhe ou categoria"/></label></div>}
+      {context && <div className="context-atlas__toolbar"><div><span className="eyebrow">Registros carregados</span><h2>{atlas === "archive" ? "Acervo de referências" : atlas === "history" ? "Registro de acontecimentos" : atlas === "knowledge" ? "Índice de conhecimento" : atlas === "horizon" ? "Direções em curso" : "Registros do cotidiano"}</h2></div><label><span>Filtrar registros</span><input type="search" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Título, detalhe ou categoria"/></label></div>}
       {context ? (
         <section className="context-live-grid">
-          {context.groups.map((group, index) => {
+          {context.groups.map((group) => {
             const normalize = (v:string) => v.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
             const terms = normalize(search.trim()).split(/\s+/).filter(Boolean);
             const visibleItems = group.items.filter(item=>terms.every(term=>normalize([group.title,item.label,item.detail,item.meta??""].join(" ")).includes(term)));
             return <SurfaceCard
               tone={tone}
               key={group.title}
-              eyebrow={String(index+1).padStart(2,"0")+" / "+group.eyebrow}
+              eyebrow={group.eyebrow}
               title={group.title}
               className="context-atlas__record-group"
             >
@@ -361,9 +363,9 @@ function buildContext(
             : energy >= 8
               ? "Energia alta, mas não precisa preencher todos os espaços"
               : `Energia ${energy}/10: siga o ritmo já planejado`
-          : "Faça um check-in curto para o Nexus ajustar o ritmo",
+          : "Faça um check-in curto para o Orbit ajustar o ritmo",
       detail:
-        "Bem-estar aqui é contexto para decidir carga, treino e descanso. O Nexus não transforma saúde em cobrança nem cria compensações quando um dia sai do plano.",
+        "Bem-estar aqui é contexto para decidir carga, treino e descanso. O Orbit não transforma saúde em cobrança nem cria compensações quando um dia sai do plano.",
       primaryLabel: "Check-in de hoje",
       primaryAction: () => navigate("/hoje"),
       metrics: [
@@ -432,7 +434,7 @@ function buildContext(
           ? `${noted.length} notas em ações para consultar`
           : "Suas referências começam pelo contexto que você guarda",
         detail:
-          "Esta consulta reúne notas em missões e aprendizados das revisões carregadas. Livros e arquivos ainda não têm cadastro próprio no NexOS.",
+          "Esta consulta reúne notas em missões e aprendizados das revisões carregadas. Livros e arquivos ainda não têm cadastro próprio no Orbit.",
         primaryLabel: "Capturar referência",
         primaryAction: () => emitUI("quickAdd", { type: "inbox" }),
         metrics: [

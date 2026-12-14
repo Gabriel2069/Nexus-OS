@@ -1,3 +1,4 @@
+import { OrbitEvolutionMap } from "../components/OrbitEvolutionMap";
 import { StellarSpark, CosmicTexture } from "../components/CosmicEnvironment";
 import { PageLoading } from "../components/PageLoading";
 import { WorkspaceFeedback } from "../components/WorkspaceFeedback";
@@ -174,6 +175,7 @@ export function LifeRpgPage() {
         </div>
       )}
 
+      <OrbitEvolutionMap attributes={workspace.attributes} level={profile?.level ?? 1} selected={selection?.kind==="attribute"?selection.id:null} onSelect={id=>inspect({kind:"attribute",id})}/>
       <section className="evolution-atlas" aria-label="Mapa de evolução">
       <div className="evolution-atlas__attributes">
       <div className="evolution-atlas__heading"><span className="eyebrow">Constelação pessoal</span><h2>Atributos</h2></div>

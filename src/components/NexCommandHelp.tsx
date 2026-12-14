@@ -30,7 +30,7 @@ export function NexCommandHelp() {
         <Search size={16} aria-hidden="true" />
         <input
           type="search"
-          aria-label="Buscar comandos do N.E.X"
+          aria-label="Buscar comandos do ORB"
           value={query}
           maxLength={100}
           onChange={(e) => setQuery(e.target.value)}

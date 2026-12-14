@@ -1,3 +1,4 @@
+import { OrbitStationArt } from "../components/OrbitStationArt";
 import { ExecutionWorkbench } from "../components/ExecutionWorkbench";
 import { StellarSpark } from "../components/CosmicEnvironment";
 import {
@@ -120,7 +121,8 @@ export function TodayPage() {
       {workspaceError && (
         <WorkspaceFeedback error={workspaceError} retry={refresh} />
       )}
-      <section className="today-header today-header--compact">
+      <section className="today-header today-header--compact orbit-station-heading" data-station="today">
+        <OrbitStationArt station="today"/>
         <div>
           <span className="eyebrow">
             {new Intl.DateTimeFormat("pt-BR", {

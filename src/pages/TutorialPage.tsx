@@ -1,3 +1,4 @@
+import { OrbitStationArt } from "../components/OrbitStationArt";
 import { StellarSpark } from "../components/CosmicEnvironment";
 import {
   ArrowRight,
@@ -31,7 +32,7 @@ const coreFlow = [
   {
     icon: Focus,
     title: "2. Faça só o bloco indicado",
-    body: "Quando houver uma janela boa para estudo, o Nexus já leva a missão e o tempo sugerido para Foco.",
+    body: "Quando houver uma janela boa para estudo, o Orbit já leva a missão e o tempo sugerido para Foco.",
     action: "Abrir Foco",
     path: "/foco",
   },
@@ -84,12 +85,13 @@ const destinations = navigation
 export function TutorialPage() {
   return (
     <div className="page-stack tutorial-page">
-      <section className="orbital-heading page-hero--green tutorial-hero">
+      <section className="orbital-heading page-hero--green tutorial-hero orbit-station-heading" data-station="tutorial">
+        <OrbitStationArt station="tutorial"/>
         <div>
           <span className="eyebrow">Comece aqui</span>
           <h1>
             <StellarSpark />
-            Como usar o Nexus
+            Como usar o Orbit
           </h1>
           <p>
             Você não precisa navegar pelo sistema para descobrir o que fazer.
@@ -222,7 +224,7 @@ export function TutorialPage() {
             <div>
               <Sparkles size={16} />
               <p>
-                <strong>XP</strong> vem do que você já conclui no Nexus,
+                <strong>XP</strong> vem do que você já conclui no Orbit,
                 especialmente missões e o pequeno ciclo diário.
               </p>
             </div>
@@ -249,7 +251,7 @@ export function TutorialPage() {
         <SurfaceCard
           tone="slate"
           eyebrow="Importante"
-          title="O Nexus não deve preencher todo o seu tempo"
+          title="O Orbit não deve preencher todo o seu tempo"
         >
           <div className="tutorial-ignore">
             <CircleHelp size={18} />

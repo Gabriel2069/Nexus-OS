@@ -654,3 +654,19 @@
 @keyframes signature-scan {from{transform:translateX(-110%);}to{transform:translateX(400%);}}
 @keyframes signature-launch-exit {from{opacity:1;}to{opacity:0;}}
 @keyframes signature-transmission {from{opacity:.35;transform:translate3d(0,5px,0);}to{opacity:1;transform:none;}}
+
+@keyframes orbit-page-arrive { from { opacity:0;transform:translateY(7px); } to { opacity:1;transform:translateY(0); } }
+
+@keyframes orbit-panel-dock { from { opacity:0;transform:translateX(9px); } to { opacity:1;transform:none; } }
+@keyframes orbit-core-align { from { opacity:0;transform:rotate(-25deg); } to { opacity:.36;transform:rotate(0deg); } }
+@keyframes orbit-core-query { from { opacity:.36;transform:rotate(0deg); } 60% { opacity:.8; } to { opacity:.55;transform:rotate(20deg); } }
+
+@keyframes orbit-window-enter { from { opacity:0;transform:translateY(7px) scale(.985); } to { opacity:1;transform:none; } }
+
+@keyframes orbit-hud-acquire {from{opacity:.3;transform:translateY(-3px);}to{opacity:.7;transform:none;}}
+
+@keyframes orbit-instrument-emerge {from{opacity:0;transform:translateY(7px) scale(.975);}to{opacity:1;transform:none;}}
+
+/* O18 · Local holographic layer. */
+@keyframes orbit-live-revolve {from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+@keyframes orbit-live-accent {0%{opacity:0;transform:scale(.86);}35%{opacity:.8;}100%{opacity:0;transform:scale(1.16);}}

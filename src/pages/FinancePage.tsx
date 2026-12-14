@@ -1,3 +1,5 @@
+import { OrbitCashflow } from "../components/OrbitCashflow";
+import { OrbitStationArt } from "../components/OrbitStationArt";
 import { StellarSpark } from "../components/CosmicEnvironment";
 import { PageLoading } from "../components/PageLoading";
 import { WorkspaceFeedback } from "../components/WorkspaceFeedback";
@@ -254,7 +256,8 @@ export function FinancePage() {
 
   return (
     <div className="page-stack finance-page">
-      <section className="orbital-heading page-hero--amber finance-hero">
+      <section className="orbital-heading page-hero--amber finance-hero orbit-station-heading" data-station="finance">
+        <OrbitStationArt station="finance"/>
         <div>
           <span className="eyebrow">Resumo atual</span>
           <h1>
@@ -301,9 +304,7 @@ export function FinancePage() {
       <div className="finance-vault__main">
       <SurfaceCard tone="slate" eyebrow="Análise de movimentações" title="Fluxo por categoria" className="finance-report">
         <div className="finance-report__period"><button className="icon-button" aria-label="Mês anterior" onClick={() => shiftReportMonth(-1)}><ChevronLeft size={18}/></button><strong>{reportLabel}</strong><button className="icon-button" aria-label="Próximo mês" onClick={() => shiftReportMonth(1)}><ChevronRight size={18}/></button><button className="secondary-button" onClick={() => {setReportMonth(monthKey);setVisibleLimit(15);setConfirmRemove(null);}}>Mês atual</button></div>
-        <div className="finance-cashflow-visual"><div className="finance-cashflow-net"><span>Saldo do mês selecionado</span><strong>{brl.format(selectedReport.net/100)}</strong><small>Somente lançamentos realizados</small></div><div className="finance-cashflow-bars" role="img" aria-label={`Entradas ${brl.format(selectedReport.totals.income/100)}; saídas ${brl.format(selectedReport.totals.expense/100)}`}>
-          {([{label:"Entradas",value:selectedReport.totals.income,kind:"income"},{label:"Saídas",value:selectedReport.totals.expense,kind:"expense"}] as const).map(b=><div key={b.kind}><span>{b.label}</span><div><i data-kind={b.kind} style={{width:(Math.max(selectedReport.totals.income,selectedReport.totals.expense)>0?100*b.value/Math.max(selectedReport.totals.income,selectedReport.totals.expense):0)+"%"}}/></div><strong>{brl.format(b.value/100)}</strong></div>)}
-        </div></div>
+        <OrbitCashflow key={reportMonth} entries={entries} month={reportMonth} income={selectedReport.totals.income} expense={selectedReport.totals.expense}/>
         <div className="finance-report__totals">
           <div><span>Entradas realizadas</span><strong className="income">{brl.format(selectedReport.totals.income / 100)}</strong></div>
           <div><span>Saídas realizadas</span><strong className="expense">{brl.format(selectedReport.totals.expense / 100)}</strong></div>

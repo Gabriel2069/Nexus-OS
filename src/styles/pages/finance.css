@@ -334,3 +334,37 @@
 .atlas-shell .finance-cashflow-visual{background:linear-gradient(100deg,color-mix(in srgb,var(--amber) 5%,var(--panel)),transparent);}
 .finance-cashflow-bars>div>div{border-radius:1px;height:10px;}
 .finance-vault__main .finance-report{border-radius:12px;}
+
+/* O03: local Midnight instrument treatment. */
+.atlas-shell .finance-cashflow-visual{border:1px solid var(--orbit-edge);border-radius:23px;padding:23px;background:radial-gradient(ellipse at 0% 0%,color-mix(in srgb,var(--amber) 13%,transparent),transparent 72%),var(--orbit-glass);box-shadow:var(--orbit-reflex);}
+.atlas-shell .finance-cashflow-net strong{font-weight:620;letter-spacing:-.055em;font-variant-numeric:tabular-nums;}
+.finance-cashflow-bars>div>div{height:12px;border-radius:6px;}
+.finance-vault__main .finance-report{border-radius:19px;}
+.atlas-shell .finance-vault__side .finance-metric--primary{border-color:var(--orbit-edge);background:linear-gradient(145deg,color-mix(in srgb,var(--green) 15%,var(--panel)),var(--panel));}
+
+/* O09 · finance instrument: realized volume and cumulative record trajectory. */
+.orbit-cashflow{display:grid;gap:18px;padding:16px;border:1px solid transparent;border-radius:23px;background:var(--orbit-major-face) padding-box,var(--orbit-optical-rim) border-box;box-shadow:var(--orbit-optical-shadow);min-width:0;container-type:inline-size;}
+.orbit-cashflow-overview{display:grid;grid-template-columns:minmax(115px,.8fr) minmax(0,1.2fr);align-items:center;gap:16px;}
+.orbit-cashflow-ring{width:min(100%,185px);aspect-ratio:1;position:relative;display:grid;place-items:center;justify-self:center;}
+.orbit-cashflow-ring svg{position:absolute;inset:0;width:100%;height:100%;}
+.orbit-cashflow-ring>div{display:grid;text-align:center;gap:4px;max-width:55%;overflow-wrap:anywhere;z-index:1;}
+.orbit-cashflow-ring strong{font-size:clamp(10px,1.5vw,17px);font-variant-numeric:tabular-nums;}
+.orbit-cashflow-ring small,.orbit-cashflow-ledger>small,.orbit-cashflow-ledger>span{font-size:10px;color:var(--muted);}
+.orbit-cashflow-ledger{display:grid;gap:8px;min-width:0;}
+.orbit-cashflow-ledger>strong{font-size:clamp(20px,3vw,37px);line-height:1.08;letter-spacing:-.05em;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;}
+.orbit-cashflow-ledger>div{display:flex;align-items:center;gap:7px;border-top:1px solid var(--hairline);padding-top:8px;font-size:12px;}
+.orbit-cashflow-ledger>div span{flex:1;}
+.orbit-cashflow-ledger>div:nth-of-type(1) svg{color:var(--green);}
+.orbit-cashflow-ledger>div:nth-of-type(2) svg{color:var(--rose);}
+.orbit-cashflow-trace{display:grid;gap:9px;border-top:1px solid var(--orbit-edge);padding-top:14px;min-width:0;}
+.orbit-cashflow-trace header h3{margin:0;font-size:17px;font-weight:620;}
+.orbit-cashflow-trace header small{color:var(--muted);font-size:10px;}
+.orbit-cashflow-trace>svg{width:100%;height:auto;display:block;}
+.orbit-cashflow-days{display:grid;grid-template-columns:repeat(auto-fit,minmax(23px,1fr));gap:3px;}
+.orbit-cashflow-days button{padding:5px 1px;min-height:28px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--muted);font-size:10px;}
+.orbit-cashflow-days button[data-entry="true"]{background:var(--orbit-selection);color:var(--text);}
+.orbit-cashflow-days button[aria-pressed="true"]{border-color:var(--blue);color:var(--text);}
+.orbit-cashflow-detail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;font-size:11px;padding:10px;border:1px solid var(--orbit-edge);border-radius:11px;}
+.orbit-cashflow-detail span{display:grid;gap:3px;color:var(--muted);}
+.orbit-cashflow-detail b{color:var(--text);overflow-wrap:anywhere;}
+@container(max-width:330px){.orbit-cashflow-overview{grid-template-columns:1fr;}.orbit-cashflow-ring{width:145px;}.orbit-cashflow-days{grid-template-columns:repeat(7,minmax(0,1fr));}}

@@ -292,3 +292,8 @@
 
 .inbox-processing-desk .inbox-capture-card,.inbox-processing-desk .inbox-inspector>.surface-card{border-radius:12px;}
 .inbox-processing-desk .inbox-inspector>.surface-card{border-top-width:1px;}
+
+/* O03: local Midnight instrument treatment. */
+.inbox-processing-desk .inbox-capture-card,.inbox-processing-desk .inbox-inspector>.surface-card{border-radius:21px;border-color:var(--orbit-edge);background:var(--orbit-glass);box-shadow:var(--orbit-reflex);}
+.inbox-processing-desk .inbox-capture-card textarea{border-radius:13px;background:color-mix(in srgb,var(--bg) 65%,var(--panel));}
+.inbox-processing-desk .inbox-command-grid{gap:12px;}

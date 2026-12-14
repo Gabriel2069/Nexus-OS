@@ -487,3 +487,49 @@
     gap: 6px;
   }
 }
+
+/* O10 · temporal atlas; occupancy is an interval union, not a task count. */
+.orbit-week-atlas{display:grid;gap:14px;min-width:0;padding:18px;border:1px solid transparent;border-radius:24px;background:radial-gradient(ellipse at 15% 0%,color-mix(in srgb,var(--blue) 12%,transparent),transparent 65%) padding-box,var(--orbit-major-face) padding-box,var(--orbit-optical-rim) border-box;box-shadow:var(--orbit-optical-shadow);container-type:inline-size;}
+.orbit-week-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.orbit-week-heading .eyebrow{display:flex;align-items:center;gap:6px;color:var(--blue);text-transform:none;letter-spacing:0;font-family:var(--nx-body);}
+.orbit-week-heading h2{font-size:22px;letter-spacing:-.045em;font-weight:620;margin:3px 0;}
+.orbit-week-nav{display:flex;align-items:center;gap:5px;}
+.orbit-week-nav small{color:var(--muted);font-size:10px;white-space:nowrap;}
+.orbit-week-nav .icon-button{min-width:28px;width:30px;height:30px;min-height:30px;}
+.orbit-week-grid{display:grid;grid-template-columns:minmax(50px,.95fr) repeat(7,minmax(0,1fr));gap:5px;align-items:stretch;}
+.orbit-week-row{display:contents;}
+.orbit-week-row>span{display:flex;flex-direction:column;justify-content:center;gap:4px;font-size:11px;color:var(--text);}
+.orbit-week-row>span small{font-size:9px;color:var(--muted);}
+.orbit-week-day{display:grid;gap:4px;justify-items:center;padding:6px 0;border:1px solid transparent;border-radius:9px;background:none;color:var(--text);}
+.orbit-week-day small{font-size:10px;color:var(--muted);}
+.orbit-week-day strong{font-size:14px;}
+.orbit-week-day[aria-pressed="true"]{border-color:var(--blue);background:var(--orbit-selection);}
+.orbit-heat-cell{position:relative;isolation:isolate;display:grid;place-items:center;min-height:47px;padding:4px 0;overflow:hidden;border:1px solid var(--orbit-edge);border-radius:8px;background:color-mix(in srgb,var(--bg) 70%,var(--panel));color:var(--text);transition:border-color 160ms ease;}
+.orbit-heat-fill{position:absolute;bottom:0;left:0;right:0;z-index:-1;background:linear-gradient(0deg,color-mix(in srgb,var(--blue) 48%,var(--panel)),color-mix(in srgb,var(--blue) 78%,var(--panel)));border-radius:4px 4px 0 0;}
+.orbit-heat-cell strong{font-size:11px;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px var(--bg);}
+.orbit-heat-cell:hover,.orbit-heat-cell[aria-pressed="true"]{border-color:var(--blue);}
+.orbit-heat-cell[aria-pressed="true"]{box-shadow:inset 0 0 0 1px var(--blue);}
+.orbit-week-legend{display:flex;align-items:center;gap:4px;flex-wrap:wrap;color:var(--muted);font-size:10px;}
+.orbit-week-legend span:first-child{margin-right:5px;}
+.orbit-week-legend i{width:13px;height:10px;border-radius:3px;border:1px solid var(--orbit-edge);background:var(--panel);}
+.orbit-week-legend i[data-load="1"]{background:color-mix(in srgb,var(--blue) 20%,var(--panel));}
+.orbit-week-legend i[data-load="2"]{background:color-mix(in srgb,var(--blue) 40%,var(--panel));}
+.orbit-week-legend i[data-load="3"]{background:color-mix(in srgb,var(--blue) 60%,var(--panel));}
+.orbit-week-legend i[data-load="4"]{background:color-mix(in srgb,var(--blue) 80%,var(--panel));}
+.orbit-week-readout{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;align-items:center;padding:12px;border:1px solid var(--orbit-edge);border-radius:15px;background:var(--orbit-face);}
+.orbit-week-gauge{aspect-ratio:1;position:relative;display:grid;place-items:center;}
+.orbit-week-gauge svg{position:absolute;inset:0;width:100%;height:100%;}
+.orbit-week-gauge strong{font-size:20px;font-weight:650;font-variant-numeric:tabular-nums;}
+.orbit-week-readout>div:last-child{display:grid;gap:7px;}
+.orbit-week-readout>div:last-child>span{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);}
+.orbit-week-readout>div:last-child>span svg{color:var(--blue);flex:none;}
+.orbit-week-atlas>small{font-size:10px;line-height:1.4;}
+.atlas-shell .calendar-chart-column .calendar-card,.atlas-shell .calendar-page .day-inspector-card{border-radius:22px;background:var(--orbit-face) padding-box,var(--orbit-optical-rim) border-box;border:1px solid transparent;}
+.atlas-shell .calendar-page .calendar-day--button.selected{background:var(--orbit-selection);border-color:var(--blue);}
+@container(max-width:390px){.orbit-week-heading{flex-wrap:wrap;}.orbit-week-grid{grid-template-columns:48px repeat(7,minmax(0,1fr));gap:3px;}.orbit-week-row>span small{display:none;}.orbit-heat-cell strong{font-size:9px;}.orbit-heat-cell{min-height:38px;}.orbit-week-day small{font-size:9px;}}
+
+/* Match the atlas legend to the actual cell intensity, with height as a second encoding. */
+.orbit-heat-cell[data-load="1"] .orbit-heat-fill{background:color-mix(in srgb,var(--blue) 20%,var(--panel));}
+.orbit-heat-cell[data-load="2"] .orbit-heat-fill{background:color-mix(in srgb,var(--blue) 40%,var(--panel));}
+.orbit-heat-cell[data-load="3"] .orbit-heat-fill{background:color-mix(in srgb,var(--blue) 60%,var(--panel));}
+.orbit-heat-cell[data-load="4"] .orbit-heat-fill{background:color-mix(in srgb,var(--blue) 80%,var(--panel));}

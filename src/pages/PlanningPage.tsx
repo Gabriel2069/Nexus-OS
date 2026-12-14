@@ -1,10 +1,12 @@
+import { OrbitStationArt } from "../components/OrbitStationArt";
 import { StellarSpark } from "../components/CosmicEnvironment";
 import { ExecutionWorkbench } from "../components/ExecutionWorkbench";
 import { WeeklyWorkbench } from "../components/WeeklyWorkbench";
 export function PlanningPage() {
   return (
     <div className="page-stack planning-page">
-      <header className="orbital-heading">
+      <header className="orbital-heading orbit-station-heading" data-station="planning">
+        <OrbitStationArt station="planning"/>
         <div>
           <span className="eyebrow">Decidir · preparar · executar</span>
           <h1>

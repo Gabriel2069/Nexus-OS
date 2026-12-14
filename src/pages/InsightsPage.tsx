@@ -1,3 +1,5 @@
+import { OrbitStationArt } from "../components/OrbitStationArt";
+import { OrbitInsightTrace } from "../components/OrbitInsightTrace";
 import { StellarSpark } from "../components/CosmicEnvironment";
 import { PageLoading } from "../components/PageLoading";
 import { WorkspaceFeedback } from "../components/WorkspaceFeedback";
@@ -12,7 +14,6 @@ import {
   Zap,
 } from "lucide-react";
 import { useMemo, useState } from "react";
-import { Sparkline } from "../components/charts/Sparkline";
 import { MetricBars } from "../components/charts/MetricBars";
 import { SurfaceCard } from "../components/SurfaceCard";
 import { ObservationStudio } from "../components/ObservationStudio";
@@ -176,7 +177,8 @@ export function InsightsPage() {
 
   return (
     <div className="page-stack insights-page insights-page--consultable">
-      <section className="orbital-heading page-hero--cyan">
+      <section className="orbital-heading page-hero--cyan orbit-station-heading" data-station="insights">
+        <OrbitStationArt station="insights"/>
         <div>
           <span className="eyebrow">Seus dados</span>
           <h1>
@@ -210,14 +212,7 @@ export function InsightsPage() {
       <div className="analysis-station">
       <div className="analysis-station__charts">
       <div className="analysis-station__heading"><span className="eyebrow">Séries / período</span><h2>Trajetórias</h2></div>
-      <section className="split-grid split-grid--wide">
-        <SurfaceCard tone="violet" eyebrow="XP" title="Ao longo do período">
-          <Sparkline data={xp} />
-        </SurfaceCard>
-        <SurfaceCard tone="blue" eyebrow="Foco" title="Minutos registrados">
-          <Sparkline data={focus} suffix="m" />
-        </SurfaceCard>
-      </section>
+      <OrbitInsightTrace days={heatmap} selected={selectedDate} onSelect={setSelectedDate}/>
 
       <section className="insights-explorer">
         <SurfaceCard

@@ -1,3 +1,4 @@
+import { OrbitStationArt } from "../components/OrbitStationArt";
 import { StellarSpark } from "../components/CosmicEnvironment";
 import { ArrowRight, Inbox, Layers3, Search, Sparkles, Trash2, X } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
@@ -104,7 +105,8 @@ export function InboxPage() {
 
   return (
     <div className="page-stack inbox-page">
-      <header className="orbital-heading">
+      <header className="orbital-heading orbit-station-heading" data-station="inbox">
+        <OrbitStationArt station="inbox"/>
         <div>
           <span className="eyebrow">Anote primeiro · decida depois</span>
           <h1>

@@ -88,7 +88,7 @@ export function ModalSurface({
   return createPortal(
     <div
       ref={surface}
-      className={className}
+      className={className+" orbit-modal-scope"}
       role="dialog"
       aria-modal="true"
       aria-label={label}

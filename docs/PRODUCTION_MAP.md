@@ -104,3 +104,12 @@ O usuário priorizou início, seleção de áreas e conexões. N01 é uma entreg
 ## N.E.X — prioridade de 13/10/2026
 
 A01 constrói a base de IA gratuita, chat/voz, OAuth incremental e memória sobre a PR #25, sem substituir os motores locais. Não declara integrações remotas verificadas por mocks. Critérios, configuração e limites em [NEX_INTELLIGENCE.md](NEX_INTELLIGENCE.md); execução corrente no #18. Próxima fase: ativação real, Picker e ferramentas externas/internas adicionais, mantendo B01/B02 e I01/I02 separados.
+
+## O01/O02 · Orbit Midnight e preparação macOS
+
+| ID | Estado | Fronteira | Prova exigida |
+| --- | --- | --- | --- |
+| O01 | Em revisão | Nomes públicos, shell, materiais, núcleo óptico, painel contextual, Agora/Projetos | npm run check; comparação visual em desktop/mobile |
+| O02 | Em revisão | Shell macOS WebKit, build universal e DMG de candidato | build, assinatura, hdiutil verify, teste de login e rotas |
+
+Base: ab9686a0caffa95eefb4dc4e30e5a43cb21d9d69. Sem alteração de dados, RLS, OAuth, domínio do Worker ou cobrança. Publicação de produção separada da revisão.

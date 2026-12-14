@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="60 60 392 392"><style>.mark{fill:#36647d}.core{fill:#1d465d}@media(prefers-color-scheme:dark){.mark{fill:#a3d7e2}.core{fill:#e8f8fc}}</style><path class="mark" d="M256 82C271 178 334 241 430 256C334 271 271 334 256 430C241 334 178 271 82 256C178 241 241 178 256 82Z M256 210a46 46 0 1 0 0 92a46 46 0 1 0 0-92Z" fill-rule="evenodd"/><circle class="core" cx="256" cy="256" r="25"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="Orbit Midnight plano">
+  <title>Orbit Midnight · símbolo plano</title>
+  <ellipse id="orbita" cx="512" cy="512" rx="326" ry="120" transform="rotate(-36 512 512)" fill="none" stroke="#7FA7D8" stroke-width="32"/>
+  <path id="anel" d="M 781.630 497.869 A 270 270 0 1 1 638.757 273.604" fill="none" stroke="#C9DDF8" stroke-width="67" stroke-linecap="round"/>
+  <path id="orbita-frente" d="M 838.000 512.000 A 326 120 0 0 1 186.000 512.000" transform="rotate(-36 512 512)" fill="none" stroke="#7FA7D8" stroke-width="32" stroke-linecap="round"/>
+  <circle id="satelite" cx="775.740" cy="320.382" r="44" fill="#C9DDF8"/>
+</svg>

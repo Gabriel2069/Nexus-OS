@@ -269,7 +269,7 @@ function RouteContent({ pathname }: { pathname: string }) {
         <SectionPage
           eyebrow="404"
           title="Página não encontrada"
-          description="Essa rota não existe no NexOS."
+          description="Essa rota não existe no Orbit."
           tone="slate"
           icon={BookOpen}
           highlights={[]}

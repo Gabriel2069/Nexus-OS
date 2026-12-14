@@ -112,7 +112,7 @@ export function NexDesktop() {
   }, [nex.windows, switcher]);
   if (!nex.windows.length) return null;
   return (
-    <div className="nex-desktop" aria-label="Janelas do N.E.X">
+    <div className="nex-desktop" aria-label="Janelas do ORB">
       {orderedWindows.map((w) => (
         <NexWindowFrame
           key={w.id}
@@ -258,7 +258,7 @@ export function NexDesktop() {
           {nex.error}
           <button
             className="icon-button"
-            aria-label="Dispensar erro N.E.X"
+            aria-label="Dispensar erro ORB"
             onClick={() => nex.setError("")}
           >
             <X size={16} />

@@ -19,6 +19,7 @@ import { ProfileModal } from "./ProfileModal";
 import { QuickCaptureModal } from "./QuickCaptureModal";
 import { Sidebar } from "./Sidebar";
 import { Topbar } from "./Topbar";
+import { OrbitContextRail } from "./OrbitContextRail";
 import { CosmicEnvironment } from "./CosmicEnvironment";
 import { emitUI } from "../lib/ui-events";
 import { flightSector } from "../lib/flight-sectors";
@@ -29,6 +30,8 @@ type IOSNavigator = Navigator & { standalone?: boolean };
 export function AppShell({ pathname, children }: AppShellProps) {
   const nexOverlay = useOverlay("nex");
   const nex = useNex();
+  const [railOpen,setRailOpen]=useState(()=>typeof window!=="undefined" && window.matchMedia("(min-width: 1450px)").matches);
+  const hasRail=["/","/hoje","/projetos"].includes(pathname);
   const {userId}=useNexus();
   const [collapsed, setCollapsed] = useState(() => {
     try {
@@ -83,7 +86,8 @@ export function AppShell({ pathname, children }: AppShellProps) {
         onToggle={() => setCollapsed((value) => !value)}
       />
       <div className="app-shell__content">
-        <Topbar pathname={pathname} />
+        <Topbar pathname={pathname} railOpen={hasRail&&railOpen} onToggleRail={hasRail?()=>setRailOpen(v=>!v):undefined} />
+        <div className={"orbit-workspace" + (hasRail && railOpen ? " orbit-workspace--context" : "")}>
         <main
           id="nexos-content"
           tabIndex={-1}
@@ -95,10 +99,12 @@ export function AppShell({ pathname, children }: AppShellProps) {
           {children}
           <RelatedAreas pathname={pathname} />
         </main>
+        {hasRail && railOpen && <OrbitContextRail pathname={pathname} onClose={()=>setRailOpen(false)} />}
+        </div>
       </div>
       <MobileDock pathname={pathname} />
       {pathname !== "/nex" && nexOverlay.open && (
-        <Suspense fallback={<p role="status">Abrindo N.E.X…</p>}>
+        <Suspense fallback={<p role="status">Abrindo ORB…</p>}>
           <NexOverlay onClose={nexOverlay.close} />
         </Suspense>
       )}

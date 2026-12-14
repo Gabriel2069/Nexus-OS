@@ -186,7 +186,7 @@ export function NexReadout({
                     )
                   }
                 >
-                  Ler no N.E.X
+                  Ler no ORB
                 </button>
               )}
             {payload.service === "calendar" && Boolean(row.start) && typeof row.start === "object" && <p>{String((row.start as {dateTime?:string;date?:string}).dateTime ?? (row.start as {date?:string}).date ?? "")}</p>}
@@ -201,7 +201,7 @@ export function NexReadout({
                 disabled={nex.busy}
                 onClick={() => nex.prepareProposal("inbox", title)}
               >
-                Capturar no NexOS · cópia
+                Capturar no Orbit · cópia
               </button>
             )}
             {id &&

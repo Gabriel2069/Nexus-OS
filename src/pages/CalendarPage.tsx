@@ -1,3 +1,5 @@
+import { OrbitWeekAtlas } from "../components/OrbitWeekAtlas";
+import { OrbitStationArt } from "../components/OrbitStationArt";
 import { StellarSpark } from "../components/CosmicEnvironment";
 import { civilDate, dateKey, monthDate, shiftDate } from "../lib/dates";
 import {
@@ -260,7 +262,8 @@ export function CalendarPage() {
 
   return (
     <div className="page-stack calendar-page calendar-page--connected calendar-page--consultable">
-      <section className="orbital-heading">
+      <section className="orbital-heading orbit-station-heading" data-station="calendar">
+        <OrbitStationArt station="calendar"/>
         <div>
           <span className="eyebrow">Seu tempo</span>
           <h1>
@@ -268,8 +271,7 @@ export function CalendarPage() {
             <StellarSpark />
           </h1>
           <p>
-            Clique em qualquer dia para consultar o contexto completo. Horários,
-            missões, janelas livres e ações ficam no mesmo lugar.
+            Compromissos, capacidade da semana, prazos e janelas livres.
           </p>
         </div>
         <button className="primary-button" onClick={addForSelected}>
@@ -284,6 +286,7 @@ export function CalendarPage() {
       )}
       <section className="calendar-layout calendar-layout--consultable">
         <div className="calendar-chart-column">
+        <OrbitWeekAtlas days={weekDays} selectedDate={selectedDate} onSelect={selectDay} onShift={shiftSelected}/>
         <SurfaceCard className="calendar-card">
           <div className="calendar-toolbar">
             <strong>{view === "month" ? monthLabel : compactDate(weekStart) + " · " + compactDate(shiftDate(weekStart, 6))}</strong>

@@ -11,13 +11,12 @@ export function NexFlightDeck({
   run: (command: string) => void;
 }) {
   return (
-    <section className="nex-flight-deck" aria-label="Instrumentos rápidos do N.E.X">
-      <span className="eyebrow nex-flight-deck__label">Instrumentos locais</span>
+    <section className="nex-flight-deck" aria-label="Instrumentos rápidos do ORB">
+      <span className="eyebrow nex-flight-deck__label">Ações rápidas</span>
       <div className="nex-flight-deck__grid">
-        {flightInstruments.map(({ label, command, icon }, index) => { const Icon = icons[icon]; return (
+        {flightInstruments.map(({ label, command, icon }) => { const Icon = icons[icon]; return (
           <button key={command} type="button" disabled={disabled} onClick={() => run(command)}>
-            <span className="nex-instrument-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-            <Icon size={19} aria-hidden="true" />
+            <span className="orbit-command-glyph"><Icon size={19} strokeWidth={1.65} aria-hidden="true"/></span>
             <span className="nex-instrument-name">{label}</span>
           </button>
         ); })}

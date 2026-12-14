@@ -414,3 +414,21 @@
 .reward-catalog .nex-compose{margin-top:14px}
 .reward-catalog .campaign-node p svg{vertical-align:middle;color:var(--amber)}
 .reward-catalog .campaign-node .nex-compose__actions{flex-wrap:wrap}
+
+/* O11 · Personal constellation */
+.orbit-evolution-map{border:1px solid transparent;border-radius:24px;background:var(--orbit-major-face) padding-box,var(--orbit-optical-rim) border-box;box-shadow:var(--orbit-optical-shadow);padding:18px;display:grid;gap:14px;min-width:0;} .orbit-evolution-map>header{display:flex;align-items:center;justify-content:space-between;gap:10px}.orbit-evolution-map h2{margin:3px 0;font-size:23px;letter-spacing:-.04em}.orbit-evolution-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:16px}.orbit-evolution-field{width:min(100%,340px);aspect-ratio:1;position:relative;justify-self:center}.orbit-evolution-field>svg{position:absolute;inset:0;width:100%;height:100%}.orbit-evolution-center,.orbit-evolution-node{position:absolute;display:grid;place-content:center;justify-items:center;transform:translate(-50%,-50%);border-radius:50%;border:1px solid var(--orbit-edge);background:var(--orbit-major-face);box-shadow:var(--orbit-optical-shadow);color:var(--text)}.orbit-evolution-center{left:50%;top:50%;width:25%;aspect-ratio:1;gap:3px}.orbit-evolution-center svg{color:var(--violet)}.orbit-evolution-center strong{font-size:25px}.orbit-evolution-center small{font-size:10px}.orbit-evolution-node{width:clamp(30px,4vw,44px);aspect-ratio:1;padding:0}.orbit-evolution-node svg{position:absolute;inset:0;width:100%;height:100%}.orbit-evolution-node[aria-pressed=true]{border-color:var(--violet);box-shadow:0 0 0 3px color-mix(in srgb,var(--violet) 20%,transparent)}.orbit-evolution-index{display:grid;gap:5px;max-height:330px;overflow:auto}.orbit-evolution-index button{display:flex;align-items:center;justify-content:space-between;text-align:left;padding:9px;border:1px solid var(--orbit-edge);border-radius:11px;background:var(--orbit-face);color:var(--text)}.orbit-evolution-index button span{display:grid;gap:4px;min-width:0;overflow-wrap:anywhere}.orbit-evolution-index small{font-size:11px;color:var(--muted)}.orbit-evolution-index button[aria-pressed=true]{background:var(--orbit-selection);border-color:var(--violet)}.atlas-shell .rpg-hero{border-radius:25px;background:radial-gradient(ellipse at 13% 50%,color-mix(in srgb,var(--violet) 20%,transparent),transparent 60%) padding-box,var(--orbit-major-face) padding-box,var(--orbit-optical-rim) border-box;border:1px solid transparent}@media(max-width:700px){.orbit-evolution-layout{grid-template-columns:1fr}.orbit-evolution-field{max-width:270px}.orbit-evolution-index{max-height:230px}}
+
+/* An empty constellation is a compact readout, not an oversized blank graph. */
+.orbit-evolution-layout[data-empty="true"] {
+  grid-template-columns:minmax(112px, .5fr) minmax(0,1fr);
+  gap:20px;
+}
+.orbit-evolution-layout[data-empty="true"] .orbit-evolution-field { width:min(100%,190px); }
+.orbit-evolution-empty { display:grid;gap:7px;align-content:center; }
+.orbit-evolution-empty strong { font-size:19px;line-height:1.25;letter-spacing:-.025em; }
+.orbit-evolution-empty p { margin:0;max-width:42ch;line-height:1.55; }
+@media(max-width:480px) {
+  .orbit-evolution-layout[data-empty="true"] { grid-template-columns:96px minmax(0,1fr);gap:12px; }
+  .orbit-evolution-empty strong { font-size:15px; }
+  .orbit-evolution-empty p { font-size:12px; }
+}

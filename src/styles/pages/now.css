@@ -681,7 +681,7 @@
 @media(max-width:520px){.atlas-shell .observatory-scene .now-stage__main{min-height:0;}.atlas-shell .now-heading h1{font-size:40px;}}
 
 /* A16: the first screen is a panorama, not two matching dashboard cards. */
-.atlas-shell .observatory-scene{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"stage stage" "readout readout" "essentials trajectory";gap:16px;}
+.atlas-shell .observatory-scene{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"stage stage" "map map" "readout readout" "essentials trajectory";gap:16px;}
 .atlas-shell .observatory-scene__main{display:contents;}
 .atlas-shell .observatory-scene .now-stage{grid-area:stage;border-radius:32px;background:radial-gradient(ellipse at 75% 44%,color-mix(in srgb,var(--cyan) 15%,transparent),transparent 57%),linear-gradient(105deg,var(--material-strong) 20%,color-mix(in srgb,var(--panel) 55%,transparent) 100%);padding:clamp(22px,3vw,40px);}
 .atlas-shell .observatory-scene .now-stage__main{grid-template-columns:minmax(0,1.25fr) minmax(220px,.9fr);min-height:320px;gap:30px;}
@@ -698,14 +698,171 @@
 .day-compass__time span{font:500 9px var(--nx-display);letter-spacing:.18em;color:var(--muted);}
 .day-compass__time strong{font:450 clamp(32px,5vw,50px)/1.04 var(--nx-heading);letter-spacing:-.06em;font-variant-numeric:tabular-nums;color:var(--text);}
 .day-compass__time small{color:var(--muted);font-size:11px;}
-@media(max-width:1050px){.atlas-shell .observatory-scene{grid-template-columns:1fr;grid-template-areas:"stage" "readout" "trajectory" "essentials";}}
+@media(max-width:1050px){.atlas-shell .observatory-scene{grid-template-columns:1fr;grid-template-areas:"stage" "map" "readout" "trajectory" "essentials";}}
 @media(max-width:620px){.atlas-shell .observatory-scene .now-stage__main{grid-template-columns:1fr;min-height:0;gap:20px;}.atlas-shell .observatory-lens{display:grid;}.day-compass{width:min(65%,220px);}.atlas-shell .observatory-scene .now-stage{border-radius:24px;padding:20px;}.atlas-shell .observatory-scene .now-stage h2{max-width:none;}.day-compass__time strong{font-size:28px;}}
 
 .atlas-shell .now-heading h1{font-weight:500;letter-spacing:-.052em;}
-.atlas-shell .observatory-scene .now-stage{border-radius:16px;background:radial-gradient(ellipse at 77% 43%,color-mix(in srgb,var(--cyan) 8%,transparent),transparent 60%),linear-gradient(115deg,var(--material-strong) 15%,color-mix(in srgb,var(--panel) 70%,transparent));box-shadow:inset 0 1px var(--nx-glass-highlight);}
+.atlas-shell .observatory-scene .now-stage{border-radius:25px;background:radial-gradient(ellipse at 77% 43%,color-mix(in srgb,var(--cyan) 8%,transparent),transparent 60%),linear-gradient(115deg,var(--material-strong) 15%,color-mix(in srgb,var(--panel) 70%,transparent));box-shadow:inset 0 1px var(--nx-glass-highlight);}
 .atlas-shell .observatory-scene .now-stage h2{font-weight:500;letter-spacing:-.048em;}
-.atlas-shell .observatory-scene__trajectory .now-agenda{border-radius:12px;}
+.atlas-shell .observatory-scene__trajectory .now-agenda{border-radius:19px;}
 .atlas-shell .observatory-readout{border-block:1px solid var(--hairline);border-left:0;background:linear-gradient(90deg,var(--material),transparent);}
 .day-compass__time strong{letter-spacing:-.045em;font-weight:450;}
 .day-compass__time span{letter-spacing:.1em;}
-.atlas-shell .observatory-scene .essential-loop button{border-radius:6px;}
+.atlas-shell .observatory-scene .essential-loop button{border-radius:12px;}
+
+.atlas-shell .now-heading h1 { font-size:clamp(32px,4vw,54px);font-weight:620; }
+.atlas-shell .observatory-scene .now-stage__main { min-height:240px; }
+.atlas-shell .observatory-scene .now-stage h2 { font-size:clamp(25px,3vw,38px);font-weight:620; }
+.atlas-shell .observatory-readout { border:1px solid var(--orbit-edge);border-radius:18px;background:var(--orbit-glass);padding:5px; }
+.atlas-shell .observatory-scene .now-essentials { border:1px solid var(--orbit-edge);border-radius:19px;background:var(--panel);padding:17px; }
+@media(min-width:1450px) { .orbit-workspace--context .observatory-scene { grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"stage stage" "map map" "readout readout" "trajectory essentials"; } .orbit-workspace--context .observatory-scene .now-stage__main { grid-template-columns:minmax(0,1.4fr) minmax(140px,.7fr);gap:14px; } }
+@media(max-width:620px){.atlas-shell .observatory-scene .now-stage__main{min-height:0;}}
+
+/* O03: chronological instrument with true interval positions and overlapping lanes. */
+.orbit-day-map { grid-area:map;display:grid;gap:11px;min-width:0;padding:17px 20px;border:1px solid var(--orbit-edge);border-radius:20px;background:var(--orbit-glass);box-shadow:var(--orbit-reflex); }
+.orbit-day-map header { display:flex;align-items:center;justify-content:space-between;gap:10px; }
+.orbit-day-map header h2 { margin:3px 0;font-size:19px;letter-spacing:-.035em;font-weight:620; }
+.orbit-day-axis { display:flex;justify-content:space-between;color:var(--muted);font:10px var(--nx-display);font-variant-numeric:tabular-nums; }
+.orbit-day-track { position:relative;isolation:isolate;background:repeating-linear-gradient(90deg,var(--hairline) 0 1px,transparent 1px 25%),color-mix(in srgb,var(--bg) 76%,var(--panel));border:1px solid var(--orbit-edge);border-radius:8px;overflow:hidden; }
+.orbit-day-span { position:absolute;min-width:3px;height:16px;padding:0;border:1px solid var(--blue);border-radius:5px;background:color-mix(in srgb,var(--violet) 70%,var(--panel));transition:background 160ms ease,opacity 160ms ease; }
+.orbit-day-span[data-past="true"] { opacity:.48; }
+.orbit-day-span[aria-pressed="true"] { opacity:1;background:var(--blue);box-shadow:0 0 0 1px var(--text);z-index:2; }
+.orbit-day-span:hover { opacity:1;background:var(--blue); }
+.orbit-day-now { position:absolute;inset-block:0;width:1px;background:var(--cyan);z-index:3;pointer-events:none; }
+.orbit-day-now i { position:absolute;top:0;left:-3px;width:7px;height:7px;border-radius:50%;background:var(--cyan); }
+.orbit-day-empty { display:grid;place-items:center;height:100%;padding:7px;font-size:11px;color:var(--muted); }
+.orbit-day-detail { display:flex;align-items:center;gap:10px;border-top:1px solid var(--hairline);padding-top:12px; }
+.orbit-day-detail > svg { color:var(--blue);flex:none; }
+.orbit-day-detail > div { display:grid;gap:2px;flex:1;min-width:0; }
+.orbit-day-detail strong { overflow-wrap:anywhere;font-size:13px; }
+.orbit-day-detail small { font-size:10px;color:var(--muted); }
+.orbit-day-legend { display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:10px; }
+.orbit-day-legend > span { display:flex;align-items:center;gap:5px; }
+.orbit-day-legend > span:last-child { margin-left:auto; }
+.orbit-day-legend i { display:block;width:8px;height:8px;border-radius:3px;background:var(--violet); }
+.orbit-day-legend > span:nth-child(2) i { width:1px;background:var(--cyan); }
+.atlas-shell .observatory-scene .now-stage { background:radial-gradient(ellipse at 82% 30%,color-mix(in srgb,var(--violet) 17%,transparent),transparent 58%),radial-gradient(ellipse at 69% 65%,color-mix(in srgb,var(--blue) 13%,transparent),transparent 55%),var(--orbit-glass);box-shadow:var(--orbit-reflex),0 10px 28px #0002; }
+.atlas-shell .observatory-scene .now-stage__main { min-height:215px;grid-template-columns:minmax(0,1.15fr) minmax(160px,.85fr);gap:14px; }
+.atlas-shell .observatory-lens { padding:10px 0; }
+.atlas-shell .observatory-readout button { border-radius:12px;transition:background 160ms ease; }
+.atlas-shell .observatory-readout button:hover { background:var(--orbit-selection); }
+.atlas-shell .now-workbench { gap:14px; }
+@media(min-width:1260px) { .orbit-workspace--context .observatory-scene { grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"stage stage" "map map" "readout readout" "trajectory essentials"; } }
+@media(max-width:620px) { .atlas-shell .observatory-scene .now-stage__main { min-height:0;grid-template-columns:1fr; } .orbit-day-map { padding:13px; } }
+
+/* O04 · observatory built as an instrument, not a grid of identical rectangles. */
+.atlas-shell .now-heading { padding-block:8px 4px; }
+.orbit-home-kicker { display:inline-flex;align-items:center;gap:7px;color:var(--blue);font-family:var(--nx-body);text-transform:none;letter-spacing:.02em; }
+.atlas-shell .observatory-scene .now-stage { border:1px solid transparent;border-radius:28px;background:radial-gradient(ellipse at 80% 35%,color-mix(in srgb,var(--violet) 19%,transparent),transparent 62%),var(--orbit-major-face) padding-box,var(--orbit-optical-rim) border-box;box-shadow:var(--orbit-optical-shadow);padding:clamp(20px,2.8vw,34px); }
+.atlas-shell .observatory-scene .now-stage__main { gap:22px;min-height:268px; }
+.atlas-shell .observatory-scene .now-stage h2 { font-weight:640;letter-spacing:-.055em;line-height:1.08; }
+.orbit-dial-cradle { width:min(100%,300px);aspect-ratio:1;display:grid;place-items:center;position:relative;border-radius:50%;background:radial-gradient(ellipse at 50% 70%,rgb(0 0 0 / 18%),transparent 70%); }
+.orbit-dial-cradle .day-compass { width:100%;filter:drop-shadow(0 8px 12px rgb(0 0 0 / 22%)); }
+.atlas-shell .observatory-lens__caption { margin-top:10px; }
+.atlas-shell .observatory-readout { border:1px solid transparent;background:var(--orbit-major-face) padding-box,var(--orbit-optical-rim) border-box;box-shadow:var(--orbit-optical-shadow); }
+.atlas-shell .observatory-readout button strong { font-weight:650;font-variant-numeric:tabular-nums; }
+.atlas-shell .orbit-day-map { border:1px solid transparent;background:var(--orbit-face) padding-box,var(--orbit-optical-rim) border-box; }
+.atlas-shell .orbit-day-track { box-shadow:inset 0 2px 5px rgb(0 0 0 / 10%); }
+.atlas-shell .orbit-day-span { background:linear-gradient(180deg,color-mix(in srgb,var(--violet) 75%,white),color-mix(in srgb,var(--violet) 72%,var(--panel))); }
+.atlas-shell .orbit-day-span[aria-pressed="true"] { background:linear-gradient(180deg,color-mix(in srgb,var(--blue) 85%,white),var(--blue)); }
+.atlas-shell .observatory-scene .now-essentials,.atlas-shell .observatory-scene__trajectory .now-agenda { background:var(--orbit-face) padding-box,var(--orbit-optical-rim) border-box;border:1px solid transparent; }
+@media(max-width:720px){.atlas-shell .observatory-scene .now-stage__main { min-height:0;grid-template-columns:1fr; }.orbit-dial-cradle{width:min(100%,230px);}}
+
+/* O06 · Command deck and responsive observatory. One primary narrative, instruments as work tools. */
+.atlas-shell .now-page { container-type:inline-size; }
+.atlas-shell .now-heading { align-items:flex-end; padding:5px 0 12px; }
+.atlas-shell .now-heading h1 { font-size:clamp(29px,3.2vw,49px); letter-spacing:-.055em; line-height:1.08; }
+.atlas-shell .now-heading__time { border-left:1px solid var(--orbit-edge);padding-left:16px; }
+.atlas-shell .now-heading__time time { font-weight:600; font-variant-numeric:tabular-nums; }
+.atlas-shell .observatory-scene .now-stage { overflow:hidden; background:radial-gradient(ellipse 80% 120% at 87% 105%,transparent 53%,color-mix(in srgb,var(--blue) 14%,transparent) 54%,transparent 58%),radial-gradient(ellipse 120% 138% at 95% 120%,transparent 51%,color-mix(in srgb,var(--violet) 17%,transparent) 52%,transparent 58%),radial-gradient(ellipse at 78% 44%,color-mix(in srgb,var(--blue) 15%,transparent),transparent 66%),var(--orbit-major-face) padding-box,var(--orbit-optical-rim) border-box; }
+.atlas-shell .observatory-scene .now-stage__main { grid-template-columns:minmax(0,1fr) minmax(155px,.66fr);min-height:240px; }
+.atlas-shell .observatory-scene .now-stage h2 { max-width:19ch;font-size:clamp(25px,3vw,42px); }
+.atlas-shell .now-stage__footer { padding-top:14px; }
+.atlas-shell .now-stage__copy .eyebrow { display:inline-flex;align-items:center;gap:7px;color:var(--blue);font-family:var(--nx-body);text-transform:none;letter-spacing:.01em; }
+.atlas-shell .now-stage__copy .eyebrow::before { content:"";width:6px;height:6px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 16%,transparent); }
+.atlas-shell .orbit-command-deck { display:flex;flex-direction:column;gap:9px;padding:14px;border-radius:22px;background:var(--orbit-face) padding-box,var(--orbit-optical-rim) border-box; }
+.orbit-command-deck__heading { display:flex;align-items:center;justify-content:space-between;gap:8px;padding-inline:3px; }
+.orbit-command-deck__heading h2 { margin:0;font-size:17px;letter-spacing:-.035em;font-weight:650; }
+.orbit-command-deck__heading .text-button { min-height:30px;font-size:12px; }
+.orbit-command-deck__modules { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px; }
+.atlas-shell .orbit-command-deck .orbit-readout-module { --readout-tone:var(--blue); position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-content:start;min-height:120px;padding:12px;border:1px solid transparent;border-radius:15px;text-align:left; background:radial-gradient(ellipse at 0% 0%,color-mix(in srgb,var(--readout-tone) 17%,transparent),transparent 72%) padding-box,var(--orbit-face) padding-box,var(--orbit-optical-rim) border-box;box-shadow:inset 0 1px var(--nx-glass-highlight);transition:border-color 160ms ease,transform 100ms ease,opacity 100ms ease; }
+.atlas-shell .orbit-command-deck .orbit-readout-module[data-tone="amber"] { --readout-tone:var(--amber); }
+.atlas-shell .orbit-command-deck .orbit-readout-module[data-tone="violet"] { --readout-tone:var(--violet); }
+.atlas-shell .orbit-readout-module .orbit-readout-glyph { grid-column:1;display:grid;place-items:center;width:39px;height:39px;border-radius:12px;border:1px solid color-mix(in srgb,var(--readout-tone) 30%,transparent);background:linear-gradient(145deg,color-mix(in srgb,var(--readout-tone) 21%,var(--panel)),var(--panel));box-shadow:inset 0 1px var(--nx-glass-highlight); }
+.atlas-shell .orbit-readout-glyph svg { color:var(--readout-tone); }
+.atlas-shell .orbit-readout-module>strong { grid-column:2;grid-row:1;justify-self:end;align-self:center;font-size:clamp(22px,2.6vw,34px);letter-spacing:-.045em; }
+.atlas-shell .orbit-readout-module>span:not(.orbit-readout-glyph) { grid-column:1/-1;font-size:12px;font-weight:620;color:var(--text); }
+.atlas-shell .orbit-readout-module>small { grid-column:1/-1;color:var(--muted);font-size:10px;line-height:1.35;padding-right:14px; }
+.atlas-shell .orbit-readout-arrow { position:absolute;right:11px;bottom:11px;color:var(--readout-tone); }
+@media(hover:hover){.atlas-shell .orbit-command-deck .orbit-readout-module:hover{border-color:color-mix(in srgb,var(--readout-tone) 65%,transparent);}}
+.atlas-shell .orbit-readout-module:active { transform:scale(.985);opacity:.86; }
+.atlas-shell .observatory-section-title { border:0;align-items:baseline;justify-content:space-between;gap:8px;padding:6px 2px 0;margin-top:10px; }
+.atlas-shell .observatory-section-title h2 { font-weight:650;letter-spacing:-.035em; }
+.atlas-shell .observatory-section-title span { font:400 11px var(--nx-body);color:var(--muted);letter-spacing:0; }
+.atlas-shell .now-work-list button { border:1px solid transparent;border-bottom-color:var(--hairline);padding:10px 7px;border-radius:10px; }
+.atlas-shell .now-work-list button:hover { border-color:var(--orbit-edge);background:var(--orbit-hover-gloss); }
+.atlas-shell .now-work-list button .orbit-project-mini-ring { position:relative;display:grid;place-items:center;width:40px;height:40px;flex:none;color:var(--blue); }
+.orbit-project-mini-ring>svg:first-child { position:absolute;inset:0;width:100%;height:100%; }
+.orbit-project-mini-ring>svg:last-child { position:relative; }
+.atlas-shell .now-work-list button .orbit-project-mini-progress { font-size:11px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--blue);width:auto;flex:none; }
+.atlas-shell .now-shortcut-grid button { border:1px solid transparent;background:var(--orbit-face) padding-box,var(--orbit-optical-rim) border-box;border-radius:16px;padding:12px;transition:border-color 160ms ease,transform 100ms ease; }
+.atlas-shell .now-shortcut-grid button>span { border:1px solid var(--orbit-edge);border-radius:12px;background:var(--orbit-major-face);box-shadow:inset 0 1px var(--nx-glass-highlight); }
+.atlas-shell .now-shortcut-grid button:hover { border-color:var(--blue); }
+.atlas-shell .now-shortcut-grid button:active { transform:scale(.985); }
+@container(max-width:760px){.atlas-shell .observatory-scene{grid-template-columns:minmax(0,1fr);grid-template-areas:"stage" "readout" "map" "trajectory" "essentials";}.atlas-shell .now-workbench,.atlas-shell .now-launchpad,.atlas-shell .now-bottom-grid{grid-template-columns:minmax(0,1fr);}}
+@container(max-width:460px){.atlas-shell .observatory-scene .now-stage__main{grid-template-columns:minmax(0,1fr);min-height:0;}.atlas-shell .orbit-command-deck .orbit-readout-module{min-height:101px;grid-template-columns:minmax(0,1fr);padding:10px 7px;}.atlas-shell .orbit-readout-module .orbit-readout-glyph{width:29px;height:29px;}.atlas-shell .orbit-readout-glyph svg{width:16px;height:16px;}.atlas-shell .orbit-readout-module>strong{grid-column:1;grid-row:auto;justify-self:start;}.atlas-shell .orbit-readout-module>small,.atlas-shell .orbit-readout-arrow{display:none;}.atlas-shell .now-heading__time{border:0;padding:0;}}
+@media(prefers-reduced-motion:reduce){.atlas-shell .orbit-readout-module,.atlas-shell .now-shortcut-grid button{transition:none;transform:none;}}
+
+/* O07: first viewport is a working overview, not a giant poster. */
+.atlas-shell .now-heading{padding-block:0 6px;margin-bottom:0;}
+.atlas-shell .now-heading h1{font-size:clamp(30px,3.1vw,46px);}
+.atlas-shell .observatory-scene{gap:13px;}
+.atlas-shell .observatory-scene .now-stage{min-height:0;padding:clamp(18px,2vw,26px);}
+.atlas-shell .observatory-scene .now-stage__main{min-height:0;gap:18px;grid-template-columns:minmax(0,1fr) minmax(160px,.58fr);}
+.atlas-shell .observatory-scene .now-stage__copy{padding:4px 0;align-self:center;}
+.atlas-shell .observatory-scene .now-stage h2{font-size:clamp(27px,3vw,42px);margin-block:9px;max-width:20ch;}
+.atlas-shell .observatory-scene .now-stage__copy>p{font-size:14px;line-height:1.5;}
+.atlas-shell .observatory-lens{padding:0;}
+.atlas-shell .orbit-dial-cradle{width:min(100%,218px);}
+.day-compass__time{position:relative;z-index:2;pointer-events:none;}
+.day-compass__time strong{font-size:clamp(25px,3vw,36px);font-weight:600;}
+.day-compass__time span,.day-compass__time small{font-size:9px;}
+.atlas-shell .observatory-lens__caption{margin-top:2px;}
+.atlas-shell .now-stage__footer{padding:10px 0 0;margin-top:8px;background:transparent;}
+.atlas-shell .observatory-scene .orbit-command-deck{padding:12px;gap:6px;}
+.atlas-shell .orbit-command-deck .orbit-readout-module{min-height:105px;}
+.atlas-shell .orbit-day-map{padding:14px 17px;}
+@container(min-width:920px){.atlas-shell .observatory-scene{grid-template-columns:minmax(0,1.35fr) minmax(260px,.8fr);grid-template-areas:"stage stage" "readout readout" "map map" "essentials trajectory";}}
+@container(max-width:620px){.atlas-shell .observatory-scene .now-stage__main{grid-template-columns:minmax(0,1fr);}.atlas-shell .orbit-dial-cradle{width:min(100%,190px);}}
+@media(prefers-reduced-motion:reduce){.atlas-shell .orbit-command-deck .orbit-readout-module:active,.atlas-shell .now-shortcut-grid button:active{transform:none;}}
+
+/* O14 · Observatório: functional instruments visible in the same viewport. */
+.atlas-shell .observatory-scene .now-stage{isolation:isolate;background:radial-gradient(ellipse at 74% 24%,color-mix(in srgb,var(--blue) 19%,transparent),transparent 65%) padding-box,radial-gradient(ellipse at 92% 115%,color-mix(in srgb,var(--violet) 13%,transparent),transparent 54%) padding-box,var(--orbit-major-face) padding-box,var(--orbit-optical-rim) border-box;}
+.atlas-shell .observatory-scene .now-stage__main{position:relative;gap:18px;}
+.atlas-shell .orbit-dial-cradle{width:min(100%,228px);isolation:isolate;}
+.orbit-dial-base{position:absolute;inset:0;width:100%;height:100%;color:var(--blue);z-index:-1;}
+.atlas-shell .orbit-dial-cradle .day-compass{width:91%;margin-top:-5%;filter:drop-shadow(0 5px 4px rgb(0 0 0 / 18%));}
+.atlas-shell .orbit-dial-link{display:grid;justify-items:center;gap:4px;background:transparent;border:1px solid transparent;border-radius:10px;padding:6px 9px;color:var(--text);transition:border-color 160ms ease,background 160ms ease;}
+.atlas-shell .orbit-dial-link strong{display:flex;align-items:center;gap:5px;font-size:12px;}
+.atlas-shell .orbit-dial-link span{letter-spacing:0;font-size:10px;text-transform:none;}
+.atlas-shell .orbit-dial-link:hover{border-color:var(--orbit-edge);background:var(--orbit-hover-gloss);}
+.atlas-shell .observatory-scene .now-stage__copy .eyebrow{font-weight:620;}
+.atlas-shell .observatory-scene .now-stage__copy>p{max-width:43ch;}
+.atlas-shell .observatory-scene .now-stage__footer{font-size:11px;gap:10px;flex-wrap:wrap;}
+@container(min-width:1000px){
+ .atlas-shell .observatory-scene{grid-template-columns:minmax(0,2.2fr) minmax(245px,1fr);grid-template-areas:"stage readout" "map map" "essentials trajectory";gap:13px;align-items:stretch;}
+ .atlas-shell .observatory-scene .now-stage{display:flex;flex-direction:column;justify-content:space-between;min-height:0;padding:22px;}
+ .atlas-shell .observatory-scene .now-stage__main{grid-template-columns:minmax(0,1.3fr) minmax(135px,.82fr);flex:1;}
+ .atlas-shell .observatory-scene .now-stage h2{font-size:clamp(27px,2.7vw,38px);max-width:20ch;}
+ .atlas-shell .observatory-scene .orbit-command-deck{padding:12px;gap:8px;}
+ .orbit-command-deck__heading{flex-wrap:wrap;gap:4px;}
+ .orbit-command-deck__modules{grid-template-columns:minmax(0,1fr);gap:6px;flex:1;}
+ .atlas-shell .orbit-command-deck .orbit-readout-module{grid-template-columns:36px minmax(0,1fr) auto;grid-template-rows:auto auto;align-content:center;align-items:center;gap:3px 9px;min-height:66px;padding:9px 11px;}
+ .atlas-shell .orbit-readout-module .orbit-readout-glyph{grid-column:1;grid-row:1/3;width:34px;height:34px;}
+ .atlas-shell .orbit-readout-module .orbit-readout-glyph svg{width:19px;height:19px;}
+ .atlas-shell .orbit-readout-module>strong{grid-column:3;grid-row:1/3;font-size:25px;padding-right:0;}
+ .atlas-shell .orbit-readout-module>span:not(.orbit-readout-glyph){grid-column:2;grid-row:1;font-size:12px;}
+ .atlas-shell .orbit-readout-module>small{grid-column:2;grid-row:2;padding:0;font-size:10px;}
+ .atlas-shell .orbit-readout-arrow{display:none;}
+}
+@media(prefers-reduced-transparency:reduce){.atlas-shell .observatory-scene .now-stage{background:var(--panel);border-color:var(--orbit-edge);}}

@@ -1,3 +1,4 @@
+import { OrbitStateArt } from "./OrbitStateArt";
 import { CosmicTexture } from "./CosmicEnvironment";
 import { ModalSurface } from "./ModalSurface";
 import { useOverlay } from "../lib/use-overlay";
@@ -87,10 +88,10 @@ export function QuickCaptureModal() {
     >
       <section className="quick-modal">
         <CosmicTexture />
-        <div className="modal-title">
+        <div className="modal-title orbit-capture-title"><OrbitStateArt kind="capture"/>
           <div>
             <span className="eyebrow">Captura rápida</span>
-            <h2>Guarde o próximo passo.</h2>
+            <h2>Adicionar ao Orbit</h2>
           </div>
           <button
             aria-label="Fechar captura"

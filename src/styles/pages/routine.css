@@ -288,3 +288,13 @@
 .rhythm-history-cell span {font-size:11px;overflow-wrap:anywhere;}
 .rhythm-history-cell .rhythm-history-caption {font-size:9px;}
 @media(max-width:480px){.rhythm-history-grid{grid-template-columns:repeat(4,minmax(0,1fr));}.rhythm-history-cell{padding:7px 3px;}}
+
+/* O03: local Midnight instrument treatment. */
+.rhythm-history-grid{gap:8px;}
+.rhythm-history-cell{border-radius:12px;background:var(--panel);border-color:var(--orbit-edge);padding:12px 4px;}
+.rhythm-history-cell[data-active="true"]{background:linear-gradient(165deg,color-mix(in srgb,var(--green) var(--rhythm-intensity),var(--panel)),var(--panel));box-shadow:var(--orbit-reflex);}
+.rhythm-history-cell strong{font-weight:620;}
+.rhythm-history-cell .rhythm-history-caption{font-size:10px;}
+
+/* O11 · Daily ritual path */
+.orbit-routine-path{border:1px solid transparent;border-radius:24px;background:var(--orbit-major-face) padding-box,var(--orbit-optical-rim) border-box;box-shadow:var(--orbit-optical-shadow);padding:18px;display:grid;gap:14px;min-width:0;}.orbit-routine-path>header{display:flex;justify-content:space-between;align-items:center;gap:10px}.orbit-routine-path h2{font-size:23px;letter-spacing:-.04em;margin:4px 0}.orbit-routine-periods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.orbit-routine-period{display:grid;align-content:start;gap:9px;min-width:0;border-top:1px solid var(--orbit-edge);padding-top:10px}.orbit-routine-period header{display:flex;gap:7px;align-items:center;font-size:12px}.orbit-period-marker{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--orbit-selection);color:var(--blue);border:1px solid var(--orbit-edge);font-size:11px}.orbit-routine-period button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;text-align:left;padding:10px;border:1px solid var(--orbit-edge);border-radius:12px;background:var(--orbit-face);color:var(--text);font-size:12px}.orbit-routine-period button span{overflow-wrap:anywhere}.orbit-routine-period button[aria-pressed=true]{border-color:var(--blue);background:var(--orbit-selection)}.orbit-routine-period small{font-size:10px;color:var(--muted)}.orbit-routine-steps{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px}.orbit-routine-steps i{width:8px;height:8px;border-radius:50%;border:1px solid var(--orbit-edge);background:var(--panel2)}.orbit-routine-steps i[data-done=true]{background:var(--green);border-color:var(--green)}@media(max-width:850px){.orbit-routine-periods{grid-template-columns:repeat(2,minmax(0,1fr))}}

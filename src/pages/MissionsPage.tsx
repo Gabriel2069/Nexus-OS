@@ -1,3 +1,4 @@
+import { OrbitStationArt } from "../components/OrbitStationArt";
 import { useEntityDraft, useNavigation } from "../context/NavigationContext";
 import { PageLoading } from "../components/PageLoading";
 import { WorkspaceFeedback } from "../components/WorkspaceFeedback";
@@ -233,7 +234,8 @@ export function MissionsPage() {
 
   return (
     <div className="page-stack missions-page missions-page--consultable">
-      <section className="orbital-heading">
+      <section className="orbital-heading orbit-station-heading" data-station="missions">
+        <OrbitStationArt station="missions"/>
         <div>
           <span className="eyebrow">Tarefas e ações</span>
           <h1>

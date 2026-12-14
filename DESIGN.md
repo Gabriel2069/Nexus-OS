@@ -104,3 +104,7 @@ A19 adaptação: automático por padrão, seguindo prefers-color-scheme em tempo
 
 ### A19.1 · Ícones separados
 Favicon transparente com estrela e núcleo, contraste por prefers-color-scheme. Manifest aponta para ícone opaco full-bleed maskable com paletas próprias por aparência. Touch icons PNG de 180px são selecionados pela aparência do dispositivo durante visita/instalação, independentemente do tema interno. Safari e o sistema operacional podem armazenar uma cópia na instalação e não honrar atualizações automáticas; sem promessa de suporte nativo. A aparência da interface A19 permanece.
+
+## O01 · Orbit Midnight
+
+Decisão de 13/12/2026: NexOS passa a Orbit; N.E.X passa a ORB. A identidade anterior é histórica. A matriz aprovada de Orbit Midnight está no [manual da Oficina](https://github.com/Gabriel2069/Oficina/blob/main/docs/identidade/orbit-midnight/README.md). Implementação e fronteiras desta rodada em [ORBIT_MIDNIGHT.md](docs/ORBIT_MIDNIGHT.md).

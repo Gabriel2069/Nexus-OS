@@ -412,3 +412,10 @@
 .atlas-shell .mission-command-deck .mission-context-strip button:first-child{background:radial-gradient(ellipse at 10% 0%,color-mix(in srgb,var(--blue) 9%,transparent),transparent 75%);}
 .mission-rank-spectrum__bars i,.mission-rank-spectrum__bars b{border-radius:1px;}
 .mission-rank-spectrum__bars button{border-radius:4px;}
+
+/* O03: local Midnight instrument treatment. */
+.atlas-shell .mission-command-deck{border-radius:23px;border-color:var(--orbit-edge);background:var(--orbit-glass);box-shadow:var(--orbit-reflex);}
+.atlas-shell .mission-command-deck .mission-context-strip button:first-child{background:radial-gradient(ellipse at 10% 0%,color-mix(in srgb,var(--blue) 20%,transparent),transparent 75%);}
+.mission-rank-spectrum__bars i,.mission-rank-spectrum__bars b{border-radius:5px;}
+.mission-rank-spectrum__bars button{border-radius:11px;transition:background 160ms var(--orbit-ease),border-color 160ms ease;}
+.mission-rank-spectrum__bars button:hover{background:var(--orbit-selection);}

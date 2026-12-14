@@ -1,3 +1,4 @@
+import { OrbitStateArt } from "./OrbitStateArt";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Search,
@@ -168,7 +169,7 @@ export function CommandPalette() {
     <ModalSurface
       className="overlay nexus-command-overlay"
       initialFocus={input}
-      label="Explorar NexOS"
+      label="Explorar Orbit"
       onClose={close}
     >
       <section className="command-palette navigator">
@@ -176,7 +177,7 @@ export function CommandPalette() {
         <header className="navigator-heading">
           <div>
             <span className="eyebrow">Central de navegação</span>
-            <h2>Seu universo, conectado.</h2>
+            <h2>Buscar no Orbit</h2>
           </div>
           <button
             className="icon-button"
@@ -193,7 +194,7 @@ export function CommandPalette() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Área, missão ou projeto…"
-            aria-label="Pesquisar no NexOS"
+            aria-label="Pesquisar no Orbit"
             role="combobox"
             aria-expanded="true"
             aria-controls="command-results"
@@ -301,9 +302,7 @@ export function CommandPalette() {
             );
           })}
           {!results.length && (
-            <p className="command-empty">
-              Nenhum resultado. Tente outro nome ou outra área.
-            </p>
+            <div className="command-empty orbit-search-empty"><OrbitStateArt kind="search"/><strong>Nenhum resultado</strong><p>Tente outro nome ou outra área.</p><button className="secondary-button" onClick={()=>{setQuery("");setGroup("Todas");input.current?.focus()}}>Limpar busca</button></div>
           )}
         </div>
         {(loading || error) && query && (
@@ -339,8 +338,8 @@ export function CommandPalette() {
           </details>
         )}
         <footer className="command-palette__footer">
-          <span>↑↓ escolher · Enter abrir</span>
-          <span>Esc fechar</span>
+          <span><kbd>↑</kbd><kbd>↓</kbd> escolher <kbd>Enter</kbd> abrir</span>
+          <span><kbd>Esc</kbd> fechar</span>
         </footer>
       </section>
     </ModalSurface>
