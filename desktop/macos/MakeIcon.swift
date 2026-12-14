@@ -22,6 +22,10 @@ func image(_ size: Int) throws -> Data {
     // Explicit transparent canvas, matching the other Orbit app icons.
     context.clear(CGRect(x: 0, y: 0, width: 1024, height: 1024))
 
+    // Optical footprint +8%, centered; the canvas stays transparent and geometry unchanged.
+    context.translateBy(x: 512, y: 512)
+    context.scaleBy(x: 1.08, y: 1.08)
+    context.translateBy(x: -512, y: -512)
     let deepBlue = color(61, 99, 166)
     let mainGradient = CGGradient(colorsSpace: CGColorSpace(name: CGColorSpace.sRGB),
                                   colors: [color(168, 209, 255), deepBlue] as CFArray,
