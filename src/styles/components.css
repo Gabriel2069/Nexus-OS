@@ -8930,3 +8930,56 @@ html[data-theme="light"] .nex-cinematic{--hud-line:color-mix(in srgb,var(--blue)
 .orbit-stage-horizon i:nth-child(3){transform:rotate(-22deg) scale(.81);}
 .atlas-shell .nex-cinematic[data-view="stage"] .nex-core-card{background:radial-gradient(ellipse at 50% 42%,color-mix(in srgb,var(--violet) 21%,transparent),transparent 62%) padding-box,var(--orbit-major-face) padding-box,var(--orbit-optical-rim) border-box;}
 @container(max-width:640px){.orbit-briefing-stage{grid-template-columns:1fr;}.orbit-briefing-signal{width:125px;}.atlas-shell .nex-command-bay .nex-flight-deck__grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+
+/* O12 · Shared optical surfaces. Portals live outside .atlas-shell, so scope follows ModalSurface. */
+.orbit-modal-scope{background:color-mix(in srgb,var(--bg) 70%,transparent);}
+.orbit-modal-scope :is(.command-palette,.quick-modal,.profile-modal,.notification-drawer,.nex-overlay){border:1px solid transparent;border-radius:24px;background:var(--orbit-major-face) padding-box,var(--orbit-optical-rim) border-box;box-shadow:var(--orbit-optical-shadow),0 24px 80px rgb(0 0 0 / 36%);animation:orbit-window-enter 260ms var(--orbit-ease) both;}
+.orbit-modal-scope :is(.navigator-heading,.modal-title,.profile-modal__header,.notification-drawer>header){border-bottom:1px solid var(--orbit-edge);padding-bottom:12px;}
+.orbit-modal-scope :is(.navigator-heading h2,.modal-title h2,.profile-modal__header h2,.notification-drawer h2){font-family:var(--nx-heading);font-weight:640;letter-spacing:-.045em;font-size:clamp(22px,3vw,29px);}
+.orbit-modal-scope .eyebrow{font-family:var(--nx-body);text-transform:none;letter-spacing:0;color:var(--muted);}
+.orbit-modal-scope .command-palette__search{border:1px solid var(--orbit-edge);border-radius:14px;background:color-mix(in srgb,var(--bg) 68%,var(--panel));box-shadow:inset 0 1px 5px #0002;}
+.orbit-modal-scope .command-palette__search:focus-within{border-color:var(--blue);box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 16%,transparent);}
+.orbit-modal-scope :is(.navigator-actions button,.navigator-recents button,.secondary-button,.icon-button){border:1px solid transparent;background:var(--orbit-face) padding-box,var(--orbit-optical-rim) border-box;border-radius:12px;box-shadow:inset 0 1px var(--nx-glass-highlight);transition:border-color 160ms ease,transform 100ms ease,opacity 100ms ease;}
+.orbit-modal-scope .primary-button{border-radius:999px;background:var(--orbit-control-gloss),linear-gradient(var(--blue),color-mix(in srgb,var(--blue) 78%,var(--panel)));color:var(--on-primary);border:1px solid var(--orbit-edge);font-weight:650;box-shadow:inset 0 1px #fff5;transition:transform 100ms ease,opacity 100ms ease;}
+.orbit-modal-scope :is(.navigator-actions button,.navigator-recents button,.secondary-button,.icon-button):hover:not(:disabled){border-color:var(--blue);}
+.orbit-modal-scope :is(.primary-button,.secondary-button,.icon-button,.navigator-actions button):active:not(:disabled){transform:scale(.985);opacity:.86;}
+.orbit-modal-scope .command-results button{border:1px solid transparent;border-radius:12px;min-height:47px;transition:background 160ms ease,border-color 160ms ease;}
+.orbit-modal-scope .command-results button.is-selected{background:var(--orbit-selection);border-color:var(--orbit-edge);}
+.orbit-modal-scope .command-results .nav-item__icon{border:1px solid var(--orbit-edge);border-radius:10px;background:var(--orbit-major-face);box-shadow:inset 0 1px var(--nx-glass-highlight);}
+.orbit-modal-scope .navigator-groups{gap:5px;}
+.orbit-modal-scope .navigator-groups button{border-radius:9px;}
+.orbit-modal-scope .navigator-groups .active{background:var(--orbit-selection);border-color:var(--orbit-edge);}
+.orbit-modal-scope .command-palette__footer{border-top:1px solid var(--orbit-edge);padding-top:10px;gap:8px;}
+.orbit-modal-scope .command-palette__footer span{display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
+.orbit-modal-scope kbd{border:1px solid var(--orbit-edge);border-bottom-width:2px;border-radius:5px;padding:2px 5px;background:var(--orbit-face);font:11px var(--nx-body);}
+.orbit-state-art{width:92px;height:80px;flex:none;display:block;}
+.orbit-modal-scope .orbit-search-empty{display:grid;justify-items:center;gap:7px;padding:14px;text-align:center;}
+.orbit-search-empty p{margin:0;color:var(--muted);font-size:12px;}
+.orbit-search-empty strong{color:var(--text);font-size:16px;}
+.orbit-modal-scope .orbit-capture-title{display:flex;align-items:center;justify-content:flex-start;gap:10px;}
+.orbit-capture-title .orbit-state-art{width:75px;height:65px;}
+.orbit-capture-title>div{flex:1;}
+.orbit-modal-scope .quick-form :is(input,select),.orbit-modal-scope .profile-form-grid :is(input,select,textarea){border-radius:11px;border-color:var(--orbit-edge);background:color-mix(in srgb,var(--bg) 45%,var(--panel));}
+.orbit-modal-scope .segmented-control{border:1px solid var(--orbit-edge);border-radius:13px;padding:3px;background:var(--orbit-face);}
+.orbit-modal-scope .segmented-control button{border-radius:10px;}
+.orbit-modal-scope .segmented-control button.active{background:var(--orbit-selection);box-shadow:inset 0 1px var(--nx-glass-highlight);}
+.orbit-modal-scope .notification-drawer{border-radius:24px 0 0 24px;}
+.orbit-modal-scope .notification-drawer>header{display:flex;align-items:center;gap:8px;}
+.orbit-modal-scope .notification-drawer>header .orbit-state-art{width:55px;height:49px;}
+.orbit-modal-scope .notification-drawer>header>div{flex:1;}
+.orbit-modal-scope .notification-item{border:1px solid var(--orbit-edge);border-radius:13px;background:var(--orbit-face);padding:12px;}
+.orbit-modal-scope .notification-icon{border:1px solid var(--orbit-edge);border-radius:10px;background:var(--orbit-major-face);}
+.orbit-notification-empty{padding:15px;color:var(--muted);font-size:12px;}
+.orbit-notification-empty p{margin:5px 0;}
+.atlas-shell .workspace-loading.orbit-loading{border:1px solid var(--orbit-edge);border-radius:24px;background:var(--orbit-face);padding:30px 20px;}
+.orbit-loading .orbit-state-art{width:112px;height:96px;}
+.orbit-state-spinner{transform-origin:0 0;transform-box:view-box;animation:spin 1.8s linear 4;}
+.atlas-shell .workspace-feedback{border:1px solid var(--orbit-edge);border-radius:21px;background:var(--orbit-major-face);box-shadow:var(--orbit-optical-shadow);}
+.atlas-shell .workspace-feedback>.orbit-state-art{width:76px;height:65px;}
+.atlas-shell .entity-inspector{border:1px solid transparent;background:var(--orbit-major-face) padding-box,var(--orbit-optical-rim) border-box;border-radius:21px;box-shadow:var(--orbit-optical-shadow);}
+.atlas-shell .entity-inspector__header{padding-bottom:10px;border-bottom:1px solid var(--orbit-edge);}
+.atlas-shell .entity-inspector__meta>span:not(.rank-chip){border:1px solid var(--orbit-edge);border-radius:9px;background:var(--orbit-face);}
+.atlas-shell .entity-inspector__actions{padding-top:10px;border-top:1px solid var(--orbit-edge);}
+.atlas-shell .empty-compact{border-radius:13px;border:1px dashed var(--orbit-edge);background:color-mix(in srgb,var(--panel) 76%,var(--bg));padding:13px;color:var(--muted);}
+@media(prefers-reduced-motion:reduce){.orbit-modal-scope :is(.command-palette,.quick-modal,.profile-modal,.notification-drawer,.nex-overlay),.orbit-state-spinner{animation:none;}.orbit-modal-scope :is(.primary-button,.secondary-button,.icon-button,.navigator-actions button){transition:none;}.orbit-modal-scope :is(.primary-button,.secondary-button,.icon-button,.navigator-actions button):active:not(:disabled){transform:none;}}
+@media(prefers-reduced-transparency:reduce){.orbit-modal-scope{background:var(--bg);}.orbit-modal-scope :is(.command-palette,.quick-modal,.profile-modal,.notification-drawer,.nex-overlay){background:var(--panel);border-color:var(--orbit-edge);backdrop-filter:none;}}

@@ -1,0 +1,15 @@
+import {useId} from "react";
+type State = "search"|"loading"|"connection"|"capture"|"notification";
+export function OrbitStateArt({kind}:{kind:State}){
+ const id=useId().replaceAll(":",""),tint=kind==="connection"?"#d9b77e":kind==="capture"?"#a69cda":"#a7c9f6";
+ const g=(s:string)=>"url(#"+id+s+")";
+ return <svg className={"orbit-state-art orbit-state-art--"+kind} viewBox="0 0 112 96" aria-hidden="true" focusable="false">
+ <defs><linearGradient id={id+"rim"} x2="1" y2="1"><stop stopColor="#e1eeff"/><stop offset=".35" stopColor="#536c8f"/><stop offset=".65" stopColor="#25364d"/><stop offset="1" stopColor={tint}/></linearGradient><linearGradient id={id+"face"} x2=".8" y2="1"><stop stopColor="#48617e"/><stop offset=".45" stopColor="#25354d"/><stop offset="1" stopColor="#101826"/></linearGradient><radialGradient id={id+"halo"}><stop stopColor={tint} stopOpacity=".26"/><stop offset="1" stopColor={tint} stopOpacity="0"/></radialGradient></defs>
+ <ellipse cx="56" cy="48" rx="55" ry="46" fill={g("halo")}/><ellipse cx="56" cy="53" rx="49" ry="17" transform="rotate(-19 56 53)" fill="none" stroke={tint} strokeOpacity=".28"/>
+ {kind==="search"&&<g transform="translate(48 39) rotate(-18)"><circle r="24" fill={g("face")} stroke={g("rim")} strokeWidth="3"/><circle r="18" fill="none" stroke={tint} strokeOpacity=".55"/><path d="M-16 -13A21 21 0 0 1 0 -21" stroke="#e7f3ff" strokeWidth="1.5" fill="none"/><rect x="17" y="14" width="12" height="33" rx="6" transform="rotate(-32 23 14)" fill={g("face")} stroke={g("rim")}/></g>}
+ {kind==="loading"&&<g transform="translate(56 48)"><circle r="32" fill={g("face")} stroke={g("rim")} strokeWidth="2"/><circle r="25" fill="none" stroke={tint} strokeOpacity=".24" strokeWidth="3"/><g className="orbit-state-spinner"><path d="M0 -25A25 25 0 0 1 24 7" stroke="#c5e0ff" strokeWidth="3" fill="none" strokeLinecap="round"/><circle cx="0" cy="-25" r="3" fill="#e8f5ff"/></g><circle r="12" fill="none" stroke={tint} strokeOpacity=".5"/></g>}
+ {kind==="connection"&&<g transform="translate(56 47)"><circle r="31" fill={g("face")} stroke={g("rim")} strokeWidth="2"/><g fill="none" stroke={tint} strokeWidth="2.8" strokeLinecap="round"><path d="M-18 -7Q0 -23 18 -7M-11 1Q0 -10 11 1M-5 9Q0 4 5 9"/><path d="M-17 20L18 -20" stroke="#e7d0a5" strokeWidth="3.5"/></g></g>}
+ {kind==="capture"&&<g transform="translate(26 20) rotate(-7 30 28)"><rect x="5" y="6" width="60" height="53" rx="13" fill="#101826" stroke={g("rim")}/><rect width="60" height="53" rx="13" fill={g("face")} stroke={g("rim")}/><path d="M13 16H47M13 25H39" stroke={tint} strokeOpacity=".7" strokeLinecap="round"/><circle cx="48" cy="44" r="15" fill={g("face")} stroke={g("rim")}/><path d="M48 37V51M41 44H55" stroke="#e1eeff" strokeWidth="2" strokeLinecap="round"/></g>}
+ {kind==="notification"&&<g transform="translate(56 47)"><circle r="31" fill={g("face")} stroke={g("rim")} strokeWidth="2"/><path d="M-15 8Q-10 3 -10 -10A10 10 0 0 1 10 -10Q10 3 15 8ZM-4 14Q0 19 4 14" fill="none" stroke="#dcecff" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round"/></g>}
+ </svg>;
+}

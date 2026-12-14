@@ -1215,3 +1215,7 @@ html.nexus-standalone .topbar {
 .atlas-shell .orbit-context-rail .orbit-rail-art{height:137px;}
 .atlas-shell .orbit-context-rail .orbit-rail-hero h2{font-size:20px;font-weight:620;}
 .atlas-shell .orbit-context-rail .orbit-rail-row{min-height:36px;}
+
+/* O12 · Deck-inspired compact mobile navigation */
+@media(max-width:920px){.atlas-shell .mobile-dock{border:1px solid transparent;border-radius:22px;background:var(--orbit-major-face) padding-box,var(--orbit-optical-rim) border-box;box-shadow:var(--orbit-optical-shadow);}.atlas-shell .mobile-dock button{border-radius:14px;transition:background 160ms ease,transform 100ms ease;}.atlas-shell .mobile-dock button.active{background:var(--orbit-selection);box-shadow:inset 0 1px var(--nx-glass-highlight);}.atlas-shell .mobile-dock button:active{transform:scale(.985);}.atlas-shell .mobile-dock-toggle{border-color:var(--orbit-edge);background:var(--orbit-face);}}
+@media(prefers-reduced-motion:reduce){.atlas-shell .mobile-dock button{transition:none;}.atlas-shell .mobile-dock button:active{transform:none;}}

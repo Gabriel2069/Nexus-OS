@@ -1,3 +1,4 @@
+import { OrbitStateArt } from "./OrbitStateArt";
 import { CosmicTexture } from "./CosmicEnvironment";
 import { ModalSurface } from "./ModalSurface";
 import { useOverlay } from "../lib/use-overlay";
@@ -21,9 +22,9 @@ export function NotificationCenter() {
         data-motion-surface="notification"
       >
         <CosmicTexture />
-        <header data-motion="drawer-header">
+        <header data-motion="drawer-header"><OrbitStateArt kind="notification"/>
           <div>
-            <span className="eyebrow">Central</span>
+            <span className="eyebrow">Orbit</span>
             <h2>Notificações</h2>
           </div>
           <button
@@ -63,6 +64,7 @@ export function NotificationCenter() {
               </p>
             </div>
           </div>
+          {!loading && !error && notifications.length===0 && <div className="orbit-notification-empty"><strong>Sem notificações adicionais</strong><p>Os próximos avisos aparecem aqui.</p></div>}
           {notifications.map((item) => (
             <div className="notification-item" key={item.id}>
               <span className="notification-icon tone-blue">

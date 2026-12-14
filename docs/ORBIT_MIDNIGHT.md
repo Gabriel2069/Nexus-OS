@@ -55,3 +55,7 @@ Complemento O10: legenda de intensidade correspondente à codificação real de 
 ## O11 · Evolução, rituais, aprendizagem e leitura temporal
 
 Base O10 1106398 com checks geral e visual aprovados. Constelação de atributos interativa ligada ao inspetor original (XP do nível atual, sem pré-requisitos inventados), percurso diário de rotinas por período cadastrado e etapas reais, instrumento Recall com distribuição e seleção de disciplinas do acervo local, trajetórias sincronizadas de XP e foco com escalas independentes e seleção do dia. Sem mudança de regras de XP, resgate, revisão espaçada, consultas externas ou persistência. Verificação O11 pendente. Frontend continua em branch de revisão.
+
+## O12 · Acabamento transversal
+
+Base O11 64cef13, checks geral e visual aprovados. Corrige a fronteira dos portais fora de .atlas-shell por classe do proprietário ModalSurface, sem modificar isolamento, foco, Escape ou descarte. Material óptico para busca, captura, perfil, notificações e janela ORB quando usa ModalSurface; cinco ilustrações vetoriais próprias de estado, busca vazia com reset, atalhos visuais, inputs, controles, inspetores e dock mobile. Animação de janela 260ms, pressão 100ms, spinner finito, movimento/transparência reduzidos. Nenhuma alteração de dados, permissões ou backend. Inspeção e CI O12 pendentes; produção web ainda separada.

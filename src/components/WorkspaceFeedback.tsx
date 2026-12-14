@@ -1,4 +1,5 @@
-import { AlertCircle, RefreshCw } from "lucide-react";
+import { OrbitStateArt } from "./OrbitStateArt";
+import { RefreshCw } from "lucide-react";
 import { useState } from "react";
 export function WorkspaceFeedback({
   error,
@@ -25,9 +26,9 @@ export function WorkspaceFeedback({
   }
   return (
     <section className="workspace-feedback" role="alert">
-      <AlertCircle size={22} aria-hidden="true" />
+      <OrbitStateArt kind="connection"/>
       <div>
-        <h2>Não consegui atualizar seu espaço.</h2>
+        <h2>Não foi possível atualizar esta área.</h2>
         <p>{retryError ?? error}</p>
         <small>
           Os dados desta área precisam ser atualizados antes de orientar seu

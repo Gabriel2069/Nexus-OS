@@ -660,3 +660,5 @@
 @keyframes orbit-panel-dock { from { opacity:0;transform:translateX(9px); } to { opacity:1;transform:none; } }
 @keyframes orbit-core-align { from { opacity:0;transform:rotate(-25deg); } to { opacity:.36;transform:rotate(0deg); } }
 @keyframes orbit-core-query { from { opacity:.36;transform:rotate(0deg); } 60% { opacity:.8; } to { opacity:.55;transform:rotate(20deg); } }
+
+@keyframes orbit-window-enter { from { opacity:0;transform:translateY(7px) scale(.985); } to { opacity:1;transform:none; } }
