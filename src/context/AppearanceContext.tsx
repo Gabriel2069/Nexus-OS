@@ -62,7 +62,7 @@ export function AppearanceProvider({ children }: PropsWithChildren) {
     document.documentElement.dataset.theme = dark ? "dark" : "light";
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", dark ? "#080b10" : "#eef3fb");
+      ?.setAttribute("content", dark ? "#0c101b" : "#f0f5fa");
     document.documentElement.dataset.themeMode = themeMode;
     document.querySelector('meta[name="color-scheme"]')?.setAttribute("content", dark ? "dark" : "light");
     save("nexos-theme-mode", themeMode);

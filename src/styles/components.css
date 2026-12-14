@@ -8762,7 +8762,7 @@ html[data-atmosphere="paused"] .nex-cinematic .nex-hud-ring-outer,html[data-atmo
 .atlas-shell .stellar-spark{width:9px;height:9px;opacity:.58;filter:none;}
 .atlas-shell .surface-card__header h3{font-weight:550;letter-spacing:-.025em;}
 .atlas-shell .visor-texture{opacity:.22;}
-.atlas-shell .surface-card{--radius-card:12px;}
+.atlas-shell .surface-card{--radius-card:19px;}
 .atlas-shell .metric-card strong,.atlas-shell .metric-value{font-variant-numeric:tabular-nums;font-weight:500;letter-spacing:-.04em;}
 .nex-cinematic{--hud-line:color-mix(in srgb,var(--cyan) 25%,var(--hairline));--hud-surface:color-mix(in srgb,var(--bg) 92%,var(--panel2));}
 .nex-cinematic .nex-workspace{border-radius:13px;background:radial-gradient(ellipse at 50% 37%,color-mix(in srgb,var(--cyan) 6%,var(--bg)),transparent 65%),var(--hud-surface);box-shadow:inset 0 1px var(--nx-glass-highlight);}
@@ -8783,10 +8783,27 @@ html[data-atmosphere="paused"] .nex-cinematic .nex-hud-ring-outer,html[data-atmo
 html[data-theme="light"] .nex-cinematic{--hud-line:color-mix(in srgb,var(--blue) 30%,var(--hairline));}
 
 /* A19: one restrained entrance per route, without nested page-scale motion. */
-.atlas-shell .page-content > .page-stack,.atlas-shell .page-content > section,.atlas-shell .page-content > main{animation:nexus-route-enter 320ms cubic-bezier(.16,1,.3,1) both;animation-delay:0ms;}
+.atlas-shell .page-content > .page-stack,.atlas-shell .page-content > section,.atlas-shell .page-content > main{animation:orbit-page-arrive 260ms var(--orbit-ease) both;animation-delay:0ms;}
 .atlas-shell .page-content > .page-stack > *{animation:none;}
 .atlas-shell .page-content > .page-stack > .orbital-heading{animation:signature-caption 250ms var(--nx-ease-standard) both;}
 .nex-cinematic .nex-messages .nex-message{animation:signature-transmission 200ms var(--nx-ease-standard) both;}
 .nex-cinematic .nex-view-switch button,.nex-command-bay .nex-flight-deck__grid button{transition:background-color 160ms ease,color 160ms ease,border-color 160ms ease;}
 .nex-command-bay .nex-flight-deck__grid button:hover:not(:disabled) svg{transform:translateY(-1px);}
 @media(prefers-reduced-motion:reduce){.atlas-shell .page-content > .page-stack,.atlas-shell .page-content > section,.atlas-shell .page-content > main,.atlas-shell .page-content > .page-stack > .orbital-heading,.nex-cinematic .nex-messages .nex-message{animation:none;}}
+
+/* O01: optical core and common material refinements. */
+.atlas-shell .surface-card { border-color:var(--orbit-edge);box-shadow:var(--orbit-reflex),0 5px 18px #0001; }
+.atlas-shell .surface-card__header h3 { font-weight:600; }
+.atlas-shell .orbital-heading h1 { font-weight:620;letter-spacing:-.045em; }
+.nex-cinematic .nex-workspace { border-radius:24px;border-color:var(--orbit-edge);background:radial-gradient(ellipse at 50% 23%,color-mix(in srgb,var(--violet) 13%,transparent),transparent 57%),var(--orbit-glass); }
+.nex-orbital-core.orbit-optical-core { display:grid;place-items:center;aspect-ratio:420/320;isolation:isolate; }
+.orbit-optical-art { display:block;max-width:100%;width:100%;height:auto;object-fit:contain;transition:opacity 160ms ease,transform 260ms var(--orbit-ease); }
+.orbit-optical-signal { position:absolute;bottom:10%;left:50%;width:7px;height:7px;border-radius:50%;background:var(--core-light,var(--blue));box-shadow:0 0 12px var(--core-light,var(--blue));transform:translateX(-50%); }
+.orbit-optical-core[data-state="thinking"] .orbit-optical-art { opacity:.82;transform:scale(.975); }
+.orbit-optical-core[data-state="acting"] .orbit-optical-signal { background:var(--amber); }
+.nex-cinematic .nex-stage-assembly { aspect-ratio:1.35;padding:0; }
+.nex-cinematic .nex-stage-assembly .nex-orbital-core { width:96%;max-width:460px; }
+.nex-cinematic .nex-command-bay { border-radius:18px;background:var(--orbit-glass); }
+.nex-cinematic .nex-command-bay .nex-compose textarea { border-radius:14px; }
+.nex-cinematic .nex-dialogue { border-radius:18px; }
+@media(prefers-reduced-motion:reduce){ .orbit-optical-art { transition:none;transform:none; } }

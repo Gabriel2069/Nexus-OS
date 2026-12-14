@@ -375,6 +375,13 @@
 @media(max-width:520px){.portfolio-constellation{padding:15px;gap:12px;}.portfolio-constellation__orbit{max-width:140px;}.portfolio-constellation__orbit strong{font-size:25px;}}
 
 .atlas-shell .portfolio-constellation{background:linear-gradient(110deg,color-mix(in srgb,var(--blue) 5%,var(--panel)),transparent);}
-.atlas-shell .portfolio-command .project-create{border-radius:10px;background:var(--material);}
+.atlas-shell .portfolio-command .project-create{border-radius:19px;background:var(--orbit-glass);}
 .atlas-shell .portfolio-project-copy h3{font-weight:500;letter-spacing:-.03em;}
 .portfolio-constellation__orbit strong,.portfolio-progress-lens strong{font-variant-numeric:tabular-nums;}
+
+.atlas-shell .portfolio-constellation { border:1px solid var(--orbit-edge);border-radius:25px;background:var(--orbit-glass);box-shadow:var(--orbit-reflex); }
+.atlas-shell .portfolio-command .projects-metrics { border:1px solid var(--orbit-edge);border-radius:19px;background:var(--panel); }
+.projects-page .project-portfolio-grid--interactive,.projects-page .project-workspace.has-inspector .project-portfolio-grid--interactive { gap:10px;border:0; }
+.projects-page .project-command-card--button { border:1px solid var(--orbit-edge);border-radius:17px;background:var(--panel);padding:16px;transition:background 160ms var(--orbit-ease),border-color 160ms ease; }
+.projects-page .project-command-card--button.selected { background:var(--orbit-selection);border-color:var(--blue);box-shadow:var(--orbit-reflex); }
+@media(hover:hover) { .projects-page .project-command-card--button:hover { border-color:var(--blue);background:var(--orbit-glass); } }

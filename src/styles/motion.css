@@ -654,3 +654,5 @@
 @keyframes signature-scan {from{transform:translateX(-110%);}to{transform:translateX(400%);}}
 @keyframes signature-launch-exit {from{opacity:1;}to{opacity:0;}}
 @keyframes signature-transmission {from{opacity:.35;transform:translate3d(0,5px,0);}to{opacity:1;transform:none;}}
+
+@keyframes orbit-page-arrive { from { opacity:0;transform:translateY(7px); } to { opacity:1;transform:translateY(0); } }
