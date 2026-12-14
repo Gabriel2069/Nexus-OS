@@ -385,3 +385,17 @@
 .projects-page .project-command-card--button { border:1px solid var(--orbit-edge);border-radius:17px;background:var(--panel);padding:16px;transition:background 160ms var(--orbit-ease),border-color 160ms ease; }
 .projects-page .project-command-card--button.selected { background:var(--orbit-selection);border-color:var(--blue);box-shadow:var(--orbit-reflex); }
 @media(hover:hover) { .projects-page .project-command-card--button:hover { border-color:var(--blue);background:var(--orbit-glass); } }
+
+/* O03: alternative portfolio composition; selection remains the same inspector. */
+.orbit-portfolio-switch { display:flex;gap:3px;padding:3px;border-radius:12px;background:var(--panel);border:1px solid var(--orbit-edge); }
+.orbit-portfolio-switch button { padding:7px 12px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-size:12px;transition:background 160ms ease,color 160ms ease; }
+.orbit-portfolio-switch button[aria-pressed="true"] { background:var(--orbit-selection);color:var(--text);box-shadow:var(--orbit-reflex); }
+.projects-page .orbit-portfolio-grid { grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start; }
+.projects-page .project-workspace.has-inspector .orbit-portfolio-grid { grid-template-columns:1fr; }
+.orbit-portfolio-grid .project-command-card--button { grid-template-columns:minmax(0,1fr) 74px;grid-template-areas:"status lens" "copy lens" "next next" "footer footer";padding:17px;min-height:208px;background:radial-gradient(ellipse at 96% 0%,color-mix(in srgb,var(--blue) 10%,transparent),transparent 65%),var(--orbit-glass);box-shadow:var(--orbit-reflex); }
+.orbit-portfolio-grid .portfolio-index { display:none; }
+.orbit-portfolio-grid .project-command-card__top { flex-wrap:wrap; }
+.orbit-portfolio-grid .portfolio-project-copy h3 { font-size:20px;overflow-wrap:anywhere; }
+.orbit-portfolio-grid .portfolio-progress-lens { border-radius:50%;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--blue) 10%,transparent),transparent 70%); }
+.orbit-portfolio-grid .project-next-action { border-top:1px solid var(--hairline);padding-top:10px; }
+@media(max-width:680px) { .projects-page .orbit-portfolio-grid { grid-template-columns:1fr; } }

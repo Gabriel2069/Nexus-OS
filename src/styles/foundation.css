@@ -41,7 +41,7 @@
   --section-gap: clamp(12px, 1.2vw, 18px);
   --card-pad: clamp(14px, 1.25vw, 20px);
   --radius-card: 19px;
-  --orbit-glass: linear-gradient(135deg, color-mix(in srgb, var(--panel2) 58%, var(--panel)), var(--panel) 58%, color-mix(in srgb, var(--panel) 82%, var(--bg)));
+  --orbit-glass: linear-gradient(145deg, color-mix(in srgb, var(--panel2) 76%, var(--panel)), var(--panel) 48%, color-mix(in srgb, var(--panel2) 20%, var(--bg)));
   --orbit-edge: color-mix(in srgb, var(--blue) 27%, transparent);
   --orbit-reflex: inset 0 1px 0 var(--nx-glass-highlight);
   --orbit-selection: color-mix(in srgb, var(--blue) 21%, var(--panel));

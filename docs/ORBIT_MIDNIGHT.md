@@ -17,3 +17,7 @@ O app nativo é um cliente WebKit do serviço existente https://nexos.gtadeusz.w
 ## Crivo
 
 Verificação de regressão existente (npm run check), renderização desktop/mobile e fluxo de sessão; macOS: compilação, assinatura, DMG e teste de abertura. Não afirmar que estas provas passaram antes de consultar resultados.
+
+## O03 · Estações interativas
+
+Mapa de 24 horas com intervalos reais, faixas para simultaneidade e seleção acessível; portfólio alternável entre órbitas e lista, com o mesmo inspector; painel contextual recolhível em desktop com briefing calculado pelo motor local existente; núcleo com calibração finita e estados de escuta, fala e execução. Corrigido argumento isPlanar do gerador de ícone; testes de navegação atualizados para a UI direta e cor de abertura atual. Rodada anterior: check funcional aprovado, CI visual falhou em dois seletores/contrato de animação antigos e DMG falhou no gerador de ícone. Nova validação pendente. Sem alterações de dados ou produção.

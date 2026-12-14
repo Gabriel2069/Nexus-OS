@@ -1078,13 +1078,13 @@ html.nexus-standalone .topbar {
   .atlas-shell .topbar .command-search { display:flex;min-width:180px;max-width:360px; }
   .atlas-shell .topbar__context { flex:1;min-width:0; }
 }
-@media(min-width:1450px) {
- .orbit-workspace--context { display:grid;grid-template-columns:minmax(0,1fr) 282px;gap:14px;align-items:start;padding-right:14px; }
- .orbit-context-rail { display:flex;flex-direction:column;gap:15px;position:sticky;top:92px;max-height:calc(100dvh - 105px);overflow-y:auto;border:1px solid var(--orbit-edge);border-radius:23px;background:var(--orbit-glass);box-shadow:var(--orbit-reflex),0 10px 25px #0002;padding:15px;margin-top:22px; }
+@media(min-width:1260px) {
+ .orbit-workspace--context { display:grid;grid-template-columns:minmax(0,1fr) clamp(245px,20vw,300px);gap:14px;align-items:start;padding-right:14px; }
+ .orbit-context-rail { display:flex;flex-direction:column;gap:15px;position:sticky;top:92px;max-height:calc(100dvh - 105px);overflow-y:auto;border:1px solid var(--orbit-edge);border-radius:23px;background:var(--orbit-glass);box-shadow:var(--orbit-reflex),0 10px 25px #0002;padding:13px;margin-top:22px; }
 }
 .orbit-rail-hero { position:relative;text-align:center;padding:4px 0 13px;border-bottom:1px solid var(--hairline); }
-.orbit-rail-art { width:100%;height:160px;object-fit:contain;display:block; }
-.orbit-rail-hero h2 { font-size:27px;letter-spacing:.04em;margin:0;font-weight:650; }
+.orbit-rail-art { width:100%;height:146px;object-fit:contain;display:block; }
+.orbit-rail-hero h2 { font-size:24px;letter-spacing:-.04em;margin:0;font-weight:650; }
 .orbit-rail-hero p { margin:5px 0 12px;font-size:12px;color:var(--muted); }
 .orbit-rail-expand { position:absolute;top:0;right:0;display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--orbit-edge);border-radius:10px;color:var(--blue);background:var(--panel); }
 .orbit-rail-status { display:inline-flex;align-items:center;gap:6px;border:1px solid var(--orbit-edge);border-radius:99px;padding:5px 10px;font-size:11px;color:var(--muted); }
@@ -1102,3 +1102,27 @@ html.nexus-standalone .topbar {
 .orbit-sidebar .orbit-nav-item:active,.orbit-rail-row:active { transform:scale(.985); }
 @media(prefers-reduced-motion:reduce) { .orbit-sidebar .orbit-nav-item,.orbit-rail-row { transition:none;transform:none; } }
 @media(prefers-reduced-transparency:reduce) { .orbit-sidebar,.orbit-context-rail { background:var(--panel); } }
+
+/* O03: context instrument, adaptive dock and active surfaces. */
+.orbit-rail-top { display:flex;align-items:center;justify-content:space-between;padding:0 3px; }
+.orbit-rail-top > span { display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.16em;font-weight:650;color:var(--blue); }
+.orbit-rail-top .icon-button { width:30px;height:30px;min-height:30px; }
+.orbit-rail-hero { background:radial-gradient(ellipse at 50% 37%,color-mix(in srgb,var(--violet) 14%,transparent),transparent 66%); }
+.orbit-rail-section { padding:0 2px; }
+.orbit-rail-section h3 { text-transform:uppercase;letter-spacing:.09em;font-size:10px; }
+.orbit-rail-row { border:0;border-bottom:1px solid var(--hairline);border-radius:8px;background:transparent;min-height:37px; }
+.orbit-rail-row strong { font-size:17px;letter-spacing:-.04em; }
+.orbit-rail-recommendation { display:flex;align-items:center;text-align:left;gap:10px;padding:13px 11px;border:1px solid var(--orbit-edge);border-radius:14px;background:linear-gradient(135deg,var(--orbit-selection),var(--panel));color:var(--text); }
+.orbit-rail-recommendation svg { color:var(--blue);flex:none; }
+.orbit-rail-recommendation span { min-width:0;flex:1;display:grid;gap:6px; }
+.orbit-rail-recommendation small { color:var(--muted);font-size:10px; }
+.orbit-rail-recommendation strong { font-size:13px;overflow-wrap:anywhere; }
+.orbit-rail-toggle[aria-pressed="true"] { color:var(--blue);border-color:var(--orbit-edge);background:var(--orbit-selection); }
+@media(max-width:1259px) { .orbit-rail-toggle { display:none; } }
+@media(min-width:1260px) { .orbit-context-rail { animation:orbit-panel-dock 260ms var(--orbit-ease) both; } }
+@media(hover:hover) {
+ .orbit-rail-recommendation:hover { border-color:var(--blue);box-shadow:var(--orbit-reflex); }
+ .orbit-sidebar .orbit-core-entry:hover { border-color:var(--blue);background:var(--orbit-selection); }
+ .orbit-sidebar .orbit-nav-item:hover .nav-item__icon { background:color-mix(in srgb,var(--blue) 17%,transparent); }
+}
+@media(prefers-reduced-motion:reduce) { .orbit-context-rail { animation:none; } }

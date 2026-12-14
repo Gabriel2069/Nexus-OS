@@ -277,14 +277,14 @@ html[data-theme="light"] .atlas-sky-vignette{background:linear-gradient(90deg,#f
 @media(max-width:760px){.atlas-sky{width:140%;left:-40%;opacity:.73;}.atlas-sky-vignette{background:linear-gradient(90deg,#070a13bb,transparent),linear-gradient(0deg,#070a13d9,transparent 65%);}}
 
 .atlas-environment{background:linear-gradient(125deg,#0c101b,#101826 62%,#0c101b);}
-.atlas-sky{opacity:.88;}
+.atlas-sky{opacity:.72;}
 .atlas-sky-vignette{background:linear-gradient(90deg,#0c101b99,transparent 95%),linear-gradient(0deg,#0c101be8,transparent 60%);}
 html[data-theme="light"] .atlas-environment{background:linear-gradient(120deg,#f3f5f8,#e4eaf0);}
 html[data-theme="light"] .atlas-sky{opacity:.12;}
 html[data-theme="light"] .atlas-sky-vignette{background:linear-gradient(90deg,#f3f5f8bb,transparent 95%);}
 
 /* Adaptive orbital material: the same geometry, independently calibrated daylight/night pigments. */
-.atlas-environment{--sky-base:#0c101b;--sky-mid:#101826;--sky-edge:#06080d;--sky-stars:#e7f3ff;--sky-depth:#23354d;--sky-light:currentColor;}
+.atlas-environment{--sky-base:#0c101b;--sky-mid:#101826;--sky-edge:#06080d;--sky-stars:#d9e7fc;--sky-depth:#23354d;--sky-light:currentColor;}
 .atlas-environment[data-sky="time"]{--sky-depth:#244452;}
 .atlas-environment[data-sky="work"]{--sky-depth:#263a58;}
 .atlas-environment[data-sky="life"]{--sky-depth:#40324e;}
