@@ -74,3 +74,25 @@ test("audio tools use opt-in, bounded values, and actual readback",async t=>{
  assert.deepEqual(actions,[{kind:"volume",level:50}]);
  assert.equal((await call("/v1/audio/volume/50")).status,405);
 });
+test("Orbit inventory is opt-in, name-only, and launch rejects ambiguous or missing installations",async t=>{
+  const paths={click:["/Applications/MagicClick.app"],dock:["/Applications/DockDoor.app","/Users/test/Applications/DockDoor.app"],deck:[]};
+  const launches=[];
+  const findOrbit=async id=>paths[id];
+  const launchOrbit=async path=>launches.push(path);
+  const denied=await fixture(t,{findOrbit,launchOrbit});
+  assert.equal((await denied("/v1/orbit")).status,403);
+  const readOnly=await fixture(t,{allowOrbit:true,findOrbit,launchOrbit});
+  assert.equal((await readOnly("/v1/orbit/open/click",{method:"POST"})).status,403);
+  const call=await fixture(t,{allowOrbit:true,allowOpen:true,findOrbit,launchOrbit});
+  assert.equal((await call("/v1/orbit",{headers:{Authorization:"Bearer wrong"}})).status,401);
+  assert.equal((await call("/v1/orbit",{headers:{Origin:"https://evil.example"}})).status,403);
+  const data=await(await call("/v1/orbit")).json();
+  assert.deepEqual(data.apps,[{id:"click",state:"found"},{id:"dock",state:"multiple"},{id:"deck",state:"absent"}]);
+  assert.equal(JSON.stringify(data).includes("/Applications"),false);
+  assert.equal((await call("/v1/orbit/open/terminal",{method:"POST"})).status,404);
+  assert.equal((await call("/v1/orbit/open/click")).status,405);
+  assert.equal((await call("/v1/orbit/open/dock",{method:"POST"})).status,409);
+  assert.equal((await call("/v1/orbit/open/deck",{method:"POST"})).status,409);
+  assert.deepEqual(await(await call("/v1/orbit/open/click",{method:"POST"})).json(),{accepted:true,app:"click"});
+  assert.deepEqual(launches,["/Applications/MagicClick.app"]);
+});
