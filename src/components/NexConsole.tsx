@@ -403,7 +403,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
         </aside>
         <section className="nex-core-card" aria-label="Núcleo ORB" data-phase={phase}>
           {!compact && view==="stage" && <div className="orbit-stage-horizon" aria-hidden="true"><i/><i/><i/></div>}
-          {!compact && <div className="nex-reactor-index"><span>Núcleo</span><span>{state}</span></div>}
+          {!compact && <div className="nex-reactor-index"><span>Núcleo ORB</span><span className="orbit-core-mode">{nex.useAI?"IA opcional":"Modo local"}</span></div>}
           <div className="nex-stage-assembly">
           
           <NexOrbitalCore

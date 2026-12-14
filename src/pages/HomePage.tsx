@@ -199,7 +199,7 @@ export function HomePage() {
               </button>
             )}
           </div>
-          <div className="observatory-lens"><div className="orbit-dial-cradle"><DayCompass now={now} events={timedToday} /></div><div className="observatory-lens__caption"><span>Agenda de 24 horas</span><strong>{context.current ? "Compromisso" : "Janela de ação"}</strong></div></div>
+          <div className="observatory-lens"><div className="orbit-dial-cradle"><svg className="orbit-dial-base" viewBox="0 0 320 320" aria-hidden="true"><ellipse cx="160" cy="244" rx="148" ry="35" fill="none" stroke="currentColor" strokeOpacity=".17"/><ellipse cx="160" cy="244" rx="128" ry="24" fill="none" stroke="currentColor" strokeOpacity=".24"/></svg><DayCompass now={now} events={timedToday} /></div><button className="observatory-lens__caption orbit-dial-link" onClick={()=>navigate("/calendario")}><span>Agenda de 24 horas</span><strong>Consultar agenda <ArrowRight size={12}/></strong></button></div>
         </div>
         <footer className="now-stage__footer">
           <span>
@@ -213,7 +213,7 @@ export function HomePage() {
           <span>
             {workspace.journey
               ? `${workspace.journey.xp_earned} XP registrados hoje`
-              : "No seu ritmo"}
+              : "Progresso do dia indisponível"}
           </span>
         </footer>
       </section>

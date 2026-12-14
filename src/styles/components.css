@@ -8993,3 +8993,23 @@ html[data-theme="light"] .nex-cinematic{--hud-line:color-mix(in srgb,var(--blue)
 .atlas-shell .orbit-station-heading :is(.academic-hero__summary,.page-hero__badge){border:1px solid var(--orbit-edge);border-radius:13px;background:var(--orbit-face);padding:10px 12px;max-width:240px;min-width:0;}
 .atlas-shell .orbit-station-heading .academic-hero__summary strong{overflow-wrap:anywhere;}
 @media(max-width:760px){.atlas-shell .orbit-station-heading{grid-template-columns:74px minmax(0,1fr);min-height:0;gap:9px 12px;}.atlas-shell .orbit-station-heading .orbit-station-art{width:74px;}.atlas-shell .orbit-station-heading>:is(.academic-hero__summary,.page-hero__badge,.view-switcher,.orbital-heading__status){grid-column:2;justify-self:start;max-width:100%;}.atlas-shell .orbit-station-heading>button{white-space:normal;}}
+
+/* O14 · Orbital optical core. Phase is driven by existing assistant state, never simulated. */
+.nex-cinematic .orbit-core-instrument{opacity:.68;transition:color 180ms ease,opacity 180ms ease;}
+.nex-cinematic .orbit-core-beacons{opacity:.65;}
+.nex-cinematic .orbit-optical-art{filter:none;transition:transform 260ms var(--orbit-ease),opacity 180ms ease;}
+.nex-cinematic .orbit-optical-core[data-state="listening"] .orbit-optical-art{transform:scale(1.025);}
+.nex-cinematic .orbit-optical-core[data-state="speaking"] .orbit-optical-art{transform:scale(1.01);}
+.nex-cinematic .orbit-optical-core[data-state="thinking"] .orbit-optical-art{transform:scale(.985);opacity:.88;}
+.nex-cinematic .orbit-optical-core[data-state="acting"] .orbit-optical-art{transform:scale(1.015);}
+.nex-cinematic .orbit-optical-core:not([data-state="idle"]) .orbit-core-instrument{opacity:1;}
+.nex-cinematic .orbit-optical-signal{background:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 13%,transparent);}
+.nex-cinematic .orbit-optical-core[data-state="listening"] .orbit-optical-signal{background:var(--green);}
+.nex-cinematic .orbit-optical-core[data-state="speaking"] .orbit-optical-signal{background:var(--violet);}
+.nex-cinematic .orbit-optical-core[data-state="acting"] .orbit-optical-signal{background:var(--amber);}
+.nex-cinematic .orbit-core-mode{color:var(--muted);font-size:10px;padding:4px 7px;border:1px solid var(--orbit-edge);border-radius:7px;background:var(--orbit-face);}
+.atlas-shell .nex-cinematic .nex-workspace .nex-core-card,.orbit-modal-scope .nex-cinematic .nex-workspace .nex-core-card{background:radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--blue) 16%,transparent),transparent 63%) padding-box,var(--orbit-major-face) padding-box,var(--orbit-optical-rim) border-box;border:1px solid transparent;border-radius:24px;}
+.atlas-shell .nex-cinematic .nex-core-identity,.orbit-modal-scope .nex-cinematic .nex-core-identity{gap:4px;text-align:center;}
+.nex-cinematic .nex-phase-label{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:620;letter-spacing:0;}
+@media(prefers-reduced-motion:reduce){.nex-cinematic .orbit-optical-core[data-state] .orbit-optical-art{transform:none;transition:none;}.nex-cinematic .orbit-core-instrument{transition:none;}}
+@media(prefers-reduced-transparency:reduce){.atlas-shell .nex-cinematic .nex-workspace .nex-core-card,.orbit-modal-scope .nex-cinematic .nex-workspace .nex-core-card{background:var(--panel);border-color:var(--orbit-edge);}}

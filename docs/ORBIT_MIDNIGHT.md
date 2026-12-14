@@ -63,3 +63,7 @@ Base O11 64cef13, checks geral e visual aprovados. Corrige a fronteira dos porta
 ## O13 · Coesão artística das estações
 
 O12 3ecb700: checks geral, visual e macOS aprovados. Inspeção da prancha de 21 capturas desktop (run 49197669403, artifact 16711196734): entradas de estações sem elementos próprios, contraste de acabamento e nomenclatura antiga no tutorial. O13 estende a coleção de silhuetas ópticas originais a Estudos, Rotinas, Insights, Inbox, Missões, Planejamento, Tutorial, Revisão e cinco áreas contextuais; ilustrações são decorativas, não métricas. Cabeçalhos compactos, controles responsivos e texto de tutorial Orbit. Sem alterar contratos, serviços ou dados. CI e revisão renderizada O13 pendentes; publicação web não efetuada.
+
+## O14 · Núcleo e observatório
+
+Base O13 53f10ea, três pipelines aprovados. Inspeção de capturas Agora e ORB em claro/escuro, run 49198269466 artifact 16710548819: hero largo com área ociosa e operações abaixo da dobra, núcleo esférico simples. Refeito SVG ORB com casca óptica, reflexão, iluminação especular, faixa refrativa e órbitas dianteiras/traseiras, preservado caminho do asset em toda a família. Estado segue o processamento real, sem novos loops. Observatório reorganizado em duas colunas quando o container permite, operações compactas ao lado e atlas abaixo; botão de agenda no mostrador e validação de intervalos do relógio. Texto de estado evita redundância. Nenhuma alteração de serviços/dados. O14 requer CI e comparação renderizada; produção web não integrada.
