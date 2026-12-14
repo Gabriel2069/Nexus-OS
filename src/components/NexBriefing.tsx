@@ -28,17 +28,17 @@ export function NexBriefing({ disabled, run }: { disabled: boolean; run: (comman
   return (
     <section className="nex-briefing" aria-label="Briefing operacional">
       <div className="nex-briefing__heading">
-        <div><span className="eyebrow">Inteligência de contexto</span><strong>Panorama do dia</strong></div>
+        <div><span className="eyebrow">Contexto local</span><strong>Seu dia em perspectiva</strong></div>
         <button className="secondary-button" disabled={disabled} onClick={() => run("Resumo operacional")}>Abrir briefing <ArrowUpRight size={14} /></button>
       </div>
-      <div className="nex-briefing__grid">
+      <div className="orbit-briefing-stage"><div className="orbit-briefing-signal" aria-hidden="true"><svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="77" fill="none" stroke="var(--orbit-edge)" strokeDasharray="2 5"/><circle cx="90" cy="90" r="58" fill="none" stroke="var(--orbit-edge)"/>{[0,1,2,3].map(i=><g key={i} transform={"rotate("+(i*90+45)+" 90 90)"}><path d="M90 12V39" stroke="var(--blue)" strokeOpacity=".55"/><circle cx="90" cy="12" r="4" fill="var(--blue)"/></g>)}</svg><img src="/orb-optical.svg" alt=""/><span>Contexto local</span></div><div className="nex-briefing__grid">
         {entries.map(({ label, value, detail, command, Icon }) => (
           <button type="button" key={label} disabled={disabled} onClick={() => run(command)}>
-            <Icon size={17} aria-hidden="true" />
+            <span className="orbit-briefing-glyph"><Icon size={19} aria-hidden="true" strokeWidth={1.65}/></span>
             <span>{label}</span><strong>{value}</strong><small>{detail}</small>
           </button>
         ))}
-      </div>
+      </div></div>
       <button className="nex-briefing__next" type="button" disabled={disabled} onClick={() => run("Qual é meu próximo passo?")}>
         <Target size={20} aria-hidden="true" /><span><small>Próxima ação sugerida</small><strong>{briefing.next?.title ?? "Nenhuma missão disponível nos dados carregados"}</strong></span><ArrowUpRight size={17} />
       </button>

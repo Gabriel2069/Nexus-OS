@@ -283,7 +283,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
     <div className={`nex-console ${compact ? "nex-console--compact" : "nex-cinematic"}`} data-view={compact ? "cockpit" : view}>
       <header className="nex-heading">
         <div className="nex-heading__title">
-          <span className="eyebrow">Orbit / interface neural</span>
+          <span className="eyebrow">Assistente pessoal</span>
           <h1>ORB <span className="nex-title-sub">Centro de comando</span></h1>
         </div>
         <div className="nex-flight-clock">
@@ -402,6 +402,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
           </section>
         </aside>
         <section className="nex-core-card" aria-label="Núcleo ORB" data-phase={phase}>
+          {!compact && view==="stage" && <div className="orbit-stage-horizon" aria-hidden="true"><i/><i/><i/></div>}
           {!compact && <div className="nex-reactor-index"><span>Núcleo</span><span>{state}</span></div>}
           <div className="nex-stage-assembly">
           
@@ -432,7 +433,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
                   .filter(([, v]) => v)
                   .map(([name]) => name)
                   .join(" · ") || "IA desconectada · verifique conexões"
-              : "Conexão ainda não verificada"}
+              : "Conexões não verificadas"}
           </div>
           {compact && voiceControls}
         </section>

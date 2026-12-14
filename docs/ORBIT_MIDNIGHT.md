@@ -45,3 +45,7 @@ Capturas reais O07 consultadas: artifact 16709701646, run 49194059645. O07 check
 ## O09 · Instrumentos de dados
 
 Base O08 c352ce4, verificação geral e visual aprovadas. Implementados fluxo financeiro radial de entradas/saídas realizadas e trajetória acumulada em degraus, com seleção de dia e valores exatos em centavos; histórico de foco de sete dias e fita de sessões concluídas por dia de início, com seleção; rede de execução por vínculo real project_id, estados e abertura de missões, constelação com tamanho por prioridade. Gráficos refletem somente registros carregados (finanças até 120), não saldo bancário ou dependência inferida. Sem alterações de backend, persistência, serviços ou temporizadores. Nova CI e inspeção visual pendentes. Produção web não integrada nesta rodada.
+
+## O10 · Atlas temporal e contexto ORB
+
+Base O09 d907e37: verificação geral, visual e macOS concluídas com sucesso. O10 adiciona atlas de ocupação da semana selecionada com três períodos, seleção vinculada ao inspetor de dia e navegação semanal; cálculo reutiliza calendarCapacity e exclui opcionais/eventos longos, sem somar sobreposições. ORB ganha instrumento de contexto local com as quatro leituras existentes, ações em cápsulas ópticas e palco com geometria estática própria. Preservados comandos, consentimentos, temporizadores e contratos. Nenhuma pontuação de pressão inventada; porcentagens são tempo ocupado nos períodos explicitados. Sem novas consultas externas, permissões ou serviços. O10 requer verificação e inspeção renderizada; publicação web continua pendente.

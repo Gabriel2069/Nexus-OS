@@ -8903,3 +8903,30 @@ html[data-theme="light"] .nex-cinematic{--hud-line:color-mix(in srgb,var(--blue)
 .atlas-shell .nex-cinematic .nex-command-bay{padding:15px;gap:12px;}
 .atlas-shell .nex-cinematic .nex-command-bay .nex-compose textarea{background:color-mix(in srgb,var(--bg) 65%,var(--panel));border:1px solid var(--orbit-edge);box-shadow:inset 0 1px 4px #0002;}
 .atlas-shell .nex-cinematic .nex-bay-label{font-family:var(--nx-body);letter-spacing:0;text-transform:none;}
+
+/* O10 · operational context as a visual instrument, no synthetic readiness score. */
+.atlas-shell .nex-cinematic .nex-command-rail .nex-briefing{border:1px solid transparent;border-radius:21px;padding:16px;background:var(--orbit-major-face) padding-box,var(--orbit-optical-rim) border-box;box-shadow:var(--orbit-optical-shadow);}
+.atlas-shell .nex-cinematic .nex-briefing__heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.atlas-shell .nex-cinematic .nex-briefing__heading strong{font-size:22px;font-weight:620;}
+.orbit-briefing-stage{display:grid;grid-template-columns:minmax(120px,.7fr) minmax(0,1.7fr);align-items:center;gap:14px;}
+.orbit-briefing-signal{position:relative;aspect-ratio:1;width:min(100%,180px);justify-self:center;display:grid;place-items:center;isolation:isolate;background:radial-gradient(ellipse,color-mix(in srgb,var(--blue) 12%,transparent),transparent 70%);}
+.orbit-briefing-signal svg{position:absolute;inset:0;width:100%;height:100%;}
+.orbit-briefing-signal img{width:94%;height:auto;}
+.orbit-briefing-signal>span{position:absolute;bottom:0;color:var(--muted);font-size:10px;}
+.atlas-shell .nex-cinematic .orbit-briefing-stage .nex-briefing__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}
+.atlas-shell .nex-cinematic .orbit-briefing-stage .nex-briefing__grid button{display:grid;grid-template-columns:32px minmax(0,1fr);gap:5px 9px;align-items:center;text-align:left;padding:10px;border:1px solid transparent;border-radius:13px;background:var(--orbit-face) padding-box,var(--orbit-optical-rim) border-box;}
+.atlas-shell .nex-cinematic .orbit-briefing-glyph{grid-row:1/3;width:32px;height:32px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--orbit-edge);background:var(--orbit-major-face);color:var(--blue);}
+.atlas-shell .nex-cinematic .orbit-briefing-stage .nex-briefing__grid button>strong{grid-column:2;font-size:23px;letter-spacing:-.035em;font-weight:620;}
+.atlas-shell .nex-cinematic .orbit-briefing-stage .nex-briefing__grid button>small{grid-column:1/-1;font-size:11px;}
+.atlas-shell .nex-cinematic .orbit-briefing-stage .nex-briefing__grid button:hover:not(:disabled){border-color:var(--blue);background:var(--orbit-selection);}
+.atlas-shell .nex-cinematic .nex-briefing__next{border:1px solid transparent;border-radius:15px;background:linear-gradient(145deg,var(--orbit-selection),var(--panel)) padding-box,var(--orbit-optical-selected-rim) border-box;padding:12px;}
+.atlas-shell .nex-command-bay .nex-flight-deck__grid{gap:7px;}
+.atlas-shell .nex-command-bay .nex-flight-deck__grid button:nth-child(n){border:1px solid transparent;background:var(--orbit-face) padding-box,var(--orbit-optical-rim) border-box;border-radius:12px;padding:8px;min-height:50px;}
+.orbit-command-glyph{display:grid;place-items:center;width:30px;height:30px;flex:none;background:var(--orbit-major-face);border:1px solid var(--orbit-edge);border-radius:9px;box-shadow:inset 0 1px var(--nx-glass-highlight);}
+.atlas-shell .nex-command-bay .nex-flight-deck__grid button:hover:not(:disabled){border-color:var(--blue);background:var(--orbit-selection);}
+.orbit-stage-horizon{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;isolation:isolate;}
+.orbit-stage-horizon i{position:absolute;width:130%;height:65%;border:1px solid color-mix(in srgb,var(--blue) 17%,transparent);border-radius:50%;left:-15%;top:24%;transform:rotate(-22deg);}
+.orbit-stage-horizon i:nth-child(2){transform:rotate(23deg);border-color:color-mix(in srgb,var(--violet) 16%,transparent);}
+.orbit-stage-horizon i:nth-child(3){transform:rotate(-22deg) scale(.81);}
+.atlas-shell .nex-cinematic[data-view="stage"] .nex-core-card{background:radial-gradient(ellipse at 50% 42%,color-mix(in srgb,var(--violet) 21%,transparent),transparent 62%) padding-box,var(--orbit-major-face) padding-box,var(--orbit-optical-rim) border-box;}
+@container(max-width:640px){.orbit-briefing-stage{grid-template-columns:1fr;}.orbit-briefing-signal{width:125px;}.atlas-shell .nex-command-bay .nex-flight-deck__grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
