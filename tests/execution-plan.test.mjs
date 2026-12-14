@@ -545,3 +545,30 @@ test("A30 knowledge notes preserve stable links, backlinks, validation and non-d
   assert.throws(()=>parseNotes(serializeNotes([a,a])));
   assert.deepEqual(mergeNotes([a],[{...a,title:"Replacement"},b]),{notes:[a,b],added:1,skipped:1});
 });
+test("A31 observation uses completed equal civil periods, excludes today and separates missing project links", async()=>{
+  const {observationReport}=await import("../src/lib/observation-report.ts");
+  const session=(id,date,actual,mission_id=null,extra={})=>({id,started_at:date,status:"completed",actual_minutes:actual,planned_minutes:30,mission_id,distraction_count:0,...extra});
+  const w=workspace({
+    missions:[mission("m",{project_id:"p"})],projects:[{id:"p",name:"Projeto"}],
+    focusSessions:[session("a","2026-12-13T20:00:00Z",40,"m"),session("b","2026-12-12T20:00:00Z",20,"missing"),
+      session("c","2026-12-06T20:00:00Z",30),session("today","2026-12-14T03:00:00Z",100),
+      session("bad","2026-12-13T20:00:00Z",null),session("cancel","2026-12-13T20:00:00Z",100,null,{status:"cancelled"})],
+    activity:[{id:"e",created_at:"2026-12-13T20:00:00Z",event_type:"mission.completed",xp_delta:60}],
+    dailyCheckins:[{id:"k",checkin_date:"2026-12-13",energy:7},{id:"j",checkin_date:"2026-12-11",energy:4}],
+  });
+  const r=observationReport(w,7,"2026-12-14");
+  assert.equal(r.currentDays[0].key,"2026-12-07");
+  assert.equal(r.previousDays[0].key,"2026-11-30");
+  assert.equal(r.current.minutes,60);
+  assert.equal(r.previous.minutes,30);
+  assert.equal(r.current.actualComparable,60);
+  assert.equal(r.current.planned,60);
+  assert.equal(r.current.missions,1);
+  assert.equal(r.current.xp,60);
+  assert.equal(r.current.energyDays,2);
+  assert.equal(r.current.pairs,1);
+  assert.equal(r.current.energyFocus,null);
+  assert.equal(r.invalidFocus,1);
+  assert.deepEqual(r.groups.map(g=>[g.id,g.minutes]),[["project:p",40],["missingMission",20]]);
+  assert.equal(observationReport({...w,focusSessions:Array.from({length:120},(_,i)=>session(String(i),"2026-12-13T20:00:00Z",1))},7,"2026-12-14").focusMayBePartial,true);
+});
