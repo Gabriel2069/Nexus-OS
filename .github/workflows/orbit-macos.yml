@@ -1,4 +1,4 @@
-name: Orbit · candidate macOS
+name: Orbit · macOS distribution
 on:
   push:
     branches: [orbit/midnight-system]
@@ -22,6 +22,8 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm run check
   macos:
+    permissions:
+      contents: write
     needs: web-check
     if: github.event.repository.private == false
     runs-on: macos-15-intel
@@ -34,7 +36,40 @@ jobs:
         with:
           name: Orbit-macOS-candidate
           path: |
-            build/orbit-macos/Orbit-*-candidate.dmg
+            build/orbit-macos/Orbit-*.dmg
+            build/orbit-macos/Orbit-*.zip
             build/orbit-macos/SHA256SUMS.txt
           retention-days: 7
           if-no-files-found: error
+      - name: Publish verified native version
+        if: github.ref == 'refs/heads/orbit/midnight-system'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION="$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' desktop/macos/Info.plist)"
+          TAG="v$VERSION"
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          if gh release view "$TAG" --json isDraft --jq '.isDraft' > /tmp/orbit-draft; then
+            if [[ "$(cat /tmp/orbit-draft)" == false ]]; then
+              echo "Already published; bump native version for a new release."
+              exit 0
+            fi
+            [[ "$(gh release view "$TAG" --json targetCommitish --jq '.targetCommitish')" == "$GITHUB_SHA" ]]
+          else
+            gh release create "$TAG" --draft --target "$GITHUB_SHA" --title "Orbit $VERSION · macOS" --notes "Cliente macOS universal; assinatura ad hoc, sem notarização. Atualizador integrado; site e dados permanecem no serviço existente. O frontend de produção tem ciclo separado."
+          fi
+          cd build/orbit-macos
+          shasum -a 256 -c SHA256SUMS.txt
+          for file in "Orbit-$VERSION.dmg" "Orbit-$VERSION.zip" SHA256SUMS.txt; do
+            gh release upload "$TAG" "$file" --clobber
+          done
+          gh release view "$TAG" --json databaseId --jq '.databaseId' > /tmp/orbit-release-id
+          gh api "repos/$GITHUB_REPOSITORY/releases/$(cat /tmp/orbit-release-id)" > /tmp/orbit-release.json
+          for file in "Orbit-$VERSION.dmg" "Orbit-$VERSION.zip" SHA256SUMS.txt; do
+            digest="sha256:$(shasum -a 256 "$file" | cut -d' ' -f1)"
+            size="$(wc -c < "$file" | tr -d '[:space:]')"
+            jq -e --arg name "$file" --arg digest "$digest" --argjson size "$size" 'any(.assets[]; .name == $name and .state == "uploaded" and .digest == $digest and .size == $size)' /tmp/orbit-release.json >/dev/null
+          done
+          gh release edit "$TAG" --draft=false --latest

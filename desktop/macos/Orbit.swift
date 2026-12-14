@@ -2,7 +2,8 @@ import AppKit
 import WebKit
 
 // Orbit uses the existing HTTPS origin; no local server, credentials or privileged bridge.
-final class OrbitDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDelegate {
+@MainActor
+final class OrbitDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDelegate, NSMenuDelegate {
     private let home = URL(string: "https://nexos.gtadeusz.workers.dev/")!
     private var window: NSWindow!
     private var web: WKWebView!
@@ -63,6 +64,7 @@ final class OrbitDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate
         window.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
         reloadHome()
+        OrbitUpdater.shared.start()
     }
 
     private func installMenu() {
@@ -71,7 +73,16 @@ final class OrbitDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate
         main.addItem(appItem)
         let app = NSMenu(title: "Orbit")
         appItem.submenu = app
+        app.delegate = self
         app.addItem(withTitle: "Sobre o Orbit", action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
+        app.addItem(.separator())
+        let update = app.addItem(withTitle: "Buscar atualizações…", action: #selector(checkUpdates), keyEquivalent: "")
+        update.target = self
+        update.image = NSImage(systemSymbolName: "arrow.triangle.2.circlepath", accessibilityDescription: nil)
+        let automatic = app.addItem(withTitle: "Buscar atualizações automaticamente", action: #selector(toggleUpdates), keyEquivalent: "")
+        automatic.target = self
+        automatic.tag = 803
+        automatic.image = NSImage(systemSymbolName: "clock.arrow.circlepath", accessibilityDescription: nil)
         app.addItem(.separator())
         let browser = app.addItem(withTitle: "Abrir no navegador", action: #selector(openBrowser), keyEquivalent: "")
         browser.target = self
@@ -87,6 +98,12 @@ final class OrbitDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate
         back.target = self
         NSApp.mainMenu = main
     }
+
+    func menuNeedsUpdate(_ menu: NSMenu) {
+        menu.item(withTag: 803)?.state = OrbitUpdater.shared.automatic ? .on : .off
+    }
+    @objc private func checkUpdates() { OrbitUpdater.shared.check(manual: true) }
+    @objc private func toggleUpdates() { OrbitUpdater.shared.toggleAutomatic() }
 
     @objc private func reloadHome() { showLoading(); web.load(URLRequest(url: home)) }
     @objc private func reloadPage() { if web.url == nil { reloadHome() } else { showLoading(); web.reload() } }
@@ -127,8 +144,13 @@ final class OrbitDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
 }
 
-let app = NSApplication.shared
-let delegate = OrbitDelegate()
-app.delegate = delegate
-app.setActivationPolicy(.regular)
-app.run()
+@main
+struct OrbitMain {
+    @MainActor static func main() {
+        let app = NSApplication.shared
+        let delegate = OrbitDelegate()
+        app.delegate = delegate
+        app.setActivationPolicy(.regular)
+        app.run()
+    }
+}
