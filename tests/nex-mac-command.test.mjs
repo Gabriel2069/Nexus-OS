@@ -29,3 +29,11 @@ test("Mac audio commands cannot carry script or out-of-range input",()=>{
  assert.equal(parseMacCommand("Volume do Mac para 101%"),null);
  assert.equal(parseMacCommand("Volume do Mac para 50; do shell script"),null);
 });
+test("Orbit commands are exact local requests",()=>{
+  assert.deepEqual(parseMacCommand("Estado do Orbit"),{kind:"orbit"});
+  assert.deepEqual(parseMacCommand("Abra o Orbit Click"),{kind:"orbitOpen",app:"click"});
+  assert.deepEqual(parseMacCommand("Abrir Orbit Dock"),{kind:"orbitOpen",app:"dock"});
+  assert.deepEqual(parseMacCommand("Abra Orbit Deck"),{kind:"orbitOpen",app:"deck"});
+  assert.equal(parseMacCommand("Abra Orbit Click; terminal"),null);
+  assert.equal(parseMacCommand("Abra Orbit Clean"),null);
+});
