@@ -56,3 +56,24 @@ A07 — feat/a07-workspace-motion, base main 856f3d3 (PR #34 integrada). Organiz
 A08 — feat/a08-connected-execution, base main 6bc094eb1ebdf7b8b7820c5b6a438191bb05e2af (PR #35 integrada). Conecta Planejamento/Hoje/N.E.X com Missões, Projetos, Entrada e Foco; expande consultas e propostas locais, sem novo backend ou permissões. [Revisão](design/A08_REVIEW.md); PR, CI e publicação correntes no issue #18. Não reintroduz branches antigas nem encerra B01/B02/I01.
 
 A09 — feat/a09-final-craft, base main 492411125d6a981d256c7130deffcf9b0b84feca (PR #36 integrada). Última rodada: menu móvel, resposta óptica, biblioteca de comandos e rotina exata; sem novo backend, SQL ou scope. [Revisão](design/A09_REVIEW.md); execução/CI/publicação no issue #18.
+
+## Consolidação A20–A33 · 13/12/2026 (São Paulo)
+
+Base main imutável durante a revisão: `b4df60b95aea1fdca6767424f60db24cd0eb16d0`. A comparação da A32 `b1f1ff63e97d6d13b03fd6a1f48ee01a77639078` mostrou 82 commits à frente, zero atrás, 66 arquivos; a cadeia #43–#54 é ancestral da mesma entrega, não doze versões concorrentes. A #54 passa a ser a candidata acumulada sobre main. PRs #43–#53 e suas branches ficam preservadas, sem merge independente; não fechar nem apagar antes de decisão de integração.
+
+| Escopo | PR histórica | Head com verificações aprovadas |
+| --- | --- | --- |
+| A20–A21 | #43 | `3dac97f483a46f6ff3a83c1be4a4b74338827631` |
+| A22 | #44 | `57b8ed4cf3bc1c692b9c429e8cbf235bcd57ac9f` |
+| A23 | #45 | `feb2c7de6b2c79f870b7a12f261967387f52b439` |
+| A24 | #46 | `05ee69c229ce4b388542e530c79490e1e85cf8a2` |
+| A25 | #47 | `665a46e5fcefb04d2fa91cb359cd578321f698c1` |
+| A26 | #48 | `8093f75bf5dcf04baddaa6b092023749c2f23d4a` |
+| A27 | #49 | `3505bc2bf77aa066c8d009d539f16f8af6be1103` |
+| A28 | #50 | `e2001e47a8904fa205a6b3ebcdf794d69fdfc5a6` |
+| A29 | #51 | `69fe781ce6501a9d46b429653a02b4575a796944` |
+| A30 | #52 | `d396d5bfff9b1bab6ade5b0fde7fff6f5a8aced3` |
+| A31 | #53 | `13d9643d38ebae01b7ec62697895618e6cdbf4c0` |
+| A32 | #54 | `b1f1ff63e97d6d13b03fd6a1f48ee01a77639078` |
+
+Verificações de A32: [verify](https://github.com/Gabriel2069/Nexus-OS/actions/runs/49186076419/job/151309929803), [demo-browser](https://github.com/Gabriel2069/Nexus-OS/actions/runs/49186076383/job/151309929477), [Workers](https://github.com/Gabriel2069/Nexus-OS/runs/151310457078). A33 adiciona descoberta de comandos Mac/Orbit, confirmação exclusiva e fluxos de navegador no modo demo isolado para Recall e Acervo. Novo head requer checks próprios. Não certifica comportamento autenticado, cotas de contas externas, OAuth real, sincronização, Mac físico, identidade de binários, nem operação concorrente de resgate. Nenhuma alteração de banco ou dependência no lote. B01/I01/R01 e aceite físico continuam abertos; merge/publicação dependem de autorização explícita.
