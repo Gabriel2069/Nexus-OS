@@ -14,6 +14,9 @@ export function OrbitStationArt({station}:{station:Station}){
       <radialGradient id={u+"lens"} cx=".3" cy=".19" r=".86"><stop stopColor="#dceaff"/><stop offset=".15" stopColor={tint}/><stop offset=".4" stopColor="#425b85"/><stop offset=".75" stopColor="#172438"/><stop offset="1" stopColor="#7796bc"/></radialGradient>
     </defs>
     <ellipse cx="110" cy="78" rx="106" ry="74" fill={g("halo")}/>
+    <ellipse cx="110" cy="126" rx="73" ry="13" fill="#060b15" opacity=".2"/>
+    <path d="M31 121Q110 146 190 121" fill="none" stroke={tint} strokeOpacity=".15" strokeWidth=".9"/>
+    <path d="M23 84V73H34M186 73H197V84" fill="none" stroke={tint} strokeOpacity=".28" strokeWidth=".9"/>
     <g fill="none" stroke={tint} strokeOpacity=".22"><ellipse cx="110" cy="92" rx="97" ry="32" transform="rotate(-18 110 92)"/><ellipse cx="110" cy="92" rx="84" ry="25" transform="rotate(-18 110 92)"/></g>
     {station==="calendar"&&<g transform="translate(38 18) rotate(-7 72 59)">
       <rect x="9" y="10" width="135" height="112" rx="20" fill="#080e18" stroke={g("metal")} strokeOpacity=".5"/>

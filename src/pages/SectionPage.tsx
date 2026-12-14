@@ -363,9 +363,9 @@ function buildContext(
             : energy >= 8
               ? "Energia alta, mas não precisa preencher todos os espaços"
               : `Energia ${energy}/10: siga o ritmo já planejado`
-          : "Faça um check-in curto para o Nexus ajustar o ritmo",
+          : "Faça um check-in curto para o Orbit ajustar o ritmo",
       detail:
-        "Bem-estar aqui é contexto para decidir carga, treino e descanso. O Nexus não transforma saúde em cobrança nem cria compensações quando um dia sai do plano.",
+        "Bem-estar aqui é contexto para decidir carga, treino e descanso. O Orbit não transforma saúde em cobrança nem cria compensações quando um dia sai do plano.",
       primaryLabel: "Check-in de hoje",
       primaryAction: () => navigate("/hoje"),
       metrics: [
@@ -434,7 +434,7 @@ function buildContext(
           ? `${noted.length} notas em ações para consultar`
           : "Suas referências começam pelo contexto que você guarda",
         detail:
-          "Esta consulta reúne notas em missões e aprendizados das revisões carregadas. Livros e arquivos ainda não têm cadastro próprio no NexOS.",
+          "Esta consulta reúne notas em missões e aprendizados das revisões carregadas. Livros e arquivos ainda não têm cadastro próprio no Orbit.",
         primaryLabel: "Capturar referência",
         primaryAction: () => emitUI("quickAdd", { type: "inbox" }),
         metrics: [
