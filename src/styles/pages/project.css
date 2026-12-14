@@ -399,3 +399,35 @@
 .orbit-portfolio-grid .portfolio-progress-lens { border-radius:50%;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--blue) 10%,transparent),transparent 70%); }
 .orbit-portfolio-grid .project-next-action { border-top:1px solid var(--hairline);padding-top:10px; }
 @media(max-width:680px) { .projects-page .orbit-portfolio-grid { grid-template-columns:1fr; } }
+
+/* O04 · actual spatial visualization. Position is categorical layout, not a risk score. */
+.orbit-portfolio-map { display:grid;gap:16px;padding:clamp(16px,2.2vw,24px);border:1px solid transparent;border-radius:25px;background:var(--orbit-major-face) padding-box,var(--orbit-optical-rim) border-box;box-shadow:var(--orbit-optical-shadow);min-width:0; }
+.orbit-portfolio-map header { display:flex;align-items:center;justify-content:space-between;gap:10px; }
+.orbit-portfolio-map header .eyebrow { display:flex;align-items:center;gap:6px;color:var(--blue); }
+.orbit-portfolio-map h2 { font-weight:620;letter-spacing:-.04em;margin:4px 0;font-size:23px; }
+.orbit-map-count { font-size:12px;color:var(--muted);border:1px solid var(--orbit-edge);border-radius:999px;padding:6px 10px; }
+.orbit-map-layout { display:grid;grid-template-columns:minmax(180px,1.1fr) minmax(160px,.9fr);align-items:center;gap:16px; }
+.orbit-project-field { width:min(100%,380px);aspect-ratio:1;position:relative;isolation:isolate;justify-self:center;border-radius:50%;background:radial-gradient(ellipse at 50% 42%,color-mix(in srgb,var(--blue) 13%,transparent),transparent 69%); }
+.orbit-map-geometry { position:absolute;inset:0;width:100%;height:100%;stroke:var(--blue);stroke-opacity:.3;fill:none; }
+.orbit-project-field-center { position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:24%;aspect-ratio:1;border-radius:50%;display:grid;align-content:center;justify-items:center;border:1px solid var(--orbit-edge);background:var(--orbit-major-face);box-shadow:var(--orbit-optical-shadow); }
+.orbit-project-field-center strong { font-size:clamp(20px,3vw,34px);line-height:1;letter-spacing:-.06em; }
+.orbit-project-field-center small { font-size:10px;color:var(--muted); }
+.orbit-project-node { position:absolute;transform:translate(-50%,-50%);width:clamp(34px,4vw,48px);aspect-ratio:1;display:grid;place-items:center;border:1px solid transparent;border-radius:50%;background:var(--orbit-face) padding-box,var(--orbit-optical-rim) border-box;padding:0;box-shadow:var(--orbit-optical-shadow);transition:box-shadow 160ms ease,border-color 160ms ease; }
+.orbit-project-node svg { position:absolute;inset:0;width:100%;height:100%;fill:none; }
+.orbit-project-node span { font-size:12px;font-weight:650;font-variant-numeric:tabular-nums; }
+.orbit-project-node span small { font-size:8px; }
+.orbit-project-node[aria-pressed="true"] { border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 22%,transparent);z-index:2; }
+.orbit-map-index { min-width:0;display:grid;gap:3px;max-height:350px;overflow-y:auto; }
+.orbit-map-index>button { display:flex;align-items:center;gap:9px;min-height:38px;padding:7px 9px;text-align:left;border:1px solid transparent;border-bottom-color:var(--hairline);border-radius:9px;background:transparent;color:var(--text); }
+.orbit-map-index>button>span { display:grid;gap:2px;flex:1;min-width:0;overflow-wrap:anywhere;font-size:12px;font-weight:550; }
+.orbit-map-index>button small { font-size:10px;color:var(--muted);font-weight:400; }
+.orbit-map-index>button i { width:7px;height:7px;border-radius:50%;flex:none; }
+.orbit-map-index>button svg { color:var(--muted);flex:none; }
+.orbit-map-index>button[aria-pressed="true"] { border-color:var(--orbit-edge);background:var(--orbit-selection); }
+.orbit-map-index p { color:var(--muted);font-size:12px; }
+.orbit-portfolio-map footer { display:flex;align-items:center;gap:9px;flex-wrap:wrap;border-top:1px solid var(--hairline);padding-top:12px;font-size:12px;color:var(--muted); }
+.orbit-portfolio-map footer strong { flex:1;color:var(--text); }
+@media(hover:hover){.orbit-project-node:hover:not(:disabled){border-color:var(--blue);}.orbit-map-index>button:hover:not(:disabled){background:var(--orbit-hover-gloss);}}
+.orbit-project-node:focus-visible,.orbit-map-index>button:focus-visible{outline:2px solid var(--blue);outline-offset:2px;}
+@media(max-width:780px){.orbit-map-layout{grid-template-columns:minmax(0,1fr);}.orbit-map-index{max-height:220px;}.orbit-project-field{max-width:300px;}.orbit-project-node{width:34px;}}
+@media(prefers-reduced-motion:reduce){.orbit-project-node{transition:none;}}

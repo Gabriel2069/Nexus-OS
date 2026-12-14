@@ -19,8 +19,8 @@ export function Sidebar({ pathname, collapsed, onToggle }: SidebarProps) {
           {group.items.filter(item => item.path !== "/nex").map(item => {
             const selected = isCurrentDestination(item.path, pathname);
             const Icon = item.icon;
-            return <button key={item.path} className={"nav-item orbit-nav-item" + (selected ? " nav-item--active" : "")} onClick={() => navigate(item.path)} title={item.label} aria-label={item.label} aria-current={selected ? "page" : undefined}>
-              <span className="nav-item__icon"><Icon size={17} /></span>
+            return <button key={item.path} className={"nav-item orbit-nav-item" + (selected ? " nav-item--active" : "")} onClick={() => navigate(item.path)} data-tone={item.tone} title={item.label} aria-label={item.label} aria-current={selected ? "page" : undefined}>
+              <span className="nav-item__icon"><Icon size={17} strokeWidth={1.7} /></span>
               {!collapsed && <span className="orbit-nav-copy">{item.shortLabel ?? item.label}</span>}
               {selected && <i className="orbit-nav-selection" aria-hidden="true" />}
             </button>;

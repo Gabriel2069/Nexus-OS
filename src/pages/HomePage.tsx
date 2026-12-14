@@ -127,7 +127,7 @@ export function HomePage() {
     <div className="page-stack now-page">
       <header className="now-heading">
         <div>
-          <span className="eyebrow">Seu centro de comando</span>
+          <span className="eyebrow orbit-home-kicker"><Orbit size={14}/> Centro de comando</span>
           <h1>
             <StellarSpark />
             {greeting}
@@ -199,7 +199,7 @@ export function HomePage() {
               </button>
             )}
           </div>
-          <div className="observatory-lens"><DayCompass now={now} events={timedToday} /><div className="observatory-lens__caption"><span>TRAJETÓRIA / 24H</span><strong>{context.current ? "Compromisso" : "Janela de ação"}</strong></div></div>
+          <div className="observatory-lens"><div className="orbit-dial-cradle"><DayCompass now={now} events={timedToday} /></div><div className="observatory-lens__caption"><span>TRAJETÓRIA / 24H</span><strong>{context.current ? "Compromisso" : "Janela de ação"}</strong></div></div>
         </div>
         <footer className="now-stage__footer">
           <span>
@@ -526,7 +526,7 @@ export function HomePage() {
         >
           <p className="panel-copy">
             {context.later?.detail ??
-              "Volte quando este momento terminar. O NexOS organiza o que vem depois."}
+              "Volte quando este momento terminar. O Orbit organiza o que vem depois."}
           </p>
         </SurfaceCard>
         <SurfaceCard

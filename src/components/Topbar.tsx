@@ -1,5 +1,6 @@
 import {
   Brain,
+  Compass,
   PanelRight,
   Bell,
   Command,
@@ -35,9 +36,9 @@ export function Topbar({ pathname, railOpen, onToggleRail }: TopbarProps) {
       const item = group.items.find((candidate) =>
         isCurrentDestination(candidate.path, pathname),
       );
-      if (item) return { group: group.label, label: item.label };
+      if (item) return { group: group.label, label: item.label, Icon:item.icon };
     }
-    return { group: "Orbit", label: "Sistema" };
+    return { group: "Orbit", label: "Sistema", Icon:Compass };
   }, [pathname]);
   useEffect(() => {
     const handler = (event: Event) => {
@@ -69,8 +70,8 @@ export function Topbar({ pathname, railOpen, onToggleRail }: TopbarProps) {
           aria-label="Local atual"
           data-motion="route-context"
         >
-          <span className="atlas-route-emblem" aria-hidden="true">{flightSector(pathname)[0]}</span>
-          <div className="atlas-route-copy"><small>{route.group} / {flightSector(pathname)[1]}</small>
+          <span className="atlas-route-emblem" aria-hidden="true"><route.Icon size={21} strokeWidth={1.6}/></span>
+          <div className="atlas-route-copy"><small>{route.group}</small>
           <strong key={route.label} className="route-label-enter">{route.label}</strong></div>
         </div>
         <button

@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { SurfaceCard } from "../components/SurfaceCard";
+import { OrbitPortfolioMap } from "../components/OrbitPortfolioMap";
 import { useNexus } from "../context/NexusContext";
 import { emitUI, UI_EVENTS } from "../lib/ui-events";
 import { useLocation, navigate } from "../lib/router";
@@ -231,7 +232,7 @@ export function ProjectsPage() {
     <div className="page-stack projects-page projects-page--consultable">
       <section className="orbital-heading">
         <div>
-          <span className="eyebrow">Resultados maiores</span>
+          <span className="eyebrow">Portfólio</span>
           <h1>
             Projetos
             <StellarSpark />
@@ -372,6 +373,7 @@ export function ProjectsPage() {
       </section>
 
       </section>
+      {portfolioView==="orbit" && <OrbitPortfolioMap projects={portfolio} selectedId={selectedId} onSelect={inspect} disabled={Boolean(busy)||creating}/>}
       <section
         className={`project-workspace ${selected ? "has-inspector" : ""}`}
       >
