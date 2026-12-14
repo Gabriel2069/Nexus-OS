@@ -1,3 +1,4 @@
+import { OrbitProjectRelations } from "../components/OrbitProjectRelations";
 import { OrbitStationArt } from "../components/OrbitStationArt";
 import { useEntityDraft, useNavigation } from "../context/NavigationContext";
 import { PageLoading } from "../components/PageLoading";
@@ -315,6 +316,7 @@ export function ProjectsPage() {
 
       </section>
       {portfolioView==="orbit" && <OrbitPortfolioMap projects={portfolio} selectedId={selectedId} onSelect={inspect} disabled={Boolean(busy)||creating}/>}
+      {selected && <OrbitProjectRelations project={selected} missions={workspace.missions}/> }
       <section className="portfolio-constellation" aria-label="Mapa do portfólio">
         <div className="portfolio-constellation__summary"><span className="eyebrow">Visão global</span><strong>{workspace.projects.length}</strong><span>Projetos registrados</span><button className="text-button" onClick={()=>{setPortfolioStatus("all");setMissingDirection(false);setQuery("");}}>Ver todos <ArrowRight size={14}/></button></div>
         <div className="portfolio-constellation__orbit"><svg viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="82" fill="none" stroke="var(--hairline)" strokeDasharray="1 5"/><circle cx="90" cy="90" r="66" fill="none" stroke="var(--hairline)" strokeWidth="10"/>{projectStates.map(({status,count},i)=>{const total=workspace.projects.length;const start=projectStates.slice(0,i).reduce((sum,s)=>sum+s.count,0);return count>0&&total>0?<circle key={status} cx="90" cy="90" r="66" fill="none" stroke={["var(--muted)","var(--cyan)","var(--amber)","var(--green)","var(--violet)"][i]} strokeWidth="10" pathLength="100" strokeDasharray={`${count/total*100} 100`} strokeDashoffset={-start/total*100} transform="rotate(-90 90 90)"/>:null;})}</svg><div><strong>{active.length}</strong><small>EM ABERTO</small></div></div>

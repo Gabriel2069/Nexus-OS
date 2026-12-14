@@ -41,3 +41,7 @@ Inspeção real de seis capturas desktop de f9b1029 (artifact 16708589463, run 4
 ## O08 · Instrumentos e composição funcional
 
 Capturas reais O07 consultadas: artifact 16709701646, run 49194059645. O07 check geral aprovado; confirmou relógio legível e cabeçalhos autorais. Identificados foco com controles abaixo da dobra e cockpit ORB comprimido em três colunas. O08 introduz mostrador SVG óptico de progresso real (sem relógio adicional), controles do foco ao lado em desktop e abaixo em mobile; ORB em duas colunas com conversa ampliada e instrumentos secundários, mantendo comandos/voz/contexto e consentimentos; mapa interativo de projetos sobe antes dos indicadores gerais. Não altera backend, persistência, temporizador ou integrações. Validação O08 pendente, produção ainda não integrada.
+
+## O09 · Instrumentos de dados
+
+Base O08 c352ce4, verificação geral e visual aprovadas. Implementados fluxo financeiro radial de entradas/saídas realizadas e trajetória acumulada em degraus, com seleção de dia e valores exatos em centavos; histórico de foco de sete dias e fita de sessões concluídas por dia de início, com seleção; rede de execução por vínculo real project_id, estados e abertura de missões, constelação com tamanho por prioridade. Gráficos refletem somente registros carregados (finanças até 120), não saldo bancário ou dependência inferida. Sem alterações de backend, persistência, serviços ou temporizadores. Nova CI e inspeção visual pendentes. Produção web não integrada nesta rodada.

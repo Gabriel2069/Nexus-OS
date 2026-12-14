@@ -1,3 +1,4 @@
+import { OrbitFocusHistory } from "../components/OrbitFocusHistory";
 import { OrbitFocusDial } from "../components/OrbitFocusDial";
 import { OrbitStationArt } from "../components/OrbitStationArt";
 import { PageLoading } from "../components/PageLoading";
@@ -343,6 +344,7 @@ export function FocusPage() {
           </div>
           </div>
         </SurfaceCard>
+        <OrbitFocusHistory sessions={workspace.focusSessions}/>
         <div className="focus-side">
           {linkedMission && (
             <SurfaceCard

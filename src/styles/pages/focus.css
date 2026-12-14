@@ -844,3 +844,30 @@
 .atlas-shell .focus-page .concentration-chamber .focus-side{border:0;gap:12px;}
 .atlas-shell .focus-page .concentration-chamber .focus-side>.surface-card{border:1px solid transparent;border-radius:18px;background:var(--orbit-face) padding-box,var(--orbit-optical-rim) border-box;}
 @media(max-width:760px){.atlas-shell .focus-page .concentration-chamber .focus-console{grid-template-columns:minmax(0,1fr);grid-template-areas:"caption" "setup" "dial" "actions";gap:13px;}.atlas-shell .focus-page .concentration-chamber .focus-modes{grid-template-columns:repeat(4,minmax(0,1fr));}.atlas-shell .focus-page .focus-clock{width:min(100%,218px);}.atlas-shell .focus-page .focus-modes button{font-size:11px;}}
+
+/* O09 · seven-day concentration instrument and session ribbon. */
+.orbit-focus-history{display:grid;gap:16px;min-width:0;padding:20px;border:1px solid transparent;border-radius:24px;background:var(--orbit-major-face) padding-box,var(--orbit-optical-rim) border-box;box-shadow:var(--orbit-optical-shadow);}
+.orbit-focus-history>header{display:flex;justify-content:space-between;align-items:end;gap:12px;}
+.orbit-focus-history>header h2{font-size:23px;font-weight:620;letter-spacing:-.04em;margin:4px 0;}
+.orbit-focus-history>header>div:last-child{display:grid;text-align:right;gap:3px;}
+.orbit-focus-history>header strong{font-size:28px;font-weight:620;font-variant-numeric:tabular-nums;}
+.orbit-focus-history>header small,.orbit-focus-history>header span{font-size:11px;color:var(--muted);}
+.orbit-focus-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;}
+.orbit-focus-week button{display:grid;justify-items:center;gap:6px;min-width:0;padding:9px 4px;border:1px solid transparent;border-radius:13px;background:var(--orbit-face);color:var(--muted);transition:border-color 160ms ease,background 160ms ease;}
+.orbit-focus-week button[aria-pressed="true"]{border-color:var(--blue);background:var(--orbit-selection);}
+.orbit-focus-week button:hover{border-color:var(--orbit-edge);}
+.orbit-focus-week strong{font-size:12px;color:var(--text);font-variant-numeric:tabular-nums;}
+.orbit-focus-column{height:95px;width:min(100%,37px);display:flex;flex-direction:column-reverse;gap:3px;}
+.orbit-focus-column i{flex:1;min-height:0;border-radius:3px;background:var(--hairline);}
+.orbit-focus-column i[data-lit="true"]{background:linear-gradient(90deg,var(--violet),var(--blue));box-shadow:inset 0 1px 0 #fff3;}
+.orbit-focus-week small,.orbit-focus-week span{font-size:10px;}
+.orbit-focus-tape{display:grid;gap:10px;padding:14px;border:1px solid var(--orbit-edge);border-radius:15px;background:var(--orbit-face);}
+.orbit-focus-tape header{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.orbit-focus-tape header svg{color:var(--blue);}
+.orbit-focus-tape header span{font-size:11px;color:var(--muted);margin-left:auto;}
+.orbit-focus-tape-track{display:flex;height:14px;gap:3px;}
+.orbit-focus-tape-track i{border-radius:5px;min-width:2px;background:linear-gradient(180deg,var(--blue),color-mix(in srgb,var(--violet) 74%,var(--panel)));}
+.orbit-focus-session-list{display:grid;gap:5px;}
+.orbit-focus-session-list>div{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:8px;font-size:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--hairline);}
+.orbit-focus-session-list small{color:var(--muted);}
+@media(max-width:500px){.orbit-focus-history{padding:13px;}.orbit-focus-history>header h2{font-size:19px;}.orbit-focus-week{gap:3px;}.orbit-focus-column{height:73px;}.orbit-focus-week button{padding:6px 2px;}.orbit-focus-week strong{font-size:10px;}}

@@ -444,3 +444,28 @@
 .atlas-shell .projects-page .orbit-project-field{max-width:300px;}
 .atlas-shell .projects-page .orbit-map-index>button{min-height:40px;}
 @media(max-width:760px){.atlas-shell .projects-page .portfolio-constellation{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}.atlas-shell .projects-page .portfolio-constellation__states{grid-column:1/-1;}}
+
+/* O09 · relation graph, using explicit project_id links only. */
+.orbit-project-relations{display:grid;gap:15px;min-width:0;padding:18px;border:1px solid transparent;border-radius:24px;background:var(--orbit-major-face) padding-box,var(--orbit-optical-rim) border-box;box-shadow:var(--orbit-optical-shadow);}
+.orbit-project-relations>header{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.orbit-project-relations h3{margin:0;font-size:20px;letter-spacing:-.035em;}
+.orbit-project-relations>header small{color:var(--muted);font-size:11px;}
+.orbit-relations-hub{display:flex;align-items:center;gap:12px;max-width:100%;width:fit-content;justify-self:center;padding:13px 17px;border:1px solid var(--orbit-edge);border-radius:15px;background:var(--orbit-selection);}
+.orbit-relations-hub svg{flex:none;color:var(--blue);}
+.orbit-relations-hub>div{display:grid;gap:4px;min-width:0;}
+.orbit-relations-hub small{color:var(--muted);overflow-wrap:anywhere;}
+.orbit-relations-branches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;position:relative;padding-top:14px;}
+.orbit-relations-branches:before{content:"";position:absolute;top:0;left:16.6%;right:16.6%;border-top:1px solid var(--orbit-edge);}
+.orbit-relation-branch{position:relative;display:grid;align-content:start;gap:8px;padding:11px;border:1px solid var(--orbit-edge);border-radius:13px;background:var(--orbit-face);min-width:0;--branch:var(--blue);}
+.orbit-relation-branch[data-tone="amber"]{--branch:var(--amber);}
+.orbit-relation-branch[data-tone="green"]{--branch:var(--green);}
+.orbit-relation-branch:before{content:"";position:absolute;top:-15px;left:50%;height:14px;border-left:1px solid var(--orbit-edge);}
+.orbit-relation-branch header{display:flex;align-items:center;gap:6px;color:var(--branch);font-size:12px;}
+.orbit-relation-branch header span{flex:1;}
+.orbit-relation-branch header strong{font-size:20px;font-variant-numeric:tabular-nums;}
+.orbit-relation-branch button{display:flex;align-items:center;justify-content:space-between;gap:6px;border:1px solid transparent;border-radius:8px;padding:7px;text-align:left;color:var(--text);background:transparent;font-size:12px;min-width:0;}
+.orbit-relation-branch button span{min-width:0;overflow-wrap:anywhere;}
+.orbit-relation-branch button svg{flex:none;}
+.orbit-relation-branch button:hover{border-color:var(--branch);background:var(--orbit-selection);}
+.orbit-relation-branch>small{color:var(--muted);font-size:10px;}
+@media(max-width:700px){.orbit-relations-branches{grid-template-columns:1fr;padding-top:0;}.orbit-relations-branches:before,.orbit-relation-branch:before{content:none;}}
