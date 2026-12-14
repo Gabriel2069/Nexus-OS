@@ -1,3 +1,4 @@
+import { OrbitStationArt } from "../components/OrbitStationArt";
 import { useEntityDraft, useNavigation } from "../context/NavigationContext";
 import { PageLoading } from "../components/PageLoading";
 import { WorkspaceFeedback } from "../components/WorkspaceFeedback";
@@ -230,7 +231,8 @@ export function ProjectsPage() {
     return <WorkspaceFeedback error={error} retry={refresh} />;
   return (
     <div className="page-stack projects-page projects-page--consultable">
-      <section className="orbital-heading">
+      <section className="orbital-heading orbit-station-heading" data-station="projects">
+        <OrbitStationArt station="projects"/>
         <div>
           <span className="eyebrow">Portfólio</span>
           <h1>

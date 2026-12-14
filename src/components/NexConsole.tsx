@@ -328,11 +328,11 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
         </p>
       )}
       <div className="nex-workspace">
-        {!compact && <div className="nex-hud-banner"><span><Radio size={14}/> CANAL / ORB</span><span><ShieldCheck size={14}/>{nex.useAI ? "IA opcional" : "Processamento local"}</span><span>{nex.share ? "Contexto autorizado" : "Contexto privado"}</span></div>}
+        {!compact && <div className="nex-hud-banner"><span><Radio size={14}/> ORB</span><span><ShieldCheck size={14}/>{nex.useAI ? "IA opcional" : "Processamento local"}</span><span>{nex.share ? "Contexto autorizado" : "Contexto privado"}</span></div>}
         <aside className="nex-command-rail" aria-label="Seu contexto no Orbit">
           {!compact && <NexBriefing disabled={locked} run={(command) => void nex.send(command)} />}
           <section className="nex-live-block">
-            <span className="eyebrow">Sessão / instrumentos</span>
+            <span className="eyebrow">Instrumentos</span>
             <div className="nex-connection-line">
               <i data-connected={nex.useAI} />
               <span>Motor</span>
@@ -347,7 +347,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
             <button className="text-button" onClick={() => nex.showWindows(false)}>Recolher janelas</button>
           </section>
           <section className="nex-live-block">
-            <span className="eyebrow">02 / Contexto</span>
+            <span className="eyebrow">Contexto</span>
             <label className="nex-field">
               Área
               <select
@@ -387,7 +387,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
             </button>
           </section>
           <section className="nex-live-block">
-            <span className="eyebrow">03 / Conexões</span>
+            <span className="eyebrow">Conexões</span>
             <div className="nex-connection-line">
               <i data-connected={!!nex.status?.google} />
               <span>Google</span>
@@ -402,7 +402,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
           </section>
         </aside>
         <section className="nex-core-card" aria-label="Núcleo ORB" data-phase={phase}>
-          {!compact && <div className="nex-reactor-index"><span>01 / NÚCLEO</span><span>ESTADO · {state}</span></div>}
+          {!compact && <div className="nex-reactor-index"><span>Núcleo</span><span>ESTADO · {state}</span></div>}
           <div className="nex-stage-assembly">
           
           <NexOrbitalCore
@@ -421,7 +421,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
           />
           </div>
           <div className="nex-core-identity">
-            <span className="eyebrow">{compact ? "Inteligência pessoal" : "ORB / INTERFACE NEURAL"}</span>
+            <span className="eyebrow">{compact ? "Inteligência pessoal" : "Assistente pessoal"}</span>
             {compact && <h2>ORB</h2>}
             <p className="nex-phase-label" role="status"><i aria-hidden="true" />{state}</p>
           </div>
@@ -439,8 +439,8 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
 
         <SurfaceCard
           className="nex-dialogue"
-          title={view === "conversation" ? "Conversa" : "Transmissão"}
-          eyebrow={compact ? undefined : "02 / Canal ativo"}
+          title="Conversa"
+          eyebrow={compact ? undefined : "Conversa"}
           action={
             <button
               className="icon-button"
@@ -463,8 +463,8 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
             {!nex.messages.length && (
               <div className="nex-empty">
                 <div className="nex-transmission-mark" aria-hidden="true"><Radio size={27} /><i /><i /><i /></div>
-                <span className="eyebrow">Canal de transmissão</span>
-                <h2>À disposição.</h2>
+                <span className="eyebrow">ORB</span>
+                <h2>Como posso ajudar?</h2>
                 <p>
                   Fale comigo ou escreva. Os comandos locais abrem janelas;
                   ações pedem confirmação. IA é opcional.

@@ -80,13 +80,12 @@ export function Topbar({ pathname, railOpen, onToggleRail }: TopbarProps) {
           data-motion="command-trigger"
         >
           <Search size={16} />
-          <span>Buscar, criar ou perguntar ao ORB…</span>
+          <span>Buscar no Orbit</span>
           <span className="key-hint">
             <Command size={12} />K
           </span>
         </button>
       </div>
-      <WorkspaceRail pathname={pathname} />
       <div className="topbar__actions">
         {onToggleRail && <button className="icon-button orbit-rail-toggle" onClick={onToggleRail} aria-pressed={railOpen} aria-label="Painel contextual do ORB"><PanelRight size={17}/></button>}
         <button
@@ -132,6 +131,7 @@ export function Topbar({ pathname, railOpen, onToggleRail }: TopbarProps) {
           {avatarUrl ? <img src={avatarUrl} alt="" /> : initials}
         </button>
       </div>
+      <div className="orbit-toolbar-secondary"><WorkspaceRail pathname={pathname} /></div>
       {preferences.open && (
         <ModalSurface
           label="Seu ambiente"

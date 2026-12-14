@@ -1,3 +1,4 @@
+import { OrbitStationArt } from "../components/OrbitStationArt";
 import { PageLoading } from "../components/PageLoading";
 import { WorkspaceFeedback } from "../components/WorkspaceFeedback";
 import { StellarSpark } from "../components/CosmicEnvironment";
@@ -227,7 +228,8 @@ export function FocusPage() {
   if (loading && !active) return <PageLoading />;
   return (
     <div className="page-stack focus-page">
-      <section className="orbital-heading">
+      <section className="orbital-heading orbit-station-heading" data-station="focus">
+        <OrbitStationArt station="focus"/>
         <div>
           <span className="eyebrow">Um bloco por vez</span>
           <h1>
@@ -236,7 +238,7 @@ export function FocusPage() {
           </h1>
           <p>
             {linkedMission
-              ? `Este bloco está ligado a “${linkedMission.title}”. Quando terminar, você volta para o Agora e o NexOS recalcula o que vem depois.`
+              ? `Este bloco está ligado a “${linkedMission.title}”. Quando terminar, você volta para o Agora e o Orbit recalcula o que vem depois.`
               : "Escolha quanto tempo quer dedicar e comece. Quando terminar, volte para o Agora."}
           </p>
         </div>

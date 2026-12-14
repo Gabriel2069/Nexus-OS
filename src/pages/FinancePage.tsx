@@ -1,3 +1,4 @@
+import { OrbitStationArt } from "../components/OrbitStationArt";
 import { StellarSpark } from "../components/CosmicEnvironment";
 import { PageLoading } from "../components/PageLoading";
 import { WorkspaceFeedback } from "../components/WorkspaceFeedback";
@@ -254,7 +255,8 @@ export function FinancePage() {
 
   return (
     <div className="page-stack finance-page">
-      <section className="orbital-heading page-hero--amber finance-hero">
+      <section className="orbital-heading page-hero--amber finance-hero orbit-station-heading" data-station="finance">
+        <OrbitStationArt station="finance"/>
         <div>
           <span className="eyebrow">Resumo atual</span>
           <h1>

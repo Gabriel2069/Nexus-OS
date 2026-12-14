@@ -199,16 +199,16 @@ export function HomePage() {
               </button>
             )}
           </div>
-          <div className="observatory-lens"><div className="orbit-dial-cradle"><DayCompass now={now} events={timedToday} /></div><div className="observatory-lens__caption"><span>TRAJETÓRIA / 24H</span><strong>{context.current ? "Compromisso" : "Janela de ação"}</strong></div></div>
+          <div className="observatory-lens"><div className="orbit-dial-cradle"><DayCompass now={now} events={timedToday} /></div><div className="observatory-lens__caption"><span>Agenda de 24 horas</span><strong>{context.current ? "Compromisso" : "Janela de ação"}</strong></div></div>
         </div>
         <footer className="now-stage__footer">
           <span>
             <Orbit size={14} />
             {context.load === "cheio"
-              ? "Um dia cheio, com pausas"
+              ? "Agenda cheia"
               : context.load === "leve"
-                ? "Há espaço entre os compromissos"
-                : "Um passo de cada vez"}
+                ? "Há espaço na agenda"
+                : "Agenda de hoje"}
           </span>
           <span>
             {workspace.journey

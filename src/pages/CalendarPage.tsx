@@ -1,3 +1,4 @@
+import { OrbitStationArt } from "../components/OrbitStationArt";
 import { StellarSpark } from "../components/CosmicEnvironment";
 import { civilDate, dateKey, monthDate, shiftDate } from "../lib/dates";
 import {
@@ -260,7 +261,8 @@ export function CalendarPage() {
 
   return (
     <div className="page-stack calendar-page calendar-page--connected calendar-page--consultable">
-      <section className="orbital-heading">
+      <section className="orbital-heading orbit-station-heading" data-station="calendar">
+        <OrbitStationArt station="calendar"/>
         <div>
           <span className="eyebrow">Seu tempo</span>
           <h1>

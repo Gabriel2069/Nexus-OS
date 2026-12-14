@@ -8861,3 +8861,20 @@ html[data-theme="light"] .nex-cinematic{--hud-line:color-mix(in srgb,var(--blue)
 .atlas-shell .nex-cinematic .nex-command-bay { background:var(--orbit-major-face) padding-box,var(--orbit-optical-rim) border-box;border:1px solid transparent;box-shadow:var(--orbit-optical-shadow); }
 .atlas-shell .nex-cinematic .nex-workspace .nex-dialogue { background:var(--orbit-face) padding-box,var(--orbit-optical-rim) border-box;border:1px solid transparent; }
 @media(prefers-reduced-transparency:reduce){.atlas-shell .surface-card:is(.execution-workbench,.nex-dialogue,.inbox-capture-card,.today-now-card,.focus-console,.entity-inspector){background:var(--panel);}}
+
+/* O07: distinct sculptural art with a consistent material recipe, original vectors. */
+.atlas-shell .orbit-station-heading{position:relative;isolation:isolate;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(12px,1.7vw,24px);padding:12px clamp(16px,2vw,26px);min-height:145px;border:1px solid transparent;border-radius:24px;background:var(--orbit-major-face) padding-box,var(--orbit-optical-rim) border-box;box-shadow:var(--orbit-optical-shadow);}
+.orbit-station-art{width:clamp(108px,13vw,176px);height:auto;display:block;filter:drop-shadow(0 6px 8px rgb(0 0 0 / 18%));}
+.atlas-shell .orbit-station-heading>div:first-of-type{min-width:0;}
+.atlas-shell .orbit-station-heading h1{font-size:clamp(28px,3vw,43px);letter-spacing:-.045em;margin-block:4px 5px;line-height:1.06;}
+.atlas-shell .orbit-station-heading p{font-size:13px;line-height:1.5;max-width:65ch;margin-bottom:0;}
+.atlas-shell .orbit-station-heading .eyebrow{font-family:var(--nx-body);text-transform:none;letter-spacing:.01em;color:var(--blue);font-weight:600;}
+.atlas-shell .orbit-station-heading[data-station="finance"] .eyebrow{color:var(--amber);}
+.atlas-shell .orbit-station-heading[data-station="focus"] .eyebrow{color:var(--violet);}
+.atlas-shell .orbit-station-heading .orbital-heading__status,.atlas-shell .orbit-station-heading .finance-hero__status,.atlas-shell .orbit-station-heading .today-score{border:1px solid var(--orbit-edge);border-radius:15px;background:var(--orbit-face);padding:10px 13px;}
+.atlas-shell .orbit-station-heading .primary-button{white-space:nowrap;}
+.atlas-shell .nex-cinematic .nex-core-card{background:radial-gradient(ellipse at 50% 42%,color-mix(in srgb,var(--blue) 16%,transparent),transparent 56%) padding-box,var(--orbit-major-face) padding-box,var(--orbit-optical-rim) border-box;}
+.atlas-shell .nex-cinematic .nex-core-identity .eyebrow,.atlas-shell .nex-cinematic .nex-reactor-index{letter-spacing:.02em;font-family:var(--nx-body);text-transform:none;}
+.atlas-shell .nex-cinematic .nex-workspace{border:1px solid transparent;background:var(--orbit-face) padding-box,var(--orbit-optical-rim) border-box;}
+@media(max-width:760px){.atlas-shell .orbit-station-heading{grid-template-columns:82px minmax(0,1fr);gap:9px 12px;padding:13px;min-height:0;}.orbit-station-art{width:82px;}.atlas-shell .orbit-station-heading>button,.atlas-shell .orbit-station-heading>.orbital-heading__status,.atlas-shell .orbit-station-heading>.finance-hero__status,.atlas-shell .orbit-station-heading>.today-score{grid-column:2;justify-self:start;}.atlas-shell .orbit-station-heading h1{font-size:27px;}.atlas-shell .orbit-station-heading p{font-size:12px;}}
+@media(prefers-reduced-transparency:reduce){.atlas-shell .orbit-station-heading{background:var(--panel);border-color:var(--orbit-edge);}.orbit-station-art{filter:none;}}
