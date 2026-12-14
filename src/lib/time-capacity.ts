@@ -43,3 +43,30 @@ export function tasksWithinBudget<T>(tasks: T[], budget: number, getTimeLeftForT
   }
   return { beyond, within, isSomeTimeLeftForLastOverBudget: remainingBudget > 0 };
 }
+
+/** Calendar availability for an explicit window, using the shared A12 interval
+ * union. Optional commitments are not blockers. Long events are kept separate
+ * for review because the current occurrence contract has no all-day flag.
+ */
+export function calendarCapacity(
+  events: readonly { start: Date; end: Date; isOptional: boolean }[],
+  start: Date,
+  end: Date,
+) {
+  const blockers = events.filter(event => {
+    const a = event.start.getTime(), b = event.end.getTime();
+    return !event.isOptional && Number.isFinite(a) && Number.isFinite(b) &&
+      b > a && b - a < 20 * 60 * 60_000;
+  });
+  const capacity = capacityBetween(
+    blockers.map(event => ({ start: event.start.getTime(), end: event.end.getTime() })),
+    start.getTime(),
+    end.getTime(),
+  );
+  const windows = capacity.free.map(range => ({
+    start: new Date(range.start),
+    end: new Date(range.end),
+    minutes: Math.floor((range.end - range.start) / 60_000),
+  }));
+  return { ...capacity, windows };
+}

@@ -1,6 +1,10 @@
+import { parseGoogleIntent, type GoogleIntent } from "./nex-google-command";
+import { memoryModule } from "./nex-memory";
 import { projectSummary, executionCandidates } from "./execution-plan";
 import {
   localNexCommand,
+  operation as validatedOperation,
+  operationBatch,
   nexAreas,
   type NexArea,
   type NexOperation,
@@ -16,11 +20,19 @@ export type LocalView =
   | "routinesToday"
   | "studiesToday"
   | "focusToday";
-export type LocalIntent =
+export type LocalIntent = GoogleIntent
   | { kind: "navigate"; area: NexArea }
   | { kind: "read"; area: NexArea }
   | { kind: "plan"; minutes: number }
+  | { kind: "weeklyPlan"; minutes: number }
   | { kind: "project"; title: string }
+  | { kind: "projectPlan"; title: string }
+  | { kind: "prepareFocus"; minutes: number }
+  | { kind: "capabilities" }
+  | { kind: "operationHistory" }
+  | { kind: "memorySearch"; query: string; module: NexArea | "all" }
+  | { kind:"googlePlan"; minutes:number }
+  | { kind: "workflow"; operations: NexOperation[] }
   | { kind: "view"; view: LocalView }
   | {
       kind: "missionStatus";
@@ -54,6 +66,17 @@ export const localExamples = [
   "Qual é meu próximo passo?",
   "Mostre projetos",
   "Agenda Google",
+  "Agenda Google hoje",
+  "Planejar com agenda Google",
+  "Planejar com Google por 60 minutos",
+  "Agenda Google amanhã",
+  "Agenda Google esta semana",
+  "Central Google",
+  "Abra Gmail",
+  "Abra Google Drive",
+  "Buscar Drive: NexOS",
+  "Buscar Gmail: confirmação",
+  "Ler documento: https://docs.google.com/document/d/ID/edit",
   "Tarefas Google",
   "Arquivos Google",
   "Criar missão: Revisar física",
@@ -67,6 +90,21 @@ export const localExamples = [
   "Restaurar janelas",
   "Tenho 25 minutos",
   "Plano do dia",
+  "Planejar minha semana",
+  "Planejar semana com 90 minutos por dia",
+  "Preparar foco de 25 minutos",
+  "Planejar projeto: NexOS",
+  "Estado do sistema",
+  "Histórico de operações",
+  "Guardar memória: Preferência de estudo",
+  "Guardar memória de Estudos: Preferência de revisão",
+  "Listar memórias",
+  "Buscar memória: revisão",
+  "Memórias de Estudos",
+  "Revisão semanal: Balanço da semana",
+  "Criar documento Google: Notas",
+  "Criar planilha Google: Controle",
+  "Criar apresentação Google: Projeto",
   "Resumo do projeto: NexOS",
   "Missões bloqueadas",
   "Rotinas de hoje",
@@ -78,11 +116,64 @@ export const localExamples = [
 /** Exact bounded grammar. Quoted payloads are data, never a second command. */
 export function parseLocalIntent(raw: string): LocalIntent | null {
   if (!raw.trim() || raw.length > 1200) return null;
+  raw=raw.trim().replace(/^n\.?e\.?x\.?[, ]+/i,"");
+  const workflow=/^preparar sequ[eê]ncia\s*:\s*(.+)$/i.exec(raw);
+  if(workflow){
+    const parts=workflow[1].split("|").map(p=>p.trim());
+    if(parts.length<2||parts.length>3||parts.some(p=>!p||/^preparar sequ[eê]ncia/i.test(p)))return null;
+    const operations=operationBatch(parts.map(p=>{const intent=parseLocalIntent(p);return intent?.kind==="operation"?intent.operation:null;}));
+    return operations?{kind:"workflow",operations}:null;
+  }
   const value = norm(raw),
     nav = localNexCommand(raw);
   if (nav) return nav;
+  const external = parseGoogleIntent(raw);
+  if (external) return external;
+  if(value==="planejar com agenda google")return {kind:"googlePlan",minutes:45};
+  const googlePlan=/^planejar com google por (\d{1,3}) (?:min|minutos)$/.exec(value);
+  if(googlePlan){const minutes=Number(googlePlan[1]);return minutes>=15&&minutes<=240?{kind:"googlePlan",minutes}:null;}
+  if (/^(historico de operacoes|recibos do nex|acoes executadas)$/.test(value)) return {kind:"operationHistory"};
+  if (/^(estado do sistema|diagnostico do nex|conexoes do nex)$/.test(value)) return {kind:"capabilities"};
+  const focus=/^(?:preparar foco de|foco por|foco de)\s+(\d{1,3}) (?:min|minutos)$/.exec(value);
+  if(focus){const minutes=Number(focus[1]);return minutes>=5&&minutes<=240?{kind:"prepareFocus",minutes}:null;}
+  const projectPlan=/^planejar projeto\s*:\s*(.+)$/i.exec(raw);
+  if(projectPlan)return projectPlan[1].trim().length<=200?{kind:"projectPlan",title:projectPlan[1].trim()}:null;
+  if (/^(listar memorias|mostrar memorias|minhas memorias)$/.test(value))
+    return { kind: "memorySearch", query: "", module: "all" };
+  const memorySearch = /^buscar mem[oó]rias?\s*:\s*(.+)$/i.exec(raw);
+  if (memorySearch) {
+    const query = memorySearch[1].trim();
+    return query.length >= 2 && query.length <= 100
+      ? { kind: "memorySearch", query, module: "all" } : null;
+  }
+  const scopedList = /^mem[oó]rias de (.+)$/i.exec(raw);
+  if (scopedList) {
+    const module = memoryModule(scopedList[1]);
+    return module ? { kind: "memorySearch", query: "", module } : null;
+  }
+  const scopedSave = /^guardar mem[oó]ria de ([^:]+)\s*:\s*(.+)$/i.exec(raw);
+  if (scopedSave) {
+    const module = memoryModule(scopedSave[1]);
+    const op = module && validatedOperation({kind:"memory.save",payload:{module,content:scopedSave[2]}});
+    return op ? {kind:"operation",operation:op} : null;
+  }
+  const memory=/^(?:guardar mem[oó]ria|lembrar|revis[aã]o semanal)\s*:\s*(.+)$/i.exec(raw);
+  if(memory){
+    const op=validatedOperation(value.startsWith("revisao semanal")?{kind:"review.save",payload:{note:memory[1]}}:{kind:"memory.save",payload:{module:"geral",content:memory[1]}});
+    return op?{kind:"operation",operation:op}:null;
+  }
+  const checkin=/^check-?in\s*:\s*energia\s*(\d{1,2})\s*,\s*foco\s*(\d{1,2})$/i.exec(raw);
+  if(checkin){const op=validatedOperation({kind:"checkin.save",payload:{energy:Number(checkin[1]),focus:Number(checkin[2])}});return op?{kind:"operation",operation:op}:null;}
+
   if (/^(resumo operacional|briefing|briefing do dia|situacao do dia|painel operacional)$/.test(value))
     return { kind: "briefing" };
+  if (/^(plano da semana|planejar minha semana|planejar semana|organizar minha semana)$/.test(value))
+    return { kind: "weeklyPlan", minutes: 120 };
+  const weekly = /^planejar semana com (\d{1,3}) (?:min|minutos) por dia$/.exec(value);
+  if (weekly) {
+    const minutes = Number(weekly[1]);
+    return minutes >= 15 && minutes <= 240 ? {kind:"weeklyPlan",minutes} : null;
+  }
   if (/^(plano do dia|planejar execucao|planejar meu dia)$/.test(value))
     return { kind: "plan", minutes: 45 };
   const budget = value.match(

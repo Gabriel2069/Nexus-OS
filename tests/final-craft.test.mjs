@@ -17,6 +17,7 @@ const { commandCatalog, filterCommandCatalog, catalogCommand } = await import(
 const { parseLocalIntent, localViewReadout } = await import(
   "../src/lib/nex-local.ts"
 );
+const { parseMacCommand } = await import("../src/lib/nex-mac-command.ts");
 const { entityPath } = await import("../src/lib/navigation-state.ts");
 test("command library exposes only recognized local grammar and requires personal text for sample actions", () => {
   assert.equal(
@@ -24,7 +25,7 @@ test("command library exposes only recognized local grammar and requires persona
     commandCatalog.length,
   );
   for (const c of commandCatalog) {
-    assert.ok(parseLocalIntent(c.example), c.example);
+    assert.ok(parseLocalIntent(c.example) || parseMacCommand(c.example), c.example);
     if (c.parameter) {
       assert.equal(catalogCommand(c), null, c.example);
       assert.equal(catalogCommand(c, "  "), null);
@@ -32,7 +33,8 @@ test("command library exposes only recognized local grammar and requires persona
         catalogCommand(c, "x".repeat(c.parameter.maxLength + 1)),
         null,
       );
-      const text = catalogCommand(c, "Meu título: e conclua tudo");
+      if(c.parameter.kind==="url") assert.equal(catalogCommand(c,"https://evil.example/document/d/abc/edit"),null);
+      const text = catalogCommand(c, c.parameter.kind==="url"?"https://docs.google.com/document/d/abc/edit":"Meu título: e conclua tudo");
       assert.ok(text);
       const intent = parseLocalIntent(text);
       assert.notEqual(intent?.kind, "navigate");
@@ -41,7 +43,7 @@ test("command library exposes only recognized local grammar and requires persona
   assert.equal(filterCommandCatalog("BLOQUEAR MISSAO").length, 1);
   assert.equal(filterCommandCatalog("inventadoausente").length, 0);
   assert.ok(
-    filterCommandCatalog("", "google").every((c) => /google/i.test(c.example)),
+    filterCommandCatalog("", "google").every((c) => { const intent=parseLocalIntent(c.example); return intent?.kind==="google"||intent?.kind==="googlePlan"||intent?.kind==="googleRead"||intent?.kind==="googleLaunch"||(intent?.kind==="operation"&&intent.operation.kind.startsWith("google.")); }),
   );
 });
 test("routine deep links treat identifiers as data; next step follows sorted incomplete items on the Sao Paulo day", () => {
@@ -88,4 +90,11 @@ test("routine deep links treat identifiers as data; next step follows sorted inc
       .records[0].next_action,
     "Etapas de hoje concluídas",
   );
+});
+
+test("A33 Orbit commands are discoverable in the catalog and validated locally",()=>{
+  const entries=filterCommandCatalog("orbit","device");
+  assert.ok(entries.some(c=>c.example==="Estado do Orbit"));
+  assert.ok(entries.some(c=>c.example==="Abra o Orbit Deck"));
+  for(const entry of entries)assert.ok(parseMacCommand(catalogCommand(entry)));
 });

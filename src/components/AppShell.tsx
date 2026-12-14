@@ -2,6 +2,8 @@ const NexDesktop = lazy(() =>
   import("./NexDesktop").then((m) => ({ default: m.NexDesktop })),
 );
 import { useNex } from "../context/NexContext";
+import { useNexus } from "../context/NexusContext";
+import { NexMacBridge } from "./NexMacBridge";
 import { NexModuleBridge } from "./NexModuleBridge";
 import { useOverlay } from "../lib/use-overlay";
 const NexOverlay = lazy(() =>
@@ -27,6 +29,7 @@ type IOSNavigator = Navigator & { standalone?: boolean };
 export function AppShell({ pathname, children }: AppShellProps) {
   const nexOverlay = useOverlay("nex");
   const nex = useNex();
+  const {userId}=useNexus();
   const [collapsed, setCollapsed] = useState(() => {
     try {
       return localStorage.getItem("nexos-atlas-sidebar") === "collapsed";
@@ -104,6 +107,7 @@ export function AppShell({ pathname, children }: AppShellProps) {
           <NexDesktop />
         </Suspense>
       )}
+      {userId && <NexMacBridge key={userId}/>}
       <CommandPalette />
       <QuickCaptureModal />
       <ProfileModal />

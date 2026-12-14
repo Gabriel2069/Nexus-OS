@@ -10,6 +10,7 @@ import { useNex } from "../context/NexContext";
 import { useNexus } from "../context/NexusContext";
 import { NexCommandHelp } from "./NexCommandHelp";
 import { nexRequest } from "../lib/nex-api";
+import { searchMemories } from "../lib/nex-memory";
 import {
   nexAreas,
   operationKinds,
@@ -23,6 +24,7 @@ import { entityPath } from "../lib/navigation-state";
 import { emitUI } from "../lib/ui-events";
 import { NexWindowFrame, type WindowArrangement } from "./NexWindowFrame";
 import { ExecutionWorkbench } from "./ExecutionWorkbench";
+import { WeeklyWorkbench } from "./WeeklyWorkbench";
 import { NexReadout } from "./NexReadout";
 import { NexOperationCard, NexResponsePanel } from "./NexInstruments";
 
@@ -269,6 +271,7 @@ export function NexDesktop() {
 function WindowBody({ item }: { item: NexWindow }) {
   const nex = useNex(),
     body = item.body;
+  if (body.kind === "weeklyPlan") return <WeeklyWorkbench key={body.minutes} initialMinutes={body.minutes}/>;
   if (body.kind === "plan")
     return (
       <ExecutionWorkbench
@@ -277,6 +280,8 @@ function WindowBody({ item }: { item: NexWindow }) {
         initialProject={body.projectId}
       />
     );
+  if (body.kind === "memory")
+    return <MemoryInstrument key={body.module + ":" + body.query} initialQuery={body.query} initialModule={body.module} />;
   if (body.kind === "data")
     return (
       <>
@@ -299,6 +304,7 @@ function WindowBody({ item }: { item: NexWindow }) {
     );
   if (body.kind === "google")
     return <GoogleFile service={body.service} resource={body.resource} />;
+  if (body.kind === "workflow") return <WorkflowInstrument steps={body.steps}/>;
   if (body.kind === "operation")
     return (
       <NexOperationCard operation={body.operation} id={body.operationId} />
@@ -342,6 +348,11 @@ function WindowBody({ item }: { item: NexWindow }) {
   }
   return <NexActionForm area={body.area as NexArea} />;
 }
+function WorkflowInstrument({steps}:{steps:{id:string;operation:NexOperation}[]}){
+  const nex=useNex();
+  const done=steps.filter(step=>nex.operationStates[step.id]?.receipt?.applied).length;
+  return <section className="nex-readout" aria-label="Sequência de operações"><header><span className="eyebrow">Operações independentes</span><h3>{done} de {steps.length} confirmadas</h3><progress value={done} max={steps.length} aria-label="Operações confirmadas"/><p>Não há execução em cadeia. Cada operação tem revisão, confirmação e recibo próprios.</p></header>{steps.map((step,i)=><section className="nex-readout-sector" key={step.id}><header><h3>{String(i+1).padStart(2,"0")} · {operationKinds[step.operation.kind]}</h3><small>{nex.operationStates[step.id]?.receipt?.applied?"Confirmada":"Aguardando revisão"}</small></header><NexOperationCard id={step.id} operation={step.operation}/></section>)}</section>;
+}
 function GoogleFile({
   service,
   resource,
@@ -349,6 +360,7 @@ function GoogleFile({
   service: string;
   resource: string;
 }) {
+  const nex=useNex();
   const [data, setData] = useState<unknown>(null),
     [error, setError] = useState("");
   useEffect(() => {
@@ -360,12 +372,14 @@ function GoogleFile({
       });
     return () => c.abort();
   }, [service, resource]);
-  return error ? (
-    <p role="alert">{error}</p>
-  ) : data ? (
-    <NexReadout data={data} />
-  ) : (
-    <p role="status">Consultando arquivo autorizado…</p>
+  const folder=service==="docs"?"document":service==="sheets"?"spreadsheets":service==="slides"?"presentation":null;
+  const href=folder&&/^[\w-]{1,200}$/.test(resource)?"https://docs.google.com/"+folder+"/d/"+resource+"/edit":null;
+  return (
+    <section className="nex-readout">
+      {href&&<a className="secondary-button" href={href} target="_blank" rel="noopener noreferrer">Abrir na conta Google do navegador</a>}
+      {href&&data!=null&&<button className="secondary-button" disabled={nex.busy} onClick={()=>{nex.setGoogleContext({service,id:resource,range:""});nex.setUseAI(true);navigate("/nex");}}>Autorizar contexto deste arquivo na próxima pergunta</button>}
+      {error?<p role="alert">{error}</p>:data?<NexReadout data={data}/>:<p role="status">Consultando arquivo autorizado…</p>}
+    </section>
   );
 }
 
@@ -528,5 +542,45 @@ export function NexActionForm({ area }: { area: NexArea }) {
         Preparar aprovação
       </button>
     </form>
+  );
+}
+
+function MemoryInstrument({initialQuery, initialModule}: {initialQuery: string; initialModule: NexArea | "all"}) {
+  const nex = useNex();
+  const [query, setQuery] = useState(initialQuery);
+  const [module, setModule] = useState<NexArea | "all">(initialModule);
+  const [confirmDelete, setConfirmDelete] = useState<string | null>(null);
+  const results = searchMemories(nex.memories, query, module);
+  return (
+    <section className="nex-readout">
+      <p className="muted">Memórias registradas explicitamente. Até 60 registros autenticados; busca local, sem inferência. Atualize para consultar alterações de outras sessões.</p>
+      <label className="nex-field">
+        Buscar memórias
+        <input value={query} maxLength={100} onChange={e => {setQuery(e.target.value);setConfirmDelete(null);}} placeholder="Palavras do conteúdo" />
+      </label>
+      <label className="nex-field">
+        Módulo
+        <select value={module} onChange={e => {setModule(e.target.value as NexArea | "all");setConfirmDelete(null);}}>
+          <option value="all">Todos os módulos</option>
+          {Object.entries(nexAreas).map(([key, area]) => <option key={key} value={key}>{area.label}</option>)}
+        </select>
+      </label>
+      <button className="secondary-button" disabled={nex.busy} onClick={() => {setConfirmDelete(null);void nex.load();}}>Atualizar memórias</button>
+      <p role="status">{results.length} de {nex.memories.length} memórias carregadas.</p>
+      <div className="nex-memory-list">
+        {results.map(record => (
+          <article key={record.id}>
+            <span className="eyebrow">{nexAreas[record.module as NexArea]?.label ?? record.module} · {record.agent}</span>
+            <p>{record.content}</p>
+            <button className="secondary-button" disabled={nex.busy} onClick={() => {
+              if (confirmDelete !== record.id) {setConfirmDelete(record.id);return;}
+              void nex.forget(record.id).then(() => setConfirmDelete(null));
+            }}>{confirmDelete === record.id ? "Confirmar exclusão" : "Excluir memória"}</button>
+            {confirmDelete === record.id && <button className="secondary-button" onClick={() => setConfirmDelete(null)}>Cancelar</button>}
+          </article>
+        ))}
+        {!results.length && <p>Nenhuma memória correspondente nos registros carregados.</p>}
+      </div>
+    </section>
   );
 }

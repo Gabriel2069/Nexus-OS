@@ -1,3 +1,4 @@
+import { googleDestinations } from "../lib/nex-google-command";
 import { safeGoogleLink } from "../lib/nex-links";
 import { NexReadout } from "./NexReadout";
 export { safeGoogleLink } from "../lib/nex-links";
@@ -266,6 +267,7 @@ export function NexResponsePanel({
                 : "Conectar Google"}
             </button>
           )}
+        {panel.google && <a className="secondary-button" href={googleDestinations[panel.google].href} target="_blank" rel="noopener noreferrer">Abrir na conta do navegador</a>}
         <button
           className="secondary-button"
           disabled={!data && !error}

@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { SurfaceCard } from "../components/SurfaceCard";
+import { KnowledgeStudio } from "../components/KnowledgeStudio";
 import { useNexus } from "../context/NexusContext";
 import { civilDate, dateKey, APP_TIMEZONE } from "../lib/dates";
 import { navigate } from "../lib/router";
@@ -120,6 +121,7 @@ export function SectionPage({
         )}
       </section>
 
+      {(atlas === "knowledge" || atlas === "archive") && <KnowledgeStudio referencesOnly={atlas === "archive"} />}
       <div className="context-atlas">
       <aside className="context-atlas__signal" aria-label="Contexto e indicadores">
       {context && (

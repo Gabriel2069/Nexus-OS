@@ -317,3 +317,63 @@ test("Flight Deck controls resolve locally and recommendations share planner eli
   const w={projects:[{id:"paused",status:"Em espera"},{id:"live",status:"Ativo"}],missions:[{id:"a",title:"Paused",project_id:"paused",status:"A fazer",priority:"Crítica",rank:"S",duration_minutes:45},{id:"b",title:"Active",project_id:"live",status:"A fazer",priority:"Baixa",rank:"D",duration_minutes:45}],checkin:null};
   assert.equal(nextReadout(w,new Date("2026-10-14T12:00:00Z")).data.records[0].id,"b");
 });
+
+test("Google commands use fixed destinations and reject forged URLs",async()=>{
+ const {parseGoogleIntent,googleLaunchRows,googleFile,googleCalendarSignals}=await import("../src/lib/nex-google-command.ts");
+ const {googlePeriod}=await import("../worker/nex/google-query.ts");
+ assert.deepEqual(parseGoogleIntent("Agenda Google amanhã"),{kind:"googleRead",request:{service:"calendar",period:"tomorrow"}});
+ assert.deepEqual(parseLocalIntent("Abra Gmail"),{kind:"googleLaunch",target:"gmail"});
+ assert.equal(googleFile("https://docs.google.com.evil.example/document/d/abc/edit"),null);
+ assert.equal(googleFile("https://docs.google.com@evil.example/document/d/abc/edit"),null);
+ assert.deepEqual(googleFile("https://docs.google.com/document/d/abc/edit"),{service:"docs",id:"abc"});
+ assert.ok(googleLaunchRows("gmail","x / y")[0].webViewLink.endsWith("#search/x%20%2F%20y"));
+ assert.equal(parseGoogleIntent("Buscar Drive: "+"x".repeat(101)),null);
+ assert.deepEqual(googlePeriod("tomorrow",new Date("2026-12-13T01:00:00Z")),{timeMin:"2026-12-13T00:00:00-03:00",timeMax:"2026-12-14T00:00:00-03:00"});
+ const now=new Date("2026-12-13T15:00:00Z");
+ const event=(summary,start,end)=>({summary,start:{dateTime:start},end:{dateTime:end}});
+ const r=googleCalendarSignals([event("Agora","2026-12-13T14:00:00Z","2026-12-13T16:00:00Z"),event("Depois","2026-12-13T17:00:00Z","2026-12-13T18:00:00Z"),{summary:"Dia inteiro",start:{date:"2026-12-13"}}],now);
+ assert.equal(r.current[0].title,"Agora");
+ assert.equal(r.next[0].title,"Depois");
+});
+
+test("Drive name filter never interprets user text as a query expression",async()=>{
+ const {driveNameQuery}=await import("../worker/nex/google-query.ts");
+ assert.equal(driveNameQuery(),"trashed=false");
+ assert.equal(driveNameQuery("O'Brien"),"trashed=false and name contains 'O\\'Brien'");
+ assert.equal(driveNameQuery("a\\b"),"trashed=false and name contains 'a\\\\b'");
+});
+
+test("expanded local actions prepare work without starting timers or saving records",()=>{
+ assert.deepEqual(parseLocalIntent("N.E.X, preparar foco de 25 minutos"),{kind:"prepareFocus",minutes:25});
+ assert.equal(parseLocalIntent("Foco por 999 minutos"),null);
+ assert.deepEqual(parseLocalIntent("Planejar projeto: NexOS"),{kind:"projectPlan",title:"NexOS"});
+ assert.equal(parseLocalIntent("Estado do sistema").kind,"capabilities");
+ assert.deepEqual(parseLocalIntent("Check-in: energia 7, foco 8"),{kind:"operation",operation:{kind:"checkin.save",payload:{energy:7,focus:8}}});
+ assert.equal(parseLocalIntent("Check-in: energia 99, foco 8"),null);
+ assert.equal(parseLocalIntent("Guardar memória: estudo").operation.kind,"memory.save");
+});
+
+test("local multi-operation plans are bounded, independent and fail closed",()=>{
+ const q=parseLocalIntent("Preparar sequência: Criar projeto: P | Criar documento Google: D");
+ assert.equal(q.kind,"workflow");assert.equal(q.operations.length,2);
+ assert.equal(parseLocalIntent("Preparar sequência: Criar projeto: P | Criar projeto: P"),null);
+ assert.equal(parseLocalIntent("Preparar sequência: Criar projeto: P | apague tudo"),null);
+ assert.equal(parseLocalIntent("Preparar sequência: Criar projeto: P | Criar projeto: Q | Criar projeto: R | Criar projeto: S"),null);
+});
+
+test("combined planning refuses incomplete Google pages and merges busy overlaps",async()=>{
+ const {googlePlanningBlockers}=await import("../src/lib/nex-google-command.ts");
+ const {buildExecutionPlan}=await import("../src/lib/execution-plan.ts");
+ assert.deepEqual(parseLocalIntent("Planejar com Google por 60 minutos"),{kind:"googlePlan",minutes:60});
+ assert.equal(googlePlanningBlockers({items:[],nextPageToken:"more"}),null);
+ assert.equal(googlePlanningBlockers({items:[{summary:"Invalid"}]}),null);
+ assert.equal(googlePlanningBlockers({items:[{status:"cancelled"},{transparency:"transparent"}]}).length,0);
+ const now=new Date("2026-12-13T15:00:00Z");
+ const event=(start,end)=>({start:{dateTime:start},end:{dateTime:end},summary:"Google"});
+ const blockers=googlePlanningBlockers({items:[event("2026-12-13T15:30:00Z","2026-12-13T16:30:00Z"),event("2026-12-13T16:00:00Z","2026-12-13T17:00:00Z")]});
+ const workspace={missions:[],projects:[],calendarCommitments:[],academicSchedule:[],checkin:null};
+ const plan=buildExecutionPlan(workspace,60,undefined,now,"fit",blockers);
+ assert.equal(plan.available,30);assert.equal(plan.capacity.busyMinutes,90);
+ const day=googlePlanningBlockers({items:[{start:{date:"2026-12-13"},end:{date:"2026-12-14"}}]});
+ assert.equal(buildExecutionPlan(workspace,60,undefined,now,"fit",day).available,0);
+});

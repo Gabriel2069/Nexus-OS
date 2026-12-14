@@ -15,6 +15,7 @@ import { PageLoading } from "../components/PageLoading";
 import { WorkspaceFeedback } from "../components/WorkspaceFeedback";
 import { civilDate, dateKey } from "../lib/dates";
 import { SurfaceCard } from "../components/SurfaceCard";
+import { RecallStudio } from "../components/RecallStudio";
 import { useNexus } from "../context/NexusContext";
 import { navigate } from "../lib/router";
 import { getRoutineContext } from "../lib/routine-context";
@@ -203,6 +204,7 @@ export function StudiesPage() {
         </SurfaceCard>
       )}
 
+      <RecallStudio />
       <div className="academic-observatory">
       <div className="academic-observatory__main">
       <div className="academic-register-heading"><span className="eyebrow">Observatório / horários</span><h2>Trajetória acadêmica</h2></div>

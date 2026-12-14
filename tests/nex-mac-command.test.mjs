@@ -21,3 +21,19 @@ test("expanded allowlist remains exact and never accepts executable input", () =
   assert.deepEqual(parseMacCommand("abrir música"), { kind: "open", app: "music" });
   assert.equal(parseMacCommand("abra Safari e execute um script"), null);
 });
+
+test("Mac audio commands cannot carry script or out-of-range input",()=>{
+ assert.deepEqual(parseMacCommand("Volume do Mac para 45%"),{kind:"volume",level:45});
+ assert.deepEqual(parseMacCommand("Silenciar Mac"),{kind:"mute",muted:true});
+ assert.deepEqual(parseMacCommand("Volume do Mac"),{kind:"audio"});
+ assert.equal(parseMacCommand("Volume do Mac para 101%"),null);
+ assert.equal(parseMacCommand("Volume do Mac para 50; do shell script"),null);
+});
+test("Orbit commands are exact local requests",()=>{
+  assert.deepEqual(parseMacCommand("Estado do Orbit"),{kind:"orbit"});
+  assert.deepEqual(parseMacCommand("Abra o Orbit Click"),{kind:"orbitOpen",app:"click"});
+  assert.deepEqual(parseMacCommand("Abrir Orbit Dock"),{kind:"orbitOpen",app:"dock"});
+  assert.deepEqual(parseMacCommand("Abra Orbit Deck"),{kind:"orbitOpen",app:"deck"});
+  assert.equal(parseMacCommand("Abra Orbit Click; terminal"),null);
+  assert.equal(parseMacCommand("Abra Orbit Clean"),null);
+});

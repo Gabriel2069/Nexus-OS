@@ -1,4 +1,5 @@
 import { dateKey } from "./dates";
+import { validateRewardDraft, type RewardDraft, type RewardRecord } from "./reward-catalog";
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "./supabase";
 import type {
@@ -512,4 +513,55 @@ export async function cancelFocusSession(userId: string, sessionId: string) {
     .eq("id", sessionId)
     .eq("user_id", userId);
   if (error) throw error;
+}
+
+/** Bounded read only, independent of the daily workspace and its writes. */
+export async function loadRoutineHistory(userId: string, from: string, before: string, signal: AbortSignal) {
+  const { data, error, count } = await requireClient()
+    .from("routine_completions")
+    .select("id,routine_item_id,completion_date", {count:"exact"})
+    .eq("user_id", userId)
+    .gte("completion_date", from)
+    .lt("completion_date", before)
+    .order("completion_date", {ascending:false})
+    .order("id")
+    .limit(1000)
+    .abortSignal(signal);
+  if (error) throw error;
+  const rows = (data ?? []) as RoutineCompletion[];
+  return {rows, partial:count === null || count > rows.length};
+}
+
+
+/** Management of reward definitions only. Redemption remains in redeem_reward. */
+export async function loadRewardCatalog(userId:string,signal:AbortSignal) {
+  const {data,error,count}=await requireClient().from("rewards")
+    .select("id,name,description,category,cost,minimum_level,is_active,updated_at",{count:"exact"})
+    .eq("user_id",userId).order("is_active",{ascending:false}).order("name").order("id").limit(200).abortSignal(signal);
+  if(error)throw error;
+  const rows=(data??[]) as RewardRecord[];
+  return {rows,partial:count===null||count>rows.length};
+}
+export async function createPersonalReward(userId:string,raw:RewardDraft) {
+  const draft=validateRewardDraft(raw);
+  if(!draft)throw Error("Revise os dados da recompensa.");
+  const {data,error}=await requireClient().from("rewards")
+    .insert({...draft,user_id:userId,is_active:true}).select("id").single();
+  if(error)throw error;
+  return data.id as string;
+}
+export async function editArchivedReward(userId:string,row:RewardRecord,raw:RewardDraft) {
+  const draft=validateRewardDraft(raw);
+  if(!draft||row.is_active)throw Error("Arquive a recompensa antes de editar.");
+  const {data,error}=await requireClient().from("rewards").update({...draft,updated_at:new Date().toISOString()})
+    .eq("user_id",userId).eq("id",row.id).eq("is_active",false).eq("updated_at",row.updated_at).select("id").maybeSingle();
+  if(error)throw error;
+  if(!data)throw Error("A recompensa mudou. Atualize antes de editar novamente.");
+}
+export async function setRewardActive(userId:string,row:RewardRecord,active:boolean) {
+  if(row.is_active===active)throw Error("O estado solicitado já corresponde ao registro.");
+  const {data,error}=await requireClient().from("rewards").update({is_active:active,updated_at:new Date().toISOString()})
+    .eq("user_id",userId).eq("id",row.id).eq("is_active",row.is_active).eq("updated_at",row.updated_at).select("id").maybeSingle();
+  if(error)throw error;
+  if(!data)throw Error("A recompensa mudou. Atualize antes de repetir.");
 }

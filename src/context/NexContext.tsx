@@ -1,4 +1,7 @@
 import { emitUI, UI_EVENTS } from "../lib/ui-events";
+import { googleLaunchRows, driveSearchLink, googleCalendarSignals, googlePlanningBlockers } from "../lib/nex-google-command";
+import { buildExecutionPlan } from "../lib/execution-plan";
+import { dateKey, APP_TIMEZONE } from "../lib/dates";
 import { parseMacCommand, type MacTool } from "../lib/nex-mac-command";
 import type { NexOperation, NexPanel } from "../lib/nex-tools";
 import {
@@ -28,7 +31,7 @@ import {
   type NexWindow,
   type NexWindowBody,
 } from "../lib/nex-windows";
-import { nexAreas, operationKinds } from "../lib/nex-tools";
+import { nexAreas, operationKinds, operationBatch } from "../lib/nex-tools";
 import { navigate } from "../lib/router";
 import {
   nexRequest,
@@ -46,6 +49,7 @@ type Message = {
   operation?: NexOperation;
   operationId?: string;
   panels?: NexPanel[];
+  workflow?: {id:string;steps:{id:string;operation:NexOperation}[]};
 };
 function useOwner() {
   const workspace = useNexus();
@@ -143,6 +147,13 @@ function useOwner() {
     updateWindows(
       windowsRef.current.map((w) => ({ ...w, minimized: !visible })),
     );
+  }
+  function openWorkflow(workflow: NonNullable<Message["workflow"]>, reveal=true){
+    openWindow("workflow:"+workflow.id,"Sequência de operações",{kind:"workflow",steps:workflow.steps},reveal);
+  }
+  function makeWorkflow(raw: unknown){
+    const operations=operationBatch(raw);
+    return operations?{id:crypto.randomUUID(),steps:operations.map(operation=>({id:crypto.randomUUID(),operation}))}:undefined;
   }
   function openReply(
     answer: Reply,
@@ -263,6 +274,7 @@ function useOwner() {
         ? { ...answer.proposal, id: crypto.randomUUID() }
         : undefined;
       const operationId = answer.operation ? crypto.randomUUID() : undefined;
+      const workflow=makeWorkflow(answer.operations);
       if (proposal)
         setProposals((old) => ({ ...old, [proposal.id]: proposal }));
       setMessages((old) =>
@@ -276,9 +288,11 @@ function useOwner() {
             proposal,
             operation: answer.operation ?? undefined,
             operationId,
+            workflow,
           },
         ].slice(-40),
       );
+      if(workflow)openWorkflow(workflow);
       openReply(answer, proposal?.id, operationId);
       return answer;
     }
@@ -302,6 +316,54 @@ function useOwner() {
       return answer === undefined ? undefined : local(answer);
     }
     if (intent) {
+      if (intent.kind === "workflow") return local("Preparei "+intent.operations.length+" operações independentes. Revise e confirme cada uma; nenhuma foi executada.",{operations:intent.operations});
+      if (intent.kind === "memorySearch") {
+        const records = await run(async (signal) => {
+          const rows = await nexRequest<Memory[]>("memories", undefined, "GET", signal);
+          if (signal.aborted) return undefined;
+          setMemories(rows);
+          return rows;
+        }, "Consultando memórias");
+        if (!records) return local("Não consegui atualizar as memórias nesta sessão. Nenhum conteúdo foi enviado à IA.");
+        openWindow("memory-search", "Memórias N.E.X", {
+          kind: "memory", query: intent.query, module: intent.module,
+        });
+        return local("Consulta de memórias preparada. A busca usa os registros autenticados, sem inferência.");
+      }
+      if (intent.kind === "operationHistory") {
+        const data=await run(signal=>nexRequest<unknown>("operations/history",undefined,"GET",signal),"Consultando recibos");
+        if(!Array.isArray(data))return local("Não consegui consultar o histórico de operações nesta sessão.");
+        const rows=data.slice(0,20).flatMap(item=>{
+          if(!item||typeof item!=="object"||!Object.hasOwn(operationKinds,item.kind))return [];
+          const receipt=item.receipt;
+          return [{title:operationKinds[item.kind as keyof typeof operationKinds],status:receipt?.applied===true?"Confirmada":item.state==="pending"?"Resultado pendente":"Não confirmada",note:String(item.created_at??"")+" · "+(receipt?.applied===true?"Recibo registrado no destino.":"Não repita automaticamente; confira o destino."),webViewLink:receipt?.href}];
+        });
+        openWindow("operation-history","Histórico de operações",{kind:"data",data:{summary:rows.length+" operações recentes registradas. Não inclui todas as ações locais.",records:rows}});
+        return local("Abri os recibos das últimas operações registradas, incluindo resultados pendentes. Nenhuma operação foi repetida.");
+      }
+      if (intent.kind === "capabilities") {
+        const current = await run(signal=>nexRequest<NexStatus>("status",undefined,"GET",signal),"Verificando conexões");
+        if(!current) return local("Não consegui verificar as conexões remotas nesta sessão. Comandos locais e acesso direto Google continuam disponíveis.");
+        setStatus(current);
+        const rows = [
+          {title:"Motor local",status:"Disponível",note:"Comandos determinísticos, sem consumo de IA."},
+          {title:"Google",status:current.google?"Autorizado":"Sem autorização confirmada",note:current.google?"Escopos da sessão: "+current.google.scopes.join(", "):"Acesso direto pelo navegador continua disponível."},
+          ...Object.entries(current.providers).map(([provider,enabled])=>({title:provider,status:enabled?"Habilitado":"Desabilitado",note:"Estado da configuração, não teste de chamada."})),
+        ];
+        openWindow("nex-capabilities","Estado do sistema",{kind:"data",data:{records:rows}});
+        return local("Abri o diagnóstico das conexões. Nenhuma chamada de inferência foi feita.");
+      }
+      if (intent.kind === "prepareFocus") {
+        navigate("/foco?"+new URLSearchParams({minutes:String(intent.minutes)}));
+        return local("Abri o Foco com a duração solicitada. Uma sessão em andamento tem precedência; não iniciei nem encerrei o cronômetro.");
+      }
+      if (intent.kind === "projectPlan") {
+        if(workspace.loading||workspace.error)return local("Os projetos ainda não estão disponíveis.");
+        const matches=workspace.workspace.projects.filter(p=>p.name.localeCompare(intent.title,"pt-BR",{sensitivity:"base"})===0);
+        if(matches.length!==1)return local("Não encontrei um único projeto com esse nome. Consulte os projetos antes de planejar.");
+        openWindow("plan:"+matches[0].id,"Plano · "+matches[0].name,{kind:"plan",minutes:45,projectId:matches[0].id});
+        return local("Preparei o planejamento do projeto com os horários e missões carregados. Nenhum registro foi alterado.");
+      }
       if (intent.kind === "briefing") {
         if (workspace.loading || workspace.error) return local("Os dados do NexOS ainda não estão disponíveis. Atualize sua sessão antes do briefing.");
         const result = briefingReadout(workspace.workspace);
@@ -331,6 +393,47 @@ function useOwner() {
         return local(
           "Abri os comandos locais. Consultas não usam inferência; escritas continuam exigindo confirmação.",
         );
+      }
+      if (intent.kind === "googleLaunch") {
+        openWindow("google-launch", "Central Google", {kind:"data",data:{service:"launcher",summary:"Acesso pela sessão do navegador. Nenhum dado foi lido ou enviado à IA.",records:googleLaunchRows(intent.target,intent.query)}});
+        return local("Preparei os acessos Google. Abra o serviço na janela usando sua conta já conectada.");
+      }
+      if (intent.kind === "googlePlan") {
+        if(workspace.loading||workspace.error)return local("O workspace local não está disponível. Nenhum planejamento combinado foi calculado.");
+        const day=dateKey();
+        const result=await run(async signal=>{
+          const response=await nexRequest<{data:unknown}>("google/read",{service:"calendar",period:"today"},"POST",signal);
+          return signal.aborted?undefined:response;
+        },"Cruzando agenda e missões");
+        if(!result||dateKey()!==day)return local("Não confirmei a agenda Google desta data. Não calculei uma janela livre sem essa informação.");
+        const blockers=googlePlanningBlockers(result.data);
+        if(!blockers)return local("A agenda Google retornou uma página incompleta ou horários inválidos. Não vou apresentar disponibilidade como confirmada.");
+        const now=new Date(),plan=buildExecutionPlan(workspace.workspace,intent.minutes,undefined,now,"fit",blockers);
+        const clock=(d:Date)=>new Intl.DateTimeFormat("pt-BR",{hour:"2-digit",minute:"2-digit",timeZone:APP_TIMEZONE}).format(d);
+        const summary=plan.available+" min na janela imediata · "+plan.plannedMinutes+" min planejados. Consulta pontual do calendário primário Google e horários locais carregados; não reserva horários.";
+        openWindow("google-plan","Plano combinado · Google + NexOS",{kind:"data",data:{summary,sectors:[
+          {module:"calendario",records:[{title:"Capacidade restante até meia-noite",note:plan.capacity.freeMinutes+" min livres · "+plan.capacity.busyMinutes+" min ocupados"},...(plan.blocker?[{title:plan.blocker.title,note:clock(plan.blocker.start)+" a "+clock(plan.blocker.end)+" · "+plan.blocker.source}]:[]),...plan.capacity.free.slice(0,6).map(slot=>({title:clock(new Date(slot.start))+" a "+clock(new Date(slot.end)),note:"Intervalo livre nos dados consultados"}))]},
+          {module:"missoes",records:plan.steps.map(step=>({...step.mission,note:clock(step.start)+" a "+clock(step.end)+" · "+step.minutes+" min"+(step.estimated?" estimados":"")}))},
+        ]}});
+        return local(summary);
+      }
+      if (intent.kind === "googleRead") {
+        const request = intent.request;
+        if (request.id) {
+          openWindow("file:"+request.service+":"+request.id, "Google · "+request.service, {kind:"google",service:request.service,resource:request.id});
+          return local("Preparei a consulta do arquivo indicado. A janela verificará a autorização existente; não li o arquivo ainda.");
+        }
+        const result = await run(signal => nexRequest<{service:string;data:{items?:unknown[];files?:unknown[]};limited:boolean}>("google/read",request,"POST",signal),"Consultando Google");
+        if (!result) {
+          const rows=request.query?[{title:"Buscar no Google Drive",webViewLink:driveSearchLink(request.query),note:"Pesquisa na conta do navegador; não é leitura pelo N.E.X."}]:googleLaunchRows(request.service==="calendar"?"calendar":"drive");
+          openWindow("google-fallback","Google · acesso direto",{kind:"data",data:{service:"launcher",summary:"Consulta da API não confirmada. Abra o serviço no navegador conectado.",records:rows}});
+          return local("Não consegui confirmar a consulta da API Google. Deixei o acesso direto disponível.");
+        }
+        const rows=result.data.items??result.data.files??[];
+        const signals=request.service==="calendar"?googleCalendarSignals(rows):null;
+        const summary=signals ? rows.length+" eventos retornados · "+signals.current.length+" em andamento · "+(signals.next.length?"Próximo: "+signals.next.map(e=>e.title).join(", "):"Nenhum próximo evento neste recorte") : rows.length+" arquivos retornados dentro das permissões existentes.";
+        openWindow("google-targeted","Google · consulta",{kind:"data",data:{...result,summary,filtered:true}});
+        return local(summary+". Consulta parcial, sem IA.");
       }
       if (intent.kind === "google") {
         openWindow(`panel:${intent.service}`, `Google · ${intent.service}`, {
@@ -362,6 +465,10 @@ function useOwner() {
       if (workspace.loading || workspace.error) {
         setError(workspace.error ?? "Aguarde os dados do NexOS.");
         return;
+      }
+      if (intent.kind === "weeklyPlan") {
+        openWindow("weekly-plan", "Planejamento semanal", {kind:"weeklyPlan",minutes:intent.minutes});
+        return local("Preparei uma proposta para os próximos sete dias, com limite de "+intent.minutes+" minutos de missões por dia. Nenhum horário foi reservado.");
       }
       if (intent.kind === "plan") {
         openWindow("execution-plan", "Planejar próximo bloco", {
@@ -479,6 +586,7 @@ function useOwner() {
         return local(result.reply);
       }
     }
+    if (/^(?:n\.?e\.?x\.?[, ]+)?preparar sequ[eê]ncia\s*:/i.test(input.trim())) return local("Sequência inválida. Use de duas a três operações independentes reconhecidas, separadas por |. Nenhuma foi preparada.");
     if (!useAI) {
       openWindow("help", "Comandos sem IA", { kind: "help" });
       return local(
@@ -510,6 +618,8 @@ function useOwner() {
         ? { ...answer.proposal, id: crypto.randomUUID() }
         : undefined;
       const operationId = answer.operation ? crypto.randomUUID() : undefined;
+      const workflow=makeWorkflow(answer.operations);
+      if(workflow)openWorkflow(workflow,surfaceVersion.current===requestSurface);
       if (proposal)
         setProposals((old) => ({ ...old, [proposal.id]: proposal }));
       openReply(
@@ -530,6 +640,7 @@ function useOwner() {
             operationId,
             panels: answer.panels,
             proposal,
+            workflow,
           },
         ].slice(-40),
       );
@@ -637,6 +748,7 @@ function useOwner() {
     minimizeWindow,
     showWindows,
     openReply,
+    openWorkflow,
     openArea,
     prepareProposal: (kind: "mission" | "inbox", title: string) => {
       if (!title.trim() || title.length > 200) {

@@ -3,6 +3,7 @@ export const UI_EVENTS = {
   nexWindow: "nexos:nex-window",
   nexInspect: "nexos:nex-inspect",
   nexSettings: "nexos:nex-settings",
+  nexMac: "nexos:nex-mac",
   shellPreferences: "nexos:shell-preferences",
   inspect: "nexos:inspect",
   command: "nexus:command",
