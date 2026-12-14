@@ -439,3 +439,14 @@
 
 .academic-observatory .academic-timetable{border-radius:12px;}
 .academic-register-heading h2{letter-spacing:-.035em;}
+
+/* A29 · recall instrument, using the studies owner and existing material. */
+.recall-studio{min-width:0}
+.recall-studio .view-switcher{margin-block:12px}
+.recall-card{display:grid;gap:14px;padding:20px;border:1px solid var(--hairline);border-radius:12px;background:var(--material);min-width:0;overflow-wrap:anywhere}
+.recall-card h3{font:500 clamp(18px,3vw,28px)/1.5 var(--nx-heading);white-space:pre-wrap;margin:0}
+.recall-answer{border-top:1px solid var(--hairline);padding-top:16px;white-space:pre-wrap;line-height:1.65}
+.recall-grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.recall-library{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.recall-studio .nex-compose{margin-block:12px}
+@media(max-width:560px){.recall-grades{grid-template-columns:repeat(2,minmax(0,1fr))}.recall-card{padding:14px}}
