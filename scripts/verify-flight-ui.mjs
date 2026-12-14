@@ -95,6 +95,16 @@ try {
         await page.locator(".nex-stage-assembly").waitFor({state:"visible"});
         assert.ok(page.url().endsWith("/nex"));
         await page.locator(".nex-command-bay").waitFor({state:"visible"});
+        const orbitField=page.locator(".orbit-immersive");
+        assert.equal(await orbitField.locator(".orbit-hud-bank").count(),0);
+        await orbitField.getByRole("button",{name:"Telemetria",exact:true}).click();
+        await orbitField.locator("#orb-hud-telemetry").waitFor({state:"visible"});
+        await orbitField.getByRole("button",{name:"Recolher telemetria"}).click();
+        assert.equal(await orbitField.locator(".orbit-hud-bank").count(),0);
+        await orbitField.getByRole("button",{name:"Diagnóstico",exact:true}).click();
+        await orbitField.locator("#orb-hud-diagnostics").waitFor({state:"visible"});
+        await orbitField.getByRole("button",{name:"Recolher diagnóstico"}).click();
+        assert.equal(await orbitField.locator(".orbit-hud-bank").count(),0);
         await page.getByRole("button",{name:"Conversa",exact:true}).click();
         await page.locator("#nex-input").waitFor({state:"visible"});
         await page.getByRole("button",{name:"Comando",exact:true}).click();

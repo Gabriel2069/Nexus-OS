@@ -11,6 +11,9 @@ import { useEffect, useRef, useState } from "react";
 import { useNexVoice } from "../lib/use-nex-voice";
 import {
   ArrowUpRight,
+  Activity,
+  MessageSquare,
+  SlidersHorizontal,
   Settings2,
   Radio,
   RefreshCw,
@@ -46,6 +49,11 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
   }, []);
   const [input, setInput] = useState("");
   const [view, setView] = useState<"cockpit" | "conversation" | "stage">("cockpit");
+  const [sector,setSector]=useState<"telemetry"|"diagnostics"|"context"|null>(null);
+  const [transcript,setTranscript]=useState(false);
+  const previousMessages=useRef(nex.messages.length);
+  const immersive=!compact&&view!=="conversation";
+  useEffect(()=>{if(nex.messages.length>previousMessages.current)setTranscript(true);previousMessages.current=nex.messages.length;},[nex.messages.length]);
   const [memory, setMemory] = useState("");
   const [disconnecting, setDisconnecting] = useState(false);
   const [deleting, setDeleting] = useState("");
@@ -89,7 +97,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
   useEffect(() => {
     const log = messagesRef.current;
     if (log && nex.messages.length) log.scrollTop = log.scrollHeight;
-  }, [nex.messages.length]);
+  }, [nex.messages.length,transcript,view]);
   async function submit() {
     const result = await nex.send(input);
     if (result) {
@@ -281,7 +289,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
     </>
   );
   return (
-    <div className={`nex-console ${compact ? "nex-console--compact" : "nex-cinematic orbit-holographic"}`} data-view={compact ? "cockpit" : view}>
+    <div className={`nex-console ${compact ? "nex-console--compact" : "nex-cinematic orbit-holographic"+(immersive?" orbit-immersive":"")}`} data-view={compact ? "cockpit" : view}>
       <header className="nex-heading">
         <div className="nex-heading__title">
           <span className="eyebrow">Assistente pessoal</span>
@@ -328,10 +336,11 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
           verificada abaixo.
         </p>
       )}
-      <div className="nex-workspace">
-        {!compact && view!=="conversation" && <OrbitHolographicHUD minute={Math.floor(time.getTime()/60000)} phase={phase} disabled={locked} run={command=>void nex.send(command)} onSettings={settings.show}/> }
+      <div className="nex-workspace" data-sector={immersive?sector??"none":"none"} data-transcript={compact||view==="conversation"||transcript}>
+        {immersive && (sector==="telemetry"||sector==="diagnostics") && <OrbitHolographicHUD sector={sector} onClose={()=>setSector(null)} minute={Math.floor(time.getTime()/60000)} phase={phase} disabled={locked} run={command=>void nex.send(command)} onSettings={settings.show}/> }
         {!compact && <div className="nex-hud-banner"><span><Radio size={14}/> ORB</span><span><ShieldCheck size={14}/>{nex.useAI ? "IA opcional" : "Processamento local"}</span><span>{nex.share ? "Contexto autorizado" : "Contexto privado"}</span></div>}
-        <aside className="nex-command-rail" aria-label="Seu contexto no Orbit">
+        <aside className="nex-command-rail" aria-label="Seu contexto no Orbit" data-revealed={!immersive||sector==="context"}>
+          {immersive&&<header className="orbit-context-heading"><strong>Contexto e instrumentos</strong><button className="icon-button" aria-label="Recolher contexto" onClick={()=>setSector(null)}><X size={16}/></button></header>}
           {!compact && view==="conversation" && <NexBriefing disabled={locked} run={(command) => void nex.send(command)} />}
           <section className="nex-live-block">
             <span className="eyebrow">Instrumentos</span>
@@ -407,7 +416,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
           {!compact && view==="stage" && <div className="orbit-stage-horizon" aria-hidden="true"><i/><i/><i/></div>}
           {!compact && <div className="nex-reactor-index"><span>Núcleo ORB</span><span className="orbit-core-mode">{nex.useAI?"IA opcional":"Modo local"}</span></div>}
           <div className="nex-stage-assembly">
-          {!compact&&view!=="conversation"&&<><div className="orbit-hud-quadrant orbit-hud-quadrant--top"><span>ORB</span><small>NÚCLEO ÓPTICO</small></div><div className="orbit-hud-quadrant orbit-hud-quadrant--bottom"><small>{nex.useAI?"IA OPCIONAL":"MOTOR LOCAL"}</small><span>{state}</span></div></>}
+          {immersive&&<svg className="orbit-field-geometry" viewBox="0 0 900 460" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><radialGradient id="orb-field-light"><stop stopColor="#7bc7ef" stopOpacity=".12"/><stop offset="1" stopColor="#7bc7ef" stopOpacity="0"/></radialGradient></defs><ellipse cx="450" cy="223" rx="420" ry="211" fill="url(#orb-field-light)"/><g fill="none" stroke="currentColor"><ellipse cx="450" cy="223" rx="339" ry="151" strokeOpacity=".19" transform="rotate(-10 450 223)"/><ellipse cx="450" cy="223" rx="377" ry="186" strokeOpacity=".12" transform="rotate(9 450 223)"/><path d="M20 88H156L242 150M880 88H744L658 150M20 358H156L242 296M880 358H744L658 296" strokeOpacity=".24"/><path d="M450 0V42M450 404V458M0 223H92M808 223H900" strokeOpacity=".2" strokeDasharray="2 6"/></g></svg>}
           
           <NexOrbitalCore
             state={
@@ -424,9 +433,10 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
             coreRef={coreRef}
           />
           </div>
+          {immersive&&<nav className="orbit-radial-controls" aria-label="Instrumentos holográficos"><button type="button" className="orbit-sector-toggle" aria-expanded={sector==="telemetry"} aria-controls="orb-hud-telemetry" onClick={()=>setSector(v=>v==="telemetry"?null:"telemetry")}><Activity size={18}/><span>Telemetria</span></button><button type="button" className="orbit-sector-toggle" aria-expanded={transcript} onClick={()=>setTranscript(v=>!v)}><MessageSquare size={18}/><span>Transmissão{nex.messages.length>0?" · "+nex.messages.length:""}</span></button><button type="button" className="orbit-sector-toggle" aria-expanded={sector==="diagnostics"} aria-controls="orb-hud-diagnostics" onClick={()=>setSector(v=>v==="diagnostics"?null:"diagnostics")}><Radio size={18}/><span>Diagnóstico</span></button><button type="button" className="orbit-sector-toggle" aria-expanded={sector==="context"} onClick={()=>setSector(v=>v==="context"?null:"context")}><SlidersHorizontal size={18}/><span>Contexto</span></button></nav>}
           <div className="nex-core-identity">
             <span className="eyebrow">{compact ? "Inteligência pessoal" : "Assistente pessoal"}</span>
-            {compact && <h2>ORB</h2>}
+            {(compact||immersive) && <h2>ORB</h2>}
             <p className="nex-phase-label" role="status"><i aria-hidden="true" />{state}</p>
           </div>
 
@@ -445,7 +455,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
           className="nex-dialogue"
           title="Conversa"
           action={
-            <button
+            <div className="orbit-transcript-actions">{immersive&&<button className="icon-button" aria-label="Recolher transmissão" onClick={()=>setTranscript(false)}><Minimize2 size={16}/></button>}<button
               className="icon-button"
               disabled={nex.busy}
               aria-label="Limpar conversa"
@@ -453,7 +463,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
               onClick={nex.clear}
             >
               <X size={16} />
-            </button>
+            </button></div>
           }
         >
           <div
