@@ -209,6 +209,8 @@ export function RoutinesPage() {
       </section>
 
       </section>
+      <section className="orbit-routine-path" aria-label="Sequência das rotinas de hoje"><header><div><span className="eyebrow">Ritmo de hoje</span><h2>Percurso diário</h2></div><strong>{done}/{total} etapas</strong></header>
+      <div className="orbit-routine-periods">{(["morning","afternoon","evening","anytime"] as const).map((period,index)=>{const rows=todayRoutines.filter(r=>r.period===period);return <div className="orbit-routine-period" key={period}><header><span className="orbit-period-marker">{["01","02","03","04"][index]}</span><strong>{["Manhã","Tarde","Noite","Flexível"][index]}</strong></header>{rows.length?rows.map(r=>{const items=r.routine_items??[],n=items.filter(i=>completed.has(i.id)).length;return <button key={r.id} type="button" disabled={busy} aria-pressed={selectedId===r.id} onClick={()=>inspect(r.id)}><span>{r.name}</span><strong>{n}/{items.length}</strong><div className="orbit-routine-steps" aria-hidden="true">{items.slice(0,24).map(i=><i key={i.id} data-done={completed.has(i.id)}/>)}</div>{items.length>24&&<small>Primeiras 24 etapas</small>}</button>}):<small>Nenhuma prevista</small>}</div>})}</div><small className="muted">Organização pelo período cadastrado, sem horários ou sequências obrigatórias inventados.</small></section>
       <RoutineRhythm />
       <div className="rhythm-register-heading"><span className="eyebrow">Sequências registradas</span><h2>Rituais do cotidiano</h2></div>
       <section
