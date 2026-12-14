@@ -1,0 +1,40 @@
+name: Orbit · candidate macOS
+on:
+  push:
+    branches: [orbit/midnight-system]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: orbit-macos-candidate
+  cancel-in-progress: true
+jobs:
+  web-check:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run check
+  macos:
+    needs: web-check
+    if: github.event.repository.private == false
+    runs-on: macos-15-intel
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash -n scripts/build-orbit-macos.sh
+      - run: bash scripts/build-orbit-macos.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Orbit-macOS-candidate
+          path: |
+            build/orbit-macos/Orbit-*-candidate.dmg
+            build/orbit-macos/SHA256SUMS.txt
+          retention-days: 7
+          if-no-files-found: error

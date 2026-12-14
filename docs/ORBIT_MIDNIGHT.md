@@ -1,0 +1,19 @@
+# Orbit · Midnight System
+
+Decisão do usuário em 13/12/2026: NexOS passa a Orbit, N.E.X passa a ORB; extensão principal do ecossistema Orbit Click/Deck, preservando o universo espacial. [Referência canônica](https://github.com/Gabriel2069/Oficina/blob/26ee4406e0e1443529bc88c8aa98548269f13ca1/docs/identidade/orbit-midnight/README.md). Base ab9686a0caffa95eefb4dc4e30e5a43cb21d9d69. IDs O01/O02.
+
+## Nesta revisão
+
+- Navegação direta e agrupada para todos os destinos, ORB fixo no rodapé; busca e ações existentes.
+- Painel ORB responsivo em Agora, Hoje e Projetos com contagens reais da workspace e acessos existentes; sem indicadores inventados ou novas chamadas de IA.
+- Núcleo óptico SVG estático substitui desenho contínuo do holograma nesta superfície, mantendo o contrato de estado e ref; profundidade simulada, não render 3D.
+- Paleta Midnight, Glacier, materiais e transições no proprietário CSS existente; aparência clara, preferências e movimento reduzido preservados. Home e portfólio reorganizados nos respectivos proprietários.
+- Nomes e marca principais, PWA e abertura; IDs técnicos, nomes de componentes, arquivos, chaves de armazenamento, /nex e /api/nex preservados para não quebrar dados e integrações. Revisão editorial dos demais textos, ícones PNG de instalação iOS e acabamento individual de todos os módulos ainda pendentes.
+
+## Desktop
+
+O app nativo é um cliente WebKit do serviço existente https://nexos.gtadeusz.workers.dev, não uma cópia offline da base nem um servidor adicional. Não muda domínio, autenticação ou APIs. O DMG candidato abre a versão efetivamente implantada nesse endereço; o revisual só aparece nele após integrar e publicar o frontend. OAuth em navegador externo e retorno de sessão, notificações, voz, bridges locais e estado autenticado precisam de teste físico. Nenhuma permissão nativa adicional concedida automaticamente. Assinatura ad hoc, sem notarização paga. A CI verifica pacote universal e disponibiliza artefato candidato; release final requer validação e autorização. Custo adicional R$0.
+
+## Crivo
+
+Verificação de regressão existente (npm run check), renderização desktop/mobile e fluxo de sessão; macOS: compilação, assinatura, DMG e teste de abertura. Não afirmar que estas provas passaram antes de consultar resultados.

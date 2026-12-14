@@ -17,7 +17,7 @@ export function NexBriefing({ disabled, run }: { disabled: boolean; run: (comman
     };
   }, []);
   const briefing = useMemo(() => operationalBriefing(workspace, now), [workspace, now]);
-  if (loading || error) return <section className="nex-briefing" aria-label="Briefing operacional"><p role={error ? "alert" : "status"}>{error ? "Briefing indisponível. Confira a conexão do NexOS." : "Carregando seu contexto…"}</p></section>;
+  if (loading || error) return <section className="nex-briefing" aria-label="Briefing operacional"><p role={error ? "alert" : "status"}>{error ? "Briefing indisponível. Confira a conexão do Orbit." : "Carregando seu contexto…"}</p></section>;
   const nextEvent = briefing.events[0];
   const entries = [
     { label: "Agenda restante", value: String(briefing.events.length), detail: nextEvent ? formatOccurrenceTime(nextEvent) + " · " + nextEvent.title : "Sem compromissos restantes", command: "O que tenho hoje?", Icon: CalendarDays },

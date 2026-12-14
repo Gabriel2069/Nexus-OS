@@ -168,7 +168,7 @@ export function CommandPalette() {
     <ModalSurface
       className="overlay nexus-command-overlay"
       initialFocus={input}
-      label="Explorar NexOS"
+      label="Explorar Orbit"
       onClose={close}
     >
       <section className="command-palette navigator">
@@ -193,7 +193,7 @@ export function CommandPalette() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Área, missão ou projeto…"
-            aria-label="Pesquisar no NexOS"
+            aria-label="Pesquisar no Orbit"
             role="combobox"
             aria-expanded="true"
             aria-controls="command-results"

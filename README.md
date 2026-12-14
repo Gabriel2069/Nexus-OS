@@ -1,4 +1,4 @@
-# NexOS
+# Orbit (anteriormente NexOS)
 
 Um sistema operacional pessoal web para rotina, execução, foco, projetos, conhecimento e progressão gamificada. O NexOS nasceu no Notion; esta versão deixa de imitar páginas e passa a operar como um app próprio.
 
@@ -107,3 +107,7 @@ No NexOS, dados passam a ser relacionais, ações podem ser transacionais, gráf
 Consulte [a direção visual](DESIGN.md), [o sistema de estilos](docs/STYLE_SYSTEM.md) e [a revisão da base](docs/FOUNDATION_REVIEW.md) antes de novas mudanças. Use `npm ci` e `npm run check`. Demonstração isolada: `VITE_NEXOS_DEMO=true npm run dev`; não habilite essa opção em produção.
 
 O índice de decisões, notas e sequência de trabalho fica em [docs/INDEX.md](docs/INDEX.md).
+
+## Identidade Orbit
+
+A decisão de 13/12/2026 adota Orbit e ORB como nomes públicos. Consulte [ORBIT_MIDNIGHT.md](docs/ORBIT_MIDNIGHT.md). A infraestrutura e os identificadores de domínio anteriores permanecem por compatibilidade.
