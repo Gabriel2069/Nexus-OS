@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { BookOpen, Link2, Download, Upload, Plus, ArrowUpRight } from "lucide-react";
+import { isDemoMode } from "../lib/supabase";
 import { useNexus } from "../context/NexusContext";
 import { SurfaceCard } from "./SurfaceCard";
 import { MAX_NOTES, noteDraft, searchNotes, noteConnections, parseNotes, serializeNotes, mergeNotes, removeNote, safeReference, type Note } from "../lib/knowledge-notes";
 
 export function KnowledgeStudio({referencesOnly=false}:{referencesOnly?:boolean}){
   const {userId}=useNexus();
-  return userId?<KnowledgeOwner key={userId+":"+referencesOnly} owner={userId} referencesOnly={referencesOnly}/>:<SurfaceCard title="Acervo de notas" eyebrow="Segundo cérebro"><p>Entre na sua conta para consultar o acervo local.</p></SurfaceCard>;
+  const owner = userId ?? (isDemoMode ? "demo" : null);
+  return owner?<KnowledgeOwner key={owner+":"+referencesOnly} owner={owner} referencesOnly={referencesOnly}/>:<SurfaceCard title="Acervo de notas" eyebrow="Segundo cérebro"><p>Entre na sua conta para consultar o acervo local.</p></SurfaceCard>;
 }
 function KnowledgeOwner({owner,referencesOnly}:{owner:string;referencesOnly:boolean}){
   const key="nexos:knowledge:v1:"+owner;
@@ -48,7 +50,7 @@ function KnowledgeOwner({owner,referencesOnly}:{owner:string;referencesOnly:bool
     }catch{setError("Não foi possível salvar. O acervo anterior foi preservado.");return false;}
   }
   const all=notes??[];
-  const visible=searchNotes(all,query,tag).filter(n=>!referencesOnly||n.source!==null);
+  const visible=searchNotes(all,query,all.some(n=>n.tags.includes(tag))?tag:"").filter(n=>!referencesOnly||n.source!==null);
   const current=all.find(n=>n.id===selected);
   const connected=current?noteConnections(all,current.id):null;
   const tagList=[...new Set(all.flatMap(n=>n.tags))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
@@ -76,6 +78,7 @@ function KnowledgeOwner({owner,referencesOnly}:{owner:string;referencesOnly:bool
     finally{if(file.current)file.current.value="";}
   }
   return <SurfaceCard tone="violet" eyebrow="Acervo conectado" title={referencesOnly?"Referências pessoais":"Caderno de conhecimento"} className="knowledge-studio">
+    {owner==="demo"&&<p role="status">Demonstração local isolada. Não é seu acervo real.</p>}
     <p className="muted">Notas e vínculos locais por conta e navegador, sem sincronização, criptografia própria ou envio à IA. Exporte backups e não armazene dados sensíveis.</p>
     {error&&<p role="alert">{error}</p>}{message&&<p role="status">{message}</p>}
     {notes===null?<button className="secondary-button" onClick={reload}>Tentar carregar</button>:<>
