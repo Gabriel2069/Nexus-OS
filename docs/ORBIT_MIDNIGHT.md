@@ -103,3 +103,7 @@ PR #55 integrada c8aece7; Verify e Workers Builds da main aprovados. Relato do u
 ## O23 · Crivo 06 no ícone nativo
 
 Base `c424cd430344750f4f6a01784a2087ecadf7aa67`, vetores oficiais aprovados no Crivo 06. Run 49215591194 compilou com sucesso, mas não publicou uma atualização porque o Info.plist continuava em 0.3.4. O gerador nativo ainda utilizava as cores e espessuras de O20. Atualizado MakeIcon.swift para reproduzir o SVG oficial: anel 110, órbita 58, degradês diagonais, satélite e fundo preservados. Versão 0.3.5 (build 6) para a distribuição existente. Sem alteração no atualizador, bundle ID, dados, permissões, assinatura ou interface web. A publicação dependerá do gate existente de build universal, ICNS, assinatura, DMG, ZIP e hashes. Validação física no Mac permanece pendente.
+
+## O24 · Peso óptico do símbolo Orbit
+
+Feedback do titular após a instalação 0.3.5: símbolo mais pesado que a família. Revisão localizada: anel 110 → 90, órbita 58 → 48, sem mudar geometria central, satélite, paleta ou fundo. SVGs oficiais e gerador ICNS sincronizados; 0.3.6 (build 7). Preserva atualizador e dados. Aceite físico pendente.

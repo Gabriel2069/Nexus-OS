@@ -1,6 +1,6 @@
 import AppKit
 
-// Native rendering of the approved Crivo 06 public/nexos-app-icon.svg.
+// Native rendering of the Crivo 06 optical-weight revision public/nexos-app-icon.svg.
 // Preserve the 1024-unit geometry, layer order, stroke widths and diagonal gradients.
 // The SVG uses a top-left origin, so flip the drawing coordinate system.
 let folder = URL(fileURLWithPath: CommandLine.arguments[1], isDirectory: true)
@@ -52,12 +52,12 @@ func image(_ size: Int) throws -> Data {
     }
     var orbitTransform = CGAffineTransform(translationX: 512, y: 512).rotated(by: -.pi / 5)
     let ellipse = CGPath(ellipseIn: CGRect(x: -326, y: -120, width: 652, height: 240), transform: &orbitTransform)
-    paint(ellipse, gradient: orbitGradient, width: 58)
+    paint(ellipse, gradient: orbitGradient, width: 48)
 
     let ring = CGMutablePath()
     ring.addArc(center: CGPoint(x: 512, y: 512), radius: 270,
                 startAngle: -.pi / 60, endAngle: 298 * .pi / 180, clockwise: false)
-    paint(ring, gradient: mainGradient, width: 110)
+    paint(ring, gradient: mainGradient, width: 90)
 
     let front = CGMutablePath()
     front.move(to: CGPoint(x: 326, y: 0))
@@ -65,7 +65,7 @@ func image(_ size: Int) throws -> Data {
     front.addCurve(to: CGPoint(x: 0, y: 120), control1: CGPoint(x: 326, y: 120*k), control2: CGPoint(x: 326*k, y: 120))
     front.addCurve(to: CGPoint(x: -326, y: 0), control1: CGPoint(x: -326*k, y: 120), control2: CGPoint(x: -326, y: 120*k))
     if let transformed = front.copy(using: &orbitTransform) {
-        paint(transformed, gradient: orbitGradient, width: 58)
+        paint(transformed, gradient: orbitGradient, width: 48)
     }
     let satellite = CGPath(ellipseIn: CGRect(x: 775.740-44, y: 320.382-44, width: 88, height: 88), transform: nil)
     paint(satellite, gradient: mainGradient)
