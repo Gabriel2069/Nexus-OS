@@ -457,3 +457,35 @@ test("A26 routine history counts actual unique completions and never retroactive
   assert.equal(routineRhythm(routines,[],"2026-12-14").activeDays,0);
   assert.deepEqual(records,before);
 });
+
+test("A27 campaign atlas keeps recorded progress, paused projects and blocked missions distinct", async () => {
+  const {campaignAtlas,challengeDraft}=await import("../src/lib/campaign-atlas.ts");
+  const w=workspace({
+    projects:[{id:"p",name:"Campanha",status:"Ativo",priority:"Alta",progress:42},{id:"q",name:"Pausa",status:"Em espera",priority:"Média",progress:110}],
+    attributes:[{id:"a",label:"Intelecto",level:2}],
+    missions:[mission("one",{project_id:"p",attribute_id:"a",mission_type:"Desafio"}),
+      mission("boss",{project_id:"p",mission_type:"Boss",status:"Bloqueada"}),
+      mission("paused",{project_id:"q",attribute_id:"a",mission_type:"Desafio",priority:"Crítica"}),
+      mission("done",{project_id:"p",mission_type:"Desafio",status:"Feita"})],
+  });
+  const before=structuredClone(w);
+  const atlas=campaignAtlas(w,now);
+  assert.equal(atlas.campaigns[0].progress,42);
+  assert.equal(atlas.campaigns[0].blocked,1);
+  assert.equal(atlas.campaigns[0].bosses,1);
+  assert.equal(atlas.campaigns[0].next.id,"one");
+  assert.equal(atlas.campaigns[1].next,null);
+  assert.equal(atlas.campaigns[1].progress,100);
+  assert.equal(atlas.attributes[0].next.id,"one");
+  assert.equal(atlas.attributes[0].open,2);
+  assert.deepEqual(atlas.challenges.map(m=>m.id),["one","boss","paused"]);
+  const input={title:"  Desafio de revisão  ",minutes:30,projectId:"p",attributeId:"a"};
+  assert.deepEqual(challengeDraft(input,w),{title:"Desafio de revisão",options:{
+    mission_type:"Desafio",status:"A fazer",duration_minutes:30,project_id:"p",attribute_id:"a",
+    rank:"C",priority:"Média",xp_base:60,xp_bonus:0,coins_base:10}});
+  assert.equal(challengeDraft({...input,projectId:"q"},w),null);
+  assert.equal(challengeDraft({...input,attributeId:"absent"},w),null);
+  assert.equal(challengeDraft({...input,minutes:241},w),null);
+  assert.equal(challengeDraft({...input,title:" "},w),null);
+  assert.deepEqual(w,before);
+});
