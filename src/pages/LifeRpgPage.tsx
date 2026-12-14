@@ -19,6 +19,7 @@ import { ProgressRing } from "../components/ProgressRing";
 import { SurfaceCard } from "../components/SurfaceCard";
 import { RoutineRhythm } from "../components/RoutineRhythm";
 import { CampaignAtlas } from "../components/CampaignAtlas";
+import { RewardCatalog } from "../components/RewardCatalog";
 import { useNexus } from "../context/NexusContext";
 import { navigate } from "../lib/router";
 import { dateKey, civilDate, shiftDate } from "../lib/dates";
@@ -216,6 +217,7 @@ export function LifeRpgPage() {
       </section>
       <RoutineRhythm />
       <CampaignAtlas />
+      <RewardCatalog />
       <div className="evolution-atlas__heading"><span className="eyebrow">Jornada / continuidade</span><h2>Temporada e recompensas</h2></div>
       <section className="split-grid">
         <SurfaceCard
