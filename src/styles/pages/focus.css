@@ -819,3 +819,28 @@
 .atlas-shell .concentration-lens__axis{opacity:.72;}
 .concentration-chamber .focus-clock__ring{border-color:var(--orbit-edge);}
 .concentration-chamber .focus-console .primary-button{border-radius:99px;}
+
+/* O08 · instrument designed around the session; timing and controls remain original. */
+.atlas-shell .focus-page .focus-layout.concentration-chamber{max-width:none;grid-template-columns:minmax(0,1fr);gap:14px;}
+.atlas-shell .focus-page .concentration-chamber .focus-console{display:grid;grid-template-columns:minmax(0,1fr) minmax(215px,.82fr);grid-template-areas:"caption caption" "dial setup" "dial actions";align-items:center;gap:15px 24px;min-height:0;padding:clamp(18px,2.5vw,30px);border:1px solid transparent;border-radius:28px;background:radial-gradient(ellipse at 27% 52%,color-mix(in srgb,var(--violet) 17%,transparent),transparent 57%) padding-box,var(--orbit-major-face) padding-box,var(--orbit-optical-rim) border-box;box-shadow:var(--orbit-optical-shadow);}
+.atlas-shell .focus-page .concentration-chamber__caption{grid-area:caption;border-bottom:1px solid var(--orbit-edge);padding-bottom:11px;margin:0;text-align:left;}
+.atlas-shell .focus-page .orbit-focus-setup{grid-area:setup;align-self:end;text-align:left;display:grid;gap:9px;}
+.atlas-shell .focus-page .orbit-focus-actions{grid-area:actions;align-self:start;display:grid;gap:10px;text-align:left;min-width:0;}
+.atlas-shell .focus-page .orbit-focus-setup .eyebrow,.atlas-shell .focus-page .orbit-focus-actions .eyebrow{font-family:var(--nx-body);letter-spacing:0;text-transform:none;font-weight:600;color:var(--muted);}
+.atlas-shell .focus-page .concentration-lens{grid-area:dial;min-width:0;}
+.atlas-shell .focus-page .focus-clock{width:min(100%,280px);height:auto;margin:0;aspect-ratio:1;}
+.atlas-shell .focus-page:has(.focus-clock__ring) .orbit-focus-ring{display:grid;place-items:center;position:relative;width:100%;height:auto;aspect-ratio:1;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;filter:none;transform:none;}
+.atlas-shell .focus-page .orbit-focus-ring::before,.atlas-shell .focus-page .orbit-focus-ring::after{content:none;}
+.atlas-shell .focus-page .orbit-focus-dial{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.atlas-shell .focus-page .orbit-focus-ring .orbit-focus-reading{position:relative;z-index:1;display:grid;place-content:center;gap:8px;width:auto;height:auto;border:0;box-shadow:none;background:none;transform:none;}
+.atlas-shell .focus-page .orbit-focus-reading span{font-size:clamp(34px,4vw,49px);font-family:var(--nx-heading);font-weight:600;letter-spacing:-.055em;color:#f3f4f5;font-variant-numeric:tabular-nums;}
+.atlas-shell .focus-page .orbit-focus-reading small{font-size:11px;letter-spacing:.02em;color:#bcc5cd;}
+.atlas-shell .focus-page .concentration-chamber .focus-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0;}
+.atlas-shell .focus-page .focus-modes button{min-width:0;min-height:42px;border:1px solid transparent;background:var(--orbit-face) padding-box,var(--orbit-optical-rim) border-box;font-size:13px;}
+.atlas-shell .focus-page .focus-modes button.active{background:var(--orbit-selection);border-color:var(--blue);}
+.atlas-shell .focus-page .focus-mission-select{border-radius:12px;padding:10px 12px;background:var(--panel);margin:0;min-height:42px;max-width:none;}
+.atlas-shell .focus-page .focus-controls{display:flex;justify-content:center;gap:8px;margin:5px 0 0;}
+.atlas-shell .focus-page .focus-controls .focus-main{flex:1;min-width:0;}
+.atlas-shell .focus-page .concentration-chamber .focus-side{border:0;gap:12px;}
+.atlas-shell .focus-page .concentration-chamber .focus-side>.surface-card{border:1px solid transparent;border-radius:18px;background:var(--orbit-face) padding-box,var(--orbit-optical-rim) border-box;}
+@media(max-width:760px){.atlas-shell .focus-page .concentration-chamber .focus-console{grid-template-columns:minmax(0,1fr);grid-template-areas:"caption" "setup" "dial" "actions";gap:13px;}.atlas-shell .focus-page .concentration-chamber .focus-modes{grid-template-columns:repeat(4,minmax(0,1fr));}.atlas-shell .focus-page .focus-clock{width:min(100%,218px);}.atlas-shell .focus-page .focus-modes button{font-size:11px;}}

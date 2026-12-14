@@ -1209,3 +1209,9 @@ html.nexus-standalone .topbar {
 .atlas-shell .orbit-sidebar .orbit-nav-item .nav-item__icon{box-shadow:inset 0 1px 0 var(--nx-glass-highlight),0 2px 4px #0002;}
 .atlas-shell .orbit-sidebar .orbit-nav-item:hover:not([aria-current="page"]){background:var(--orbit-hover-gloss),var(--orbit-face);}
 .atlas-shell .orbit-sidebar .atlas-brand>div small{font-size:9px;letter-spacing:.07em;line-height:1.15;}
+
+/* O08 · sidebar context follows the same quieter visual language. */
+.atlas-shell .orbit-context-rail .orbit-rail-hero{background:radial-gradient(ellipse at 50% 38%,color-mix(in srgb,var(--blue) 14%,transparent),transparent 65%);padding-bottom:12px;}
+.atlas-shell .orbit-context-rail .orbit-rail-art{height:137px;}
+.atlas-shell .orbit-context-rail .orbit-rail-hero h2{font-size:20px;font-weight:620;}
+.atlas-shell .orbit-context-rail .orbit-rail-row{min-height:36px;}

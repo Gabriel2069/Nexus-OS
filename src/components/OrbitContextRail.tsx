@@ -28,7 +28,7 @@ export function OrbitContextRail({ pathname,onClose }: { pathname: string;onClos
     <header className="orbit-rail-top"><span><CircleDot size={13}/> ORB</span><button className="icon-button" onClick={onClose} aria-label="Recolher painel ORB"><PanelRightClose size={16}/></button></header>
     <div className="orbit-rail-hero">
       <button className="orbit-rail-expand" onClick={()=>navigate("/nex")} aria-label="Abrir central do ORB"><ArrowUpRight size={17}/></button>
-      <img className="orbit-rail-art" src="/orb-optical.svg" alt=""/><h2>Em sintonia.</h2><p>{isProjects?"Seu portfólio em perspectiva":"Seu contexto, agora"}</p>
+      <img className="orbit-rail-art" src="/orb-optical.svg" alt=""/><h2>{isProjects?"Portfólio":"Seu dia"}</h2><p>{isProjects?"Contexto dos projetos":"Resumo do ORB"}</p>
       <span className="orbit-rail-status"><CircleDot size={12}/>{nex.busy?"Processando":nex.useAI?"IA opcional":"Modo local"}</span>
     </div>
     <section className="orbit-rail-section"><h3>{isProjects?"Direção":"Panorama"}</h3>

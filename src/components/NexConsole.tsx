@@ -402,7 +402,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
           </section>
         </aside>
         <section className="nex-core-card" aria-label="Núcleo ORB" data-phase={phase}>
-          {!compact && <div className="nex-reactor-index"><span>Núcleo</span><span>ESTADO · {state}</span></div>}
+          {!compact && <div className="nex-reactor-index"><span>Núcleo</span><span>{state}</span></div>}
           <div className="nex-stage-assembly">
           
           <NexOrbitalCore
@@ -440,7 +440,6 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
         <SurfaceCard
           className="nex-dialogue"
           title="Conversa"
-          eyebrow={compact ? undefined : "Conversa"}
           action={
             <button
               className="icon-button"
@@ -462,7 +461,7 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
           >
             {!nex.messages.length && (
               <div className="nex-empty">
-                <div className="nex-transmission-mark" aria-hidden="true"><Radio size={27} /><i /><i /><i /></div>
+                <div className="nex-transmission-mark orbit-conversation-mark" aria-hidden="true"><img src="/orb-optical.svg" alt=""/></div>
                 <span className="eyebrow">ORB</span>
                 <h2>Como posso ajudar?</h2>
                 <p>
@@ -558,11 +557,11 @@ export function NexConsole({ compact = false }: { compact?: boolean }) {
           )}
           {compact && transmissionControls}
         </SurfaceCard>
-        {!compact && <section className="nex-command-bay" aria-label="Comando e transmissão"><div className="nex-command-bay__composer"><div className="nex-bay-label"><span>03 / COMANDO</span><span>{voice.active ? "Voz ativa" : "Entrada manual"}</span></div>{transmissionControls}<div className="nex-bay-voice">{voiceControls}</div></div><NexFlightDeck disabled={locked} run={(command) => void nex.send(command)} /></section>}
+        {!compact && <section className="nex-command-bay" aria-label="Comando e transmissão"><div className="nex-command-bay__composer"><div className="nex-bay-label"><span>Comandos e voz</span><span>{voice.active ? "Voz ativa" : "Entrada manual"}</span></div>{transmissionControls}<div className="nex-bay-voice">{voiceControls}</div></div><NexFlightDeck disabled={locked} run={(command) => void nex.send(command)} /></section>}
       </div>
       {!compact && nex.windows.length > 0 && (
         <section className="nex-window-shelf" aria-label="Instrumentos abertos nesta sessão">
-          <header><div><span className="eyebrow">Workspace orbital</span><strong>{nex.windows.length} de 6 instrumentos</strong></div><button className="text-button" onClick={() => nex.showWindows(false)}>Recolher todos</button></header>
+          <header><div><span className="eyebrow">Janelas abertas</span><strong>{nex.windows.length} de 6 instrumentos</strong></div><button className="text-button" onClick={() => nex.showWindows(false)}>Recolher todos</button></header>
           <div className="nex-window-shelf__items">{nex.windows.map(w => <button key={w.id} type="button" onClick={() => nex.focusWindow(w.id)} title={w.title}><PanelTop size={18}/><span><strong>{w.title}</strong><small>{w.body.kind === "operation" || w.body.kind === "proposal" ? "Ação / revisão" : w.minimized ? "Recolhido" : "Instrumento"}</small></span>{w.minimized ? <Maximize2 size={14}/> : <ArrowUpRight size={14}/>}</button>)}</div>
           <button className="text-button" onClick={() => nex.showWindows(true)}><Minimize2 size={14}/> Restaurar todos</button>
         </section>

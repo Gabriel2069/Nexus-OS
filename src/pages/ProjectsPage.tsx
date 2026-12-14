@@ -262,68 +262,7 @@ export function ProjectsPage() {
           {actionError}
         </p>
       )}
-      <section className="portfolio-constellation" aria-label="Mapa do portfólio">
-        <div className="portfolio-constellation__summary"><span className="eyebrow">CATÁLOGO / VISÃO GLOBAL</span><strong>{workspace.projects.length}</strong><span>Projetos registrados</span><button className="text-button" onClick={()=>{setPortfolioStatus("all");setMissingDirection(false);setQuery("");}}>Ver todos <ArrowRight size={14}/></button></div>
-        <div className="portfolio-constellation__orbit"><svg viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="82" fill="none" stroke="var(--hairline)" strokeDasharray="1 5"/><circle cx="90" cy="90" r="66" fill="none" stroke="var(--hairline)" strokeWidth="10"/>{projectStates.map(({status,count},i)=>{const total=workspace.projects.length;const start=projectStates.slice(0,i).reduce((sum,s)=>sum+s.count,0);return count>0&&total>0?<circle key={status} cx="90" cy="90" r="66" fill="none" stroke={["var(--muted)","var(--cyan)","var(--amber)","var(--green)","var(--violet)"][i]} strokeWidth="10" pathLength="100" strokeDasharray={`${count/total*100} 100`} strokeDashoffset={-start/total*100} transform="rotate(-90 90 90)"/>:null;})}</svg><div><strong>{active.length}</strong><small>EM ABERTO</small></div></div>
-        <div className="portfolio-constellation__states">{projectStates.map(({status,count},i)=><button key={status} type="button" aria-pressed={portfolioStatus===status} onClick={()=>{setPortfolioStatus(status);setMissingDirection(false);setQuery("");}}><i style={{background:["var(--muted)","var(--cyan)","var(--amber)","var(--green)","var(--violet)"][i]}}/><span>{status}</span><strong>{count}</strong><ArrowRight size={13}/></button>)}</div>
-      </section>
-      <div className="portfolio-command">
-      <section className="projects-metrics">
-        <SurfaceCard tone="violet">
-          <span>Progresso médio</span>
-          <strong>{active.length ? `${avg}%` : "—"}</strong>
-          <small>projetos em aberto</small>
-        </SurfaceCard>
-        <SurfaceCard tone={withoutAction ? "amber" : "green"}>
-          <span>Sem próxima ação</span>
-          <strong>{withoutAction}</strong>
-          <small>
-            {withoutAction ? "precisam de decisão" : "todos têm direção"}
-          </small>
-        </SurfaceCard>
-        <SurfaceCard tone="blue">
-          <span>Missões ligadas</span>
-          <strong>
-            {
-              workspace.missions.filter(
-                (m) =>
-                  m.project_id && !["Feita", "Cancelada"].includes(m.status),
-              ).length
-            }
-          </strong>
-          <small>ações abertas</small>
-        </SurfaceCard>
-      </section>
-
-      <SurfaceCard tone="violet" className="project-create">
-        <div>
-          <span className="eyebrow">Novo projeto</span>
-          <h2>Que resultado precisa de várias ações para acontecer?</h2>
-        </div>
-        <div className="project-create__form">
-          <input
-            disabled={creating}
-            aria-label="Nome do projeto"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && void submit()}
-            placeholder="Nome do projeto…"
-          />
-          <button
-            className="primary-button"
-            disabled={
-              creating || Boolean(busy) || Boolean(error) || !name.trim()
-            }
-            onClick={() => void submit()}
-          >
-            <CirclePlus size={16} />
-            Criar
-          </button>
-        </div>
-      </SurfaceCard>
-
-      </div>
-      <section className="portfolio-filter-frame" aria-label="Pesquisar no portfólio"><div className="portfolio-filter-title"><span className="eyebrow">Atlas / catálogo</span><h2>Portfólio de projetos</h2><div className="orbit-portfolio-switch" role="group" aria-label="Visualização do portfólio"><button type="button" aria-pressed={portfolioView==="orbit"} onClick={()=>setPortfolioView("orbit")}>Órbitas</button><button type="button" aria-pressed={portfolioView==="list"} onClick={()=>setPortfolioView("list")}>Lista</button></div></div>
+      <section className="portfolio-filter-frame" aria-label="Pesquisar no portfólio"><div className="portfolio-filter-title"><span className="eyebrow">Projetos</span><h2>Portfólio de projetos</h2><div className="orbit-portfolio-switch" role="group" aria-label="Visualização do portfólio"><button type="button" aria-pressed={portfolioView==="orbit"} onClick={()=>setPortfolioView("orbit")}>Órbitas</button><button type="button" aria-pressed={portfolioView==="list"} onClick={()=>setPortfolioView("list")}>Lista</button></div></div>
       <section className="execution-filters" aria-label="Recorte dos projetos">
         <label>
           Buscar projeto
@@ -376,6 +315,67 @@ export function ProjectsPage() {
 
       </section>
       {portfolioView==="orbit" && <OrbitPortfolioMap projects={portfolio} selectedId={selectedId} onSelect={inspect} disabled={Boolean(busy)||creating}/>}
+      <section className="portfolio-constellation" aria-label="Mapa do portfólio">
+        <div className="portfolio-constellation__summary"><span className="eyebrow">Visão global</span><strong>{workspace.projects.length}</strong><span>Projetos registrados</span><button className="text-button" onClick={()=>{setPortfolioStatus("all");setMissingDirection(false);setQuery("");}}>Ver todos <ArrowRight size={14}/></button></div>
+        <div className="portfolio-constellation__orbit"><svg viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="82" fill="none" stroke="var(--hairline)" strokeDasharray="1 5"/><circle cx="90" cy="90" r="66" fill="none" stroke="var(--hairline)" strokeWidth="10"/>{projectStates.map(({status,count},i)=>{const total=workspace.projects.length;const start=projectStates.slice(0,i).reduce((sum,s)=>sum+s.count,0);return count>0&&total>0?<circle key={status} cx="90" cy="90" r="66" fill="none" stroke={["var(--muted)","var(--cyan)","var(--amber)","var(--green)","var(--violet)"][i]} strokeWidth="10" pathLength="100" strokeDasharray={`${count/total*100} 100`} strokeDashoffset={-start/total*100} transform="rotate(-90 90 90)"/>:null;})}</svg><div><strong>{active.length}</strong><small>EM ABERTO</small></div></div>
+        <div className="portfolio-constellation__states">{projectStates.map(({status,count},i)=><button key={status} type="button" aria-pressed={portfolioStatus===status} onClick={()=>{setPortfolioStatus(status);setMissingDirection(false);setQuery("");}}><i style={{background:["var(--muted)","var(--cyan)","var(--amber)","var(--green)","var(--violet)"][i]}}/><span>{status}</span><strong>{count}</strong><ArrowRight size={13}/></button>)}</div>
+      </section>
+      <div className="portfolio-command">
+      <section className="projects-metrics">
+        <SurfaceCard tone="violet">
+          <span>Progresso médio</span>
+          <strong>{active.length ? `${avg}%` : "—"}</strong>
+          <small>projetos em aberto</small>
+        </SurfaceCard>
+        <SurfaceCard tone={withoutAction ? "amber" : "green"}>
+          <span>Sem próxima ação</span>
+          <strong>{withoutAction}</strong>
+          <small>
+            {withoutAction ? "precisam de decisão" : "todos têm direção"}
+          </small>
+        </SurfaceCard>
+        <SurfaceCard tone="blue">
+          <span>Missões ligadas</span>
+          <strong>
+            {
+              workspace.missions.filter(
+                (m) =>
+                  m.project_id && !["Feita", "Cancelada"].includes(m.status),
+              ).length
+            }
+          </strong>
+          <small>ações abertas</small>
+        </SurfaceCard>
+      </section>
+
+      <SurfaceCard tone="violet" className="project-create">
+        <div>
+          <span className="eyebrow">Novo projeto</span>
+          <h2>Criar um projeto</h2>
+        </div>
+        <div className="project-create__form">
+          <input
+            disabled={creating}
+            aria-label="Nome do projeto"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            onKeyDown={(e) => e.key === "Enter" && void submit()}
+            placeholder="Nome do projeto…"
+          />
+          <button
+            className="primary-button"
+            disabled={
+              creating || Boolean(busy) || Boolean(error) || !name.trim()
+            }
+            onClick={() => void submit()}
+          >
+            <CirclePlus size={16} />
+            Criar
+          </button>
+        </div>
+      </SurfaceCard>
+
+      </div>
       <section
         className={`project-workspace ${selected ? "has-inspector" : ""}`}
       >

@@ -431,3 +431,16 @@
 .orbit-project-node:focus-visible,.orbit-map-index>button:focus-visible{outline:2px solid var(--blue);outline-offset:2px;}
 @media(max-width:780px){.orbit-map-layout{grid-template-columns:minmax(0,1fr);}.orbit-map-index{max-height:220px;}.orbit-project-field{max-width:300px;}.orbit-project-node{width:34px;}}
 @media(prefers-reduced-motion:reduce){.orbit-project-node{transition:none;}}
+
+/* O08 · interactive portfolio precedes descriptive aggregate statistics. */
+.atlas-shell .projects-page .portfolio-constellation{grid-template-columns:minmax(100px,.6fr) minmax(105px,.5fr) minmax(180px,1fr);gap:13px;padding:16px;border:1px solid transparent;border-radius:22px;background:var(--orbit-face) padding-box,var(--orbit-optical-rim) border-box;}
+.atlas-shell .projects-page .portfolio-constellation__orbit{width:min(100%,120px);}
+.atlas-shell .projects-page .portfolio-constellation__summary>strong{font-size:39px;}
+.atlas-shell .projects-page .portfolio-constellation__states button{min-height:29px;border-radius:8px;padding:4px 7px;font-size:12px;}
+.atlas-shell .projects-page .portfolio-constellation__states button:hover{background:var(--orbit-hover-gloss);}
+.atlas-shell .projects-page .portfolio-constellation__orbit strong{font-size:24px;position:relative;}
+.atlas-shell .projects-page .portfolio-filter-title .eyebrow{font-family:var(--nx-body);text-transform:none;letter-spacing:0;}
+.atlas-shell .projects-page .orbit-portfolio-map{background:radial-gradient(ellipse at 27% 52%,color-mix(in srgb,var(--blue) 10%,transparent),transparent 62%) padding-box,var(--orbit-major-face) padding-box,var(--orbit-optical-rim) border-box;}
+.atlas-shell .projects-page .orbit-project-field{max-width:300px;}
+.atlas-shell .projects-page .orbit-map-index>button{min-height:40px;}
+@media(max-width:760px){.atlas-shell .projects-page .portfolio-constellation{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}.atlas-shell .projects-page .portfolio-constellation__states{grid-column:1/-1;}}

@@ -1,3 +1,4 @@
+import { OrbitFocusDial } from "../components/OrbitFocusDial";
 import { OrbitStationArt } from "../components/OrbitStationArt";
 import { PageLoading } from "../components/PageLoading";
 import { WorkspaceFeedback } from "../components/WorkspaceFeedback";
@@ -18,7 +19,6 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { CSSProperties } from "react";
 import { SurfaceCard } from "../components/SurfaceCard";
 import { useNexus } from "../context/NexusContext";
 import { entityPath } from "../lib/navigation-state";
@@ -251,8 +251,8 @@ export function FocusPage() {
       )}
       <section className="focus-layout concentration-chamber">
         <SurfaceCard tone="indigo" className="focus-console">
-          <div className="concentration-chamber__caption"><span className="eyebrow">Câmara / sessão</span><span>{running ? "Em execução" : active ? "Pausada" : "Preparação"}</span></div>
-          <div className="focus-modes">
+          <div className="concentration-chamber__caption"><span className="eyebrow">Sessão de foco</span><span>{running ? "Em execução" : active ? "Pausada" : "Preparação"}</span></div>
+          <div className="orbit-focus-setup"><span className="eyebrow">Duração</span><div className="focus-modes">
             {[...new Set([25, 45, 60, 90, minutes])]
               .sort((a, b) => a - b)
               .map((value) => (
@@ -267,21 +267,23 @@ export function FocusPage() {
                 </button>
               ))}
           </div>
+          </div>
           <div className="concentration-lens"><div className="concentration-lens__axis" aria-hidden="true"/><div className="focus-clock">
             <div
-              className="focus-clock__ring"
-              style={{ "--progress": `${progress * 360}deg` } as CSSProperties}
+              className="focus-clock__ring orbit-focus-ring"
             >
-              <div>
+              <OrbitFocusDial progress={progress} running={running}/>
+              <div className="orbit-focus-reading">
                 <span>{formatted}</span>
                 <small>
-                  {running ? "EM FOCO" : active ? "PAUSADO" : "PRONTO"}
+                  {running ? "Em foco" : active ? "Pausado" : "Pronto"}
                 </small>
               </div>
             </div>
           </div>
           </div>
-          <select
+          <div className="orbit-focus-actions"><label className="eyebrow" htmlFor="orbit-focus-mission">Missão vinculada</label><select
+            id="orbit-focus-mission"
             aria-label="Missão vinculada"
             className="focus-mission-select"
             value={missionId}
@@ -339,6 +341,7 @@ export function FocusPage() {
               <CircleStop size={18} />
             </button>
           </div>
+          </div>
         </SurfaceCard>
         <div className="focus-side">
           {linkedMission && (
@@ -379,7 +382,7 @@ export function FocusPage() {
             <div className="recovery-card">
               <Coffee size={20} />
               <p>
-                Ao terminar, o NexOS volta ao Agora. Se houver outro compromisso
+                Ao terminar, o Orbit volta ao Agora. Se houver outro compromisso
                 perto, ele vai sugerir transição ou pausa em vez de empilhar
                 outro bloco.
               </p>

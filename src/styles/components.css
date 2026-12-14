@@ -8878,3 +8878,28 @@ html[data-theme="light"] .nex-cinematic{--hud-line:color-mix(in srgb,var(--blue)
 .atlas-shell .nex-cinematic .nex-workspace{border:1px solid transparent;background:var(--orbit-face) padding-box,var(--orbit-optical-rim) border-box;}
 @media(max-width:760px){.atlas-shell .orbit-station-heading{grid-template-columns:82px minmax(0,1fr);gap:9px 12px;padding:13px;min-height:0;}.orbit-station-art{width:82px;}.atlas-shell .orbit-station-heading>button,.atlas-shell .orbit-station-heading>.orbital-heading__status,.atlas-shell .orbit-station-heading>.finance-hero__status,.atlas-shell .orbit-station-heading>.today-score{grid-column:2;justify-self:start;}.atlas-shell .orbit-station-heading h1{font-size:27px;}.atlas-shell .orbit-station-heading p{font-size:12px;}}
 @media(prefers-reduced-transparency:reduce){.atlas-shell .orbit-station-heading{background:var(--panel);border-color:var(--orbit-edge);}.orbit-station-art{filter:none;}}
+
+/* O08 · ORB: primary conversation and core get equal standing, tools form a secondary deck. */
+@container(min-width:860px){
+ .atlas-shell .nex-console.nex-cinematic[data-view="cockpit"] .nex-workspace{grid-template-columns:minmax(260px,.85fr) minmax(0,1.25fr);grid-template-areas:"banner banner" "core dialogue" "bay bay" "rail rail";grid-template-rows:auto minmax(300px,auto) auto auto;gap:12px;}
+ .atlas-shell .nex-console.nex-cinematic[data-view="cockpit"] .nex-command-rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px;}
+ .atlas-shell .nex-console.nex-cinematic[data-view="cockpit"] .nex-command-rail>section{min-width:0;margin:0;padding:13px;border:1px solid var(--orbit-edge);border-radius:15px;background:var(--orbit-face);}
+ .atlas-shell .nex-console.nex-cinematic[data-view="cockpit"] .nex-workspace .nex-dialogue{min-height:0;max-height:390px;}
+ .atlas-shell .nex-console.nex-cinematic[data-view="cockpit"] .nex-stage-assembly{max-width:350px;aspect-ratio:1.45;}
+}
+.atlas-shell .nex-cinematic .nex-workspace .nex-core-card{display:flex;flex-direction:column;justify-content:center;align-items:stretch;padding:17px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,color-mix(in srgb,var(--blue) 20%,transparent),transparent 62%) padding-box,var(--orbit-major-face) padding-box,var(--orbit-optical-rim) border-box;}
+.atlas-shell .nex-cinematic .nex-core-card::before{content:"";position:absolute;inset:6px;border:1px solid color-mix(in srgb,var(--blue) 9%,transparent);border-radius:18px;pointer-events:none;}
+.atlas-shell .nex-cinematic .nex-hud-banner{background:var(--orbit-face);border:1px solid var(--orbit-edge);font:500 11px var(--nx-body);letter-spacing:0;}
+.atlas-shell .nex-cinematic .nex-reactor-index{position:relative;display:flex;justify-content:space-between;gap:8px;margin-bottom:3px;}
+.atlas-shell .nex-cinematic .nex-core-identity{margin:0 auto;position:relative;}
+.atlas-shell .nex-cinematic .nex-workspace .nex-dialogue{padding:16px;box-shadow:inset 0 1px var(--nx-glass-highlight);}
+.atlas-shell .nex-empty{padding:13px 8px;display:grid;align-content:center;justify-items:start;gap:8px;text-align:left;}
+.atlas-shell .orbit-conversation-mark{width:70px;height:51px;background:none;border:0;box-shadow:none;margin:0;}
+.atlas-shell .orbit-conversation-mark img{display:block;width:100%;height:100%;object-fit:contain;}
+.atlas-shell .nex-empty h2{font-size:clamp(19px,2.2vw,29px);font-weight:620;letter-spacing:-.04em;}
+.atlas-shell .nex-starters{display:grid;gap:6px;width:100%;}
+.atlas-shell .nex-starters button{border:1px solid var(--orbit-edge);background:var(--orbit-face);border-radius:11px;padding:9px 11px;text-align:left;transition:border-color 160ms ease,background 160ms ease;}
+.atlas-shell .nex-starters button:hover{border-color:var(--blue);background:var(--orbit-selection);}
+.atlas-shell .nex-cinematic .nex-command-bay{padding:15px;gap:12px;}
+.atlas-shell .nex-cinematic .nex-command-bay .nex-compose textarea{background:color-mix(in srgb,var(--bg) 65%,var(--panel));border:1px solid var(--orbit-edge);box-shadow:inset 0 1px 4px #0002;}
+.atlas-shell .nex-cinematic .nex-bay-label{font-family:var(--nx-body);letter-spacing:0;text-transform:none;}
