@@ -16,11 +16,14 @@ test("Postgres migration: quotas, RLS, memory deletion and idempotent confirmed 
     "utf8",
   ).replace("create extension if not exists pgcrypto;", "");
   await pg.exec(core);
+  // Fixed UTC noon only in this isolated SQL fixture. The quota function and
+  // budget timestamp default must share the same clock, including aged rows.
+  const fixtureNow = "TIMESTAMPTZ '2026-10-14 12:00:00+00'";
   await pg.exec(
     readFileSync(
       "supabase/migrations/20261013142948_nex_intelligence.sql",
       "utf8",
-    ),
+    ).replaceAll("now()", fixtureNow),
   );
   await pg.exec(
     readFileSync(
@@ -135,7 +138,7 @@ test("Postgres migration: quotas, RLS, memory deletion and idempotent confirmed 
   await asUser(a);
   for (let i = 0; i < 25; i++) {
     await pg.exec(
-      "reset role;update nex_private.budget set created_at=now()-interval '2 minutes';",
+      `reset role;update nex_private.budget set created_at=${fixtureNow}-interval '2 minutes';`,
     );
     await asUser(a);
     assert.equal(
@@ -145,7 +148,7 @@ test("Postgres migration: quotas, RLS, memory deletion and idempotent confirmed 
     );
   }
   await pg.exec(
-    "reset role;update nex_private.budget set created_at=now()-interval '2 minutes';",
+    `reset role;update nex_private.budget set created_at=${fixtureNow}-interval '2 minutes';`,
   );
   await asUser(a);
   assert.equal(

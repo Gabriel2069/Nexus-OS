@@ -389,3 +389,22 @@
 .rpg-week-track,.rpg-week-track>span{border-radius:2px;}
 .rpg-week-track>span{background:var(--violet);}
 .evolution-atlas .rpg-week-card{border-radius:12px;}
+
+/* A27 · Campaigns are a navigable view of existing projects. */
+.campaign-atlas{display:grid;gap:18px;min-width:0}
+.campaign-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.campaign-node{min-width:0;display:grid;gap:10px;border:1px solid var(--hairline);border-radius:12px;background:var(--material);padding:16px}
+.campaign-node header{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;flex-wrap:wrap}
+.campaign-node header svg{color:var(--violet)}
+.campaign-node header span:last-child{margin-left:auto}
+.campaign-node h3{margin:0;overflow-wrap:anywhere;font:500 20px var(--nx-heading)}
+.campaign-node p{margin:0;overflow-wrap:anywhere;font-size:13px}
+.campaign-progress{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;font-size:12px}
+.campaign-progress .attribute-xp-track{grid-column:1/-1}
+.campaign-paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.campaign-path{display:flex;gap:12px;align-items:flex-start;min-width:0;border-bottom:1px solid var(--hairline);padding:12px 4px}
+.campaign-path>svg{flex-shrink:0;color:var(--cyan)}
+.campaign-path>div{min-width:0;overflow-wrap:anywhere}
+.campaign-path p{margin:5px 0;color:var(--muted);font-size:12px}
+.campaign-atlas .reward-list{margin-bottom:12px}
+.campaign-atlas .nex-compose{margin-top:14px}
