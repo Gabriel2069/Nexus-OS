@@ -489,3 +489,18 @@ test("A27 campaign atlas keeps recorded progress, paused projects and blocked mi
   assert.equal(challengeDraft({...input,title:" "},w),null);
   assert.deepEqual(w,before);
 });
+test("A28 reward drafts reject invalid values and preserve explicit zero-cost rewards", async()=>{
+  const {validateRewardDraft,rewardAvailability}=await import("../src/lib/reward-catalog.ts");
+  const draft={name:"  Descanso  ",description:"  Uma pausa ",category:" ",cost:0,minimum_level:1};
+  assert.deepEqual(validateRewardDraft(draft),{name:"Descanso",description:"Uma pausa",category:null,cost:0,minimum_level:1});
+  for(const cost of [-1,0.5,100001,NaN,Infinity])assert.equal(validateRewardDraft({...draft,cost}),null);
+  for(const minimum_level of [0,1.5,1001,NaN])assert.equal(validateRewardDraft({...draft,minimum_level}),null);
+  assert.equal(validateRewardDraft({...draft,name:" "}),null);
+  assert.equal(validateRewardDraft({...draft,description:"x".repeat(501)}),null);
+  const reward={...draft,id:"r",is_active:true,cost:50,minimum_level:2};
+  assert.equal(rewardAvailability(reward,{level:2,nexus_coins:50}),"available");
+  assert.equal(rewardAvailability(reward,{level:1,nexus_coins:100}),"level");
+  assert.equal(rewardAvailability(reward,{level:2,nexus_coins:49}),"coins");
+  assert.equal(rewardAvailability({...reward,is_active:false},{level:2,nexus_coins:50}),"archived");
+  assert.equal(rewardAvailability(reward,null),"unknown");
+});
