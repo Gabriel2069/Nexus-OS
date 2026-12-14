@@ -408,3 +408,9 @@
 .campaign-path p{margin:5px 0;color:var(--muted);font-size:12px}
 .campaign-atlas .reward-list{margin-bottom:12px}
 .campaign-atlas .nex-compose{margin-top:14px}
+
+/* A28 · reward workshop shares the campaign material and retains archived records. */
+.reward-catalog-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:16px}
+.reward-catalog .nex-compose{margin-top:14px}
+.reward-catalog .campaign-node p svg{vertical-align:middle;color:var(--amber)}
+.reward-catalog .campaign-node .nex-compose__actions{flex-wrap:wrap}
