@@ -107,3 +107,7 @@ Base `c424cd430344750f4f6a01784a2087ecadf7aa67`, vetores oficiais aprovados no C
 ## O24 · Peso óptico do símbolo Orbit
 
 Feedback do titular após a instalação 0.3.5: símbolo mais pesado que a família. Revisão localizada: anel 110 → 90, órbita 58 → 48, sem mudar geometria central, satélite, paleta ou fundo. SVGs oficiais e gerador ICNS sincronizados; 0.3.6 (build 7). Preserva atualizador e dados. Aceite físico pendente.
+
+## O25 · Ícone de aplicativo transparente
+
+Pedido explícito do titular: remover somente o fundo do ícone Orbit, como nos demais aplicativos. O SVG público é agora idêntico ao SVG de marca; MakeIcon.swift deixa o canvas transparente e verifica os quatro cantos de cada raster antes de gerar o ICNS. Geometria, espessura 90/48, cores, dimensões e atualizador preservados. 0.3.7 (build 8). Publicação e validação física pendentes.

@@ -19,10 +19,8 @@ func image(_ size: Int) throws -> Data {
     context.scaleBy(x: CGFloat(size) / 1024, y: -CGFloat(size) / 1024)
     context.setAllowsAntialiasing(true)
     context.setShouldAntialias(true)
-    let tile = CGPath(roundedRect: CGRect(x: 0, y: 0, width: 1024, height: 1024), cornerWidth: 224, cornerHeight: 224, transform: nil)
-    context.addPath(tile)
-    context.setFillColor(color(12, 16, 27))
-    context.fillPath()
+    // Explicit transparent canvas, matching the other Orbit app icons.
+    context.clear(CGRect(x: 0, y: 0, width: 1024, height: 1024))
 
     let deepBlue = color(61, 99, 166)
     let mainGradient = CGGradient(colorsSpace: CGColorSpace(name: CGColorSpace.sRGB),
@@ -69,6 +67,12 @@ func image(_ size: Int) throws -> Data {
     }
     let satellite = CGPath(ellipseIn: CGRect(x: 775.740-44, y: 320.382-44, width: 88, height: 88), transform: nil)
     paint(satellite, gradient: mainGradient)
+    // Check the exported canvas has transparent corners before iconutil packaging.
+    for (x, y) in [(0, 0), (size - 1, 0), (0, size - 1), (size - 1, size - 1)] {
+        guard let pixel = bitmap.colorAt(x: x, y: y), pixel.alphaComponent == 0 else {
+            fatalError("Orbit icon background is not transparent")
+        }
+    }
     NSGraphicsContext.restoreGraphicsState()
     guard let png = bitmap.representation(using: .png, properties: [:]) else { throw NSError(domain: "OrbitIcon", code: 1) }
     return png
