@@ -504,3 +504,25 @@ test("A28 reward drafts reject invalid values and preserve explicit zero-cost re
   assert.equal(rewardAvailability({...reward,is_active:false},{level:2,nexus_coins:50}),"archived");
   assert.equal(rewardAvailability(reward,null),"unknown");
 });
+test("A29 Recall schedules bounded intervals and imports without replacing existing cards", async()=>{
+  const {makeCard,reviewCard,dueCards,parseDeck,serializeDeck,mergeDeck}=await import("../src/lib/recall.ts");
+  const at=new Date("2026-12-14T12:00:00Z");
+  const card=makeCard("a","Anatomia","  Pergunta "," Resposta ",at);
+  assert.equal(card.front,"Pergunta");
+  assert.equal(makeCard("b","","P","R",at),null);
+  const again=reviewCard(card,"again",at);
+  assert.equal(again.dueAt,"2026-12-14T12:10:00.000Z");
+  assert.equal(again.lapses,1);
+  assert.equal(again.reviews,1);
+  assert.equal(reviewCard(card,"good",at).intervalDays,3);
+  assert.equal(reviewCard(card,"easy",at).intervalDays,7);
+  assert.equal(reviewCard({...card,intervalDays:365},"easy",at).intervalDays,365);
+  assert.throws(()=>reviewCard(again,"good",at));
+  assert.deepEqual(dueCards([again,card],at,"Anatomia").map(c=>c.id),["a"]);
+  assert.equal(dueCards([card],at,"Outra").length,0);
+  assert.deepEqual(parseDeck(serializeDeck([card])),[card]);
+  assert.throws(()=>parseDeck(serializeDeck([card,card])));
+  assert.throws(()=>parseDeck(serializeDeck([{...card,intervalDays:-1}])));
+  assert.deepEqual(mergeDeck([card],[{...card,front:"Outro"},{...card,id:"b"}]),{cards:[card,{...card,id:"b"}],added:1,skipped:1});
+  assert.equal(card.reviews,0);
+});
